@@ -476,12 +476,16 @@ from theirs; this one is a different concept, written from scratch:
 3. **The words**: cards with pinyin, meaning and a "2.0 level → 3.0 level" badge; filter by movement and by levels,
    search (hanzi, pinyin without tones, English), tick what you know, traditional toggle; each word opens in the
    Mandarin Zest Dictionary.
+0. **The word map** (added back the same day at Antoine's request): one square per word, one block per level (sized by
+   its words, HSK 1 top left), words inside each block sorted and coloured by movement (not by word class), solid =
+   known. Drag, pinch or + / − to zoom; tap = mark known or see the word in a pop-up card; HSK 3.0 / 2.0 switch above
+   the map; "⌖ map" on every word card flies to that word. No level chips and no side panels.
 Quick start: "Start from the level you studied" ticks every word up to a level (2.0 or 3.0).
 Progress: same storage as before (localStorage `mz-hskmap`, and email + 4-digit PIN in Supabase, table `hskmap_progress`,
 RPCs `hskmap_save` / `hskmap_load`), so people keep their ticks; the first save sends the email to the Start Here sheet
 (source `hsk-map | …`). Data: our HSK 3.0 list (club-app `data/hsk_words.json`, same as the HSK Temple); HSK 2.0 levels
 from drkameleon/complete-hsk-vocabulary (MIT).
-Embed: `hskmap.html?v=3`, `height:max(3950px, min(5900px, calc((601px - 100vw) * 10000)))`, `scrolling="no"` (it also
+Embed: `hskmap.html?v=4`, `height:max(5000px, min(6900px, calc((601px - 100vw) * 10000)))`, `scrolling="no"` (it also
 resizes itself).
 ## Seats: members + trial guests (25 Nov 2026)
 `seats.js` (loaded by the calendar, `trial.html` and `trial-board.html`): a session holds 8 people max (members who tapped

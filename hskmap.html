@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
 <style>
   /* HSK 2.0 → 3.0 Bridge (redesigned from scratch on 1 Dec 2026, replacing the earlier "HSK Map").
+     0. Word map: one square per word, one block per level (reading order, HSK 1 top left), words inside sorted and coloured
+        by movement between 2.0 and 3.0 (not by word class); no level chips, no side panels; tap = mark known, pop-up card.
      1. Flow diagram: every HSK 2.0 level on the left, every HSK 3.0 level on the right, ribbons = how many words moved
         from one to the other (same level, harder, easier, new in 3.0, dropped). Darker part of a ribbon = words you know.
      2. Coverage: how much of each level you know, in both versions, and the 3.0 level that matches you.
@@ -111,7 +113,29 @@
   .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--g); color:#fff; font-weight:700; padding:10px 16px; border-radius:999px; opacity:0; transition:opacity .2s; z-index:50; pointer-events:none; }
   .toast.on { opacity:1; }
 
+
+  /* word map */
+  .mapbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0 10px; }
+  .seg { display:inline-flex; background:#f1e8e1; border-radius:999px; padding:3px; }
+  .seg button { border:0; background:none; border-radius:999px; padding:7px 14px; font-size:14px; font-weight:800; color:var(--mu); cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  .mapw { position:relative; height:620px; border-radius:18px; overflow:hidden; background:#f6f0ea; border:1px solid var(--line); }
+  #cv { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; display:block; }
+  #cv.drag { cursor:grabbing; }
+  .zoom { position:absolute; right:10px; top:10px; display:flex; flex-direction:column; gap:6px; }
+  .zoom button { width:38px; height:38px; border-radius:12px; border:0; background:#fff; box-shadow:0 3px 10px rgba(42,36,32,.15); font-size:19px; font-weight:800; cursor:pointer; }
+  .mhint { position:absolute; left:10px; top:10px; background:rgba(255,255,255,.92); border-radius:10px; padding:6px 10px; font-size:12.5px; color:var(--mu); pointer-events:none; }
+  .pop { position:absolute; left:10px; bottom:10px; width:min(300px, calc(100% - 20px)); background:#fff; border-radius:16px; box-shadow:0 10px 28px rgba(42,36,32,.22); padding:14px; display:none; flex-direction:column; gap:6px; }
+  .pop.on { display:flex; }
+  .pop .x { position:absolute; right:8px; top:4px; border:0; background:none; font-size:22px; cursor:pointer; color:var(--mu); }
+  .pop .bz { font-size:40px; font-weight:700; line-height:1.1; text-decoration:none; } .pop .bz:hover { color:var(--g); }
+  .pop .bp { font-size:17px; font-weight:700; color:var(--g); } .pop .bm { font-size:14px; color:var(--mu); line-height:1.4; }
+  .pop .mv { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12px; font-weight:800; }
+  .pop .btn { min-height:38px; font-size:14px; } .pop .btn.on { background:var(--g); color:#fff; }
+  .w .pin { margin-left:auto; border:0; background:none; cursor:pointer; font-size:12px; font-weight:800; color:var(--mu); padding:2px 4px; border-radius:6px; }
+  .w .pin:hover { background:var(--peach); color:var(--ink); }
   @media (max-width:820px) {
+    .mapw { height:440px; }
     .hero, .cov { grid-template-columns:1fr; } .cta { grid-template-columns:1fr; text-align:left; } .cta img { width:70px; }
     .card { padding:16px; border-radius:18px; } body { padding:8px 6px 18px; }
   }
@@ -137,6 +161,24 @@
       <button class="btn" type="button" id="sGo">I know these words</button>
       <span class="small">Ticks every word up to that level. You can untick single words below.</span>
       <button class="btn ghost" type="button" id="sClear" style="background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)">Start over</button>
+    </div>
+  </section>
+
+  <section class="card" id="mapS">
+    <div class="eb">The word map</div>
+    <h2>Every HSK word on one map</h2>
+    <p class="lead">One square per word, one block per level. Inside each block, words are sorted by what happened to them between HSK 2.0 and 3.0. Zoom in and tap a square to mark it known.</p>
+    <div class="mapbar">
+      <div class="seg" role="group" aria-label="HSK version"><button type="button" data-v="3" aria-pressed="true">HSK 3.0</button><button type="button" data-v="2" aria-pressed="false">HSK 2.0</button></div>
+      <div class="seg" role="group" aria-label="Tap a square to"><button type="button" data-m="mark" aria-pressed="true">Tap = I know it</button><button type="button" data-m="look" aria-pressed="false">Tap = see the word</button></div>
+      <label class="tg"><input type="checkbox" id="mPy" checked> Pinyin</label>
+    </div>
+    <div class="legend" id="mLegend"></div>
+    <div class="mapw" id="mapw">
+      <canvas id="cv" aria-label="Map of HSK words: one block per level, one square per word"></canvas>
+      <div class="mhint" id="mhint">Drag to move · pinch or + to zoom</div>
+      <div class="zoom"><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" id="zFit" aria-label="See the whole map" style="font-size:15px">⤢</button></div>
+      <div class="pop" id="pop"></div>
     </div>
   </section>
 
@@ -275,7 +317,7 @@
       return '<div class="w' + (k ? " k" : "") + '" data-h="' + esc(w[0]) + '"><button type="button" class="ck" aria-pressed="' + k + '" aria-label="' + (k ? "Untick " : "I know ") + esc(w[0]) + '">' + (k ? "✓" : "") + "</button>" +
         '<div><a class="hz zh" href="' + wordUrl(w) + '" target="_blank" rel="noopener">' + esc(hz) + '</a><span class="py">' + esc(w[1]) + "</span></div>" +
         '<div class="mn">' + esc(w[2]) + "</div>" +
-        '<div class="mv">' + from + '<span class="arrow" style="color:' + MOVES[m][2] + '">→</span>' + to + '<span style="color:' + MOVES[m][2] + '">' + MOVES[m][0] + "</span></div></div>";
+        '<div class="mv">' + from + '<span class="arrow" style="color:' + MOVES[m][2] + '">→</span>' + to + '<span style="color:' + MOVES[m][2] + '">' + MOVES[m][0] + '</span><button type="button" class="pin" title="Show on the map">⌖ map</button></div></div>';
     }).join("") : '<div class="empty">No words match. Try another level or search.</div>';
     $("more").hidden = rows.length <= F.shown;
     $("more").textContent = "Show more words (" + fmt(rows.length - F.shown) + " more)";
@@ -286,7 +328,7 @@
     var card = b.closest(".w"), h = card.dataset.h;
     if (known.has(h)) known.delete(h); else known.add(h);
     var k = known.has(h); card.classList.toggle("k", k); b.textContent = k ? "✓" : ""; b.setAttribute("aria-pressed", String(k));
-    persist(); refreshStats(); if (F.hide && k) setTimeout(renderList, 250);
+    persist(); refreshStats(); mdraw(); if (F.hide && k) setTimeout(renderList, 250);
   });
   $("more").onclick = function () { F.shown += PAGE * 2; renderList(); };
   var qt; $("q").addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(function () { F.q = $("q").value.trim(); F.shown = PAGE; renderList(); }, 120); });
@@ -294,7 +336,7 @@
   $("f3").onchange = function () { F.l3 = this.value; F.shown = PAGE; renderList(); };
   $("chips").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; setMove(b.dataset.mv); F.shown = PAGE; renderList(); drawFlow(); });
   $("hideK").onchange = function () { F.hide = this.checked; F.shown = PAGE; renderList(); };
-  $("tradT").onchange = function () { F.trad = this.checked; document.body.classList.toggle("trad", F.trad); renderList(); };
+  $("tradT").onchange = function () { F.trad = this.checked; document.body.classList.toggle("trad", F.trad); renderList(); mdraw(); };
   $("tickAll").onclick = function () { var rows = W.filter(matches); rows.forEach(function (w) { known.add(w[0]); }); persist(); refreshAll(); toast(fmt(rows.length) + " words ticked"); };
 
   // ---------- quick start ----------
@@ -337,7 +379,7 @@
     $("sbN").textContent = fmt(known.size) + " word" + (known.size === 1 ? "" : "s") + " ticked";
     drawFlow();
   }
-  function refreshAll() { refreshStats(); renderList(); }
+  function refreshAll() { refreshStats(); renderList(); mdraw(); if (msel >= 0 && $("pop").classList.contains("on")) mselect(msel); }
 
   // ---------- the bridge (flow diagram) ----------
   var LEFT = [1, 2, 3, 4, 5, 6, 0], RIGHT = [1, 2, 3, 4, 5, 6, 7, 0];
@@ -443,6 +485,162 @@
   savedLabel();
   $("appBtn").addEventListener("click", function () { try { window.top.postMessage({ mz:"track", event:"Lead", ga:{ event:"generate_lead", params:{ lead_source:"hsk-bridge app" } } }, "*"); } catch (e) {} });
 
+
+  // ---------- the word map (canvas): one block per level, sized by its words; inside, words sorted by movement ----------
+  var MV_ORDER = ["same", "down", "up", "new", "dropped"], mver = S.ver === 2 ? 2 : 3, mmode = "mark", msel = -1, mpy = true, LAY = {}, ML = null;
+  function squarify(items, x, y, w, h, out) {
+    if (!items.length) return;
+    if (items.length === 1) { out.push([items[0], x, y, w, h]); return; }
+    var total = items.reduce(function (a, b) { return a + b.v; }, 0), side = Math.min(w, h), row = [], rest = items.slice(), best = Infinity;
+    function worst(r) { var sum = r.reduce(function (a, b) { return a + b.v; }, 0), len = sum / total * (w * h) / side, m = 0;
+      r.forEach(function (it) { var a = it.v / total * (w * h), q = a / len, rr = Math.max(len / q, q / len); if (rr > m) m = rr; }); return m; }
+    while (rest.length) { var t = row.concat([rest[0]]), wv = worst(t); if (row.length && wv > best) break; row = t; best = wv; rest.shift(); }
+    var rsum = row.reduce(function (a, b) { return a + b.v; }, 0), frac = rsum / total;
+    if (w >= h) { var rw = w * frac, yy = y; row.forEach(function (it) { var hh = h * it.v / rsum; out.push([it, x, yy, rw, hh]); yy += hh; }); squarify(rest, x + rw, y, w - rw, h, out); }
+    else { var rh = h * frac, xx = x; row.forEach(function (it) { var ww = w * it.v / rsum; out.push([it, xx, y, ww, rh]); xx += ww; }); squarify(rest, x, y + rh, w, h - rh, out); }
+  }
+  function mlayout(v) {
+    var asp = Math.max(.75, Math.min(1.8, mw.clientWidth / Math.max(1, mw.clientHeight))), lk = v + '|' + asp.toFixed(1);
+    if (LAY[lk]) return LAY[lk];
+    var key = v === 3 ? 4 : 5, byL = {};
+    W.forEach(function (w, i) { var l = w[key]; if (l) (byL[l] = byL[l] || []).push(i); });
+    var lv = Object.keys(byL).map(Number), sum = 0; lv.forEach(function (l) { sum += byL[l].length; });
+    var GW = Math.sqrt(sum * asp), GH = sum / GW, rects = [], G = 1.4;
+    // levels in reading order: HSK 1 top left, biggest blocks at the bottom right
+    squarify(lv.map(function (l) { return { l:l, v:byL[l].length }; }).sort(function (a, b) { return a.l - b.l; }), 0, 0, GW, GH, rects);
+    var pos = new Float32Array(W.length * 3), conts = [], reg = new Map(), bb = [1e9, 1e9, -1e9, -1e9];
+    rects.forEach(function (r) {
+      var b = { l:r[0].l, x:r[1] + G / 2, y:r[2] + G / 2, w:r[3] - G, h:r[4] - G };
+      var ids = byL[b.l].slice().sort(function (a, c) { return MV_ORDER.indexOf(move(W[a])) - MV_ORDER.indexOf(move(W[c])) || a - c; });
+      var n = ids.length, best = null;
+      for (var c = 1; c <= n; c++) { var rr = Math.ceil(n / c), t = Math.min(b.w / c, b.h / rr), waste = b.w * b.h - n * t * t + (rr * c - n) * t * t * 3;
+        if (!best || waste < best.waste) best = { c:c, r:rr, t:t, waste:waste }; }
+      var C = best.c, R = best.r, T = best.t, gx = b.x + (b.w - C * T) / 2, gy = b.y + (b.h - R * T) / 2, regions = {};
+      ids.forEach(function (wi, j) {
+        var X = gx + (j % C) * T, Y = gy + Math.floor(j / C) * T, m = move(W[wi]);
+        pos[wi * 3] = X; pos[wi * 3 + 1] = Y; pos[wi * 3 + 2] = T; reg.set(wi, m);
+        var Rg = regions[m] = regions[m] || { m:m, x:0, y:0, n:0 }; Rg.x += X + T / 2; Rg.y += Y + T / 2; Rg.n++;
+      });
+      conts.push({ l:b.l, n:n, ids:ids, c:C, r:R, t:T, gx:gx, gy:gy, cx:gx + C * T / 2, cy:gy + R * T / 2, box:[gx, gy, gx + C * T, gy + R * T],
+        regions:Object.keys(regions).map(function (k) { var Rg = regions[k]; Rg.x /= Rg.n; Rg.y /= Rg.n; return Rg; }) });
+      bb[0] = Math.min(bb[0], gx); bb[1] = Math.min(bb[1], gy); bb[2] = Math.max(bb[2], gx + C * T); bb[3] = Math.max(bb[3], gy + R * T);
+    });
+    return (LAY[lk] = { pos:pos, conts:conts, reg:reg, bb:bb });
+  }
+  function mhit(x, y) {
+    for (var k = 0; k < ML.conts.length; k++) { var c = ML.conts[k];
+      if (x < c.box[0] || y < c.box[1] || x >= c.box[2] || y >= c.box[3]) continue;
+      var j = Math.floor((y - c.gy) / c.t) * c.c + Math.floor((x - c.gx) / c.t); return j < c.n ? c.ids[j] : -1; }
+    return -1;
+  }
+  var cv = $("cv"), ctx = cv.getContext("2d"), mw = $("mapw"), cam = { x:0, y:0, s:6 }, dpr = 1, mraf = 0;
+  function mresize() { if (ML && W.length) { var nl = mlayout(mver); if (nl !== ML) { ML = nl; mfit(); } } dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = mw.clientWidth * dpr; cv.height = mw.clientHeight * dpr; mdraw(); }
+  function mfit() { var b = ML.bb, w = mw.clientWidth, h = mw.clientHeight; cam.s = Math.min(w / (b[2] - b[0] + 4), h / (b[3] - b[1] + 4)); cam.x = (b[0] + b[2]) / 2; cam.y = (b[1] + b[3]) / 2; mdraw(); }
+  function scr(x, y) { return [(x - cam.x) * cam.s + mw.clientWidth / 2, (y - cam.y) * cam.s + mw.clientHeight / 2]; }
+  function wld(px, py) { return [(px - mw.clientWidth / 2) / cam.s + cam.x, (py - mw.clientHeight / 2) / cam.s + cam.y]; }
+  function rgba(c, a) { var n = parseInt(c.slice(1), 16); return "rgba(" + (n >> 16) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")"; }
+  function mdraw() { if (ML && !mraf) mraf = requestAnimationFrame(mpaint); }
+  function mlabel(t, x, y, font, color, lw) { ctx.font = font; ctx.lineJoin = "round"; ctx.lineWidth = lw || 5; ctx.strokeStyle = "rgba(255,250,246,.94)"; ctx.strokeText(t, x, y); ctx.fillStyle = color; ctx.fillText(t, x, y); }
+  function mpct(ids) { if (!ids.length) return 0; var n = 0; ids.forEach(function (i) { if (known.has(W[i][0])) n++; }); return Math.round(n / ids.length * 100); }
+  function mpaint() {
+    mraf = 0; var w = mw.clientWidth, h = mw.clientHeight, s = cam.s;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = "#f6f0ea"; ctx.fillRect(0, 0, w, h);
+    var tl = wld(0, 0), br = wld(w, h);
+    ML.conts.forEach(function (c) { // block: white card with a soft shadow
+      var a = scr(c.box[0], c.box[1]), b = scr(c.box[2], c.box[3]), pad = Math.max(3, c.t * s * .25);
+      ctx.fillStyle = "rgba(42,36,32,.08)"; ctx.fillRect(a[0] - pad + 2, a[1] - pad + 3, b[0] - a[0] + pad * 2, b[1] - a[1] + pad * 2);
+      ctx.fillStyle = "#fff"; ctx.fillRect(a[0] - pad, a[1] - pad, b[0] - a[0] + pad * 2, b[1] - a[1] + pad * 2);
+    });
+    ML.conts.forEach(function (c) {
+      if (c.box[2] < tl[0] || c.box[0] > br[0] || c.box[3] < tl[1] || c.box[1] > br[1]) return;
+      var ts = c.t * s, gap = ts > 6 ? Math.max(1, ts * .1) : 0, showTxt = ts >= 24, showPy = mpy && ts >= 40, r = Math.min(ts * .22, 8);
+      c.ids.forEach(function (i, j) {
+        var X = c.gx + (j % c.c) * c.t, Y = c.gy + Math.floor(j / c.c) * c.t;
+        if (X + c.t < tl[0] || X > br[0] || Y + c.t < tl[1] || Y > br[1]) return;
+        var p = scr(X, Y), m = move(W[i]), col = MOVES[m][2], k = known.has(W[i][0]), x0 = p[0] + gap / 2, y0 = p[1] + gap / 2, sz = ts - gap;
+        ctx.fillStyle = k ? col : rgba(col, ts < 6 ? .3 : .15);
+        if (ts > 10 && ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x0, y0, sz, sz, r); ctx.fill(); } else ctx.fillRect(x0, y0, sz, sz);
+        if (i === msel) { ctx.strokeStyle = "#2a2420"; ctx.lineWidth = Math.max(2, ts * .08); ctx.strokeRect(x0, y0, sz, sz); }
+        if (showTxt) {
+          var hz = F.trad && W[i][6] ? W[i][6] : W[i][0], fs = Math.min(ts * .4, ts * .84 / Math.max(1, hz.length));
+          ctx.fillStyle = k ? "#fff" : "#2a2420"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.font = "700 " + fs + "px 'Noto Sans " + (F.trad ? "TC" : "SC") + "', sans-serif";
+          ctx.fillText(hz, p[0] + ts / 2, p[1] + ts * (showPy ? .6 : .52));
+          if (showPy) { ctx.font = "600 " + Math.min(ts * .16, ts * 1.5 / Math.max(1, W[i][1].length)) + "px Outfit, sans-serif"; ctx.fillStyle = k ? "rgba(255,255,255,.92)" : col; ctx.fillText(W[i][1], p[0] + ts / 2, p[1] + ts * .22); }
+        }
+      });
+    });
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ML.conts.forEach(function (c) {
+      var ts = c.t * s;
+      if (ts < 18) { // block label: level + % known
+        var p = scr(c.cx, c.cy), bw = (c.box[2] - c.box[0]) * s, bh = (c.box[3] - c.box[1]) * s, big = Math.max(12, Math.min(52, bw * .18, bh * .3));
+        mlabel(mver === 3 ? (c.l === 7 ? "HSK 7–9" : "HSK " + c.l) : "HSK " + c.l, p[0], p[1] - big * .22, "800 " + big + "px Outfit, sans-serif", "#2a2420");
+        mlabel(mpct(c.ids) + "% known", p[0], p[1] + big * .55, "700 " + Math.max(10, big * .36) + "px Outfit, sans-serif", "#5c4f47", 4);
+      } else if (ts < 24) c.regions.forEach(function (r) {
+        if (Math.sqrt(r.n) * ts < 80) return; var q = scr(r.x, r.y);
+        mlabel(MOVES[r.m][0], q[0], q[1], "800 " + Math.max(11, Math.min(15, ts * .8)) + "px Outfit, sans-serif", MOVES[r.m][2], 4);
+      });
+    });
+  }
+  // pan, zoom, tap
+  var pts = new Map(), moved = false, last = null, pinch = null;
+  cv.addEventListener("pointerdown", function (e) { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.offsetX, e.offsetY]); moved = false; last = [e.offsetX, e.offsetY];
+    if (pts.size === 2) { var a = Array.from(pts.values()); pinch = { d:Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]), s:cam.s }; } });
+  cv.addEventListener("pointermove", function (e) {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.offsetX, e.offsetY]);
+    if (pts.size === 2 && pinch) { var a = Array.from(pts.values()), d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); mzoom((a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2, pinch.s * d / pinch.d / cam.s); moved = true; return; }
+    var dx = e.offsetX - last[0], dy = e.offsetY - last[1]; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+    if (moved) { cv.classList.add("drag"); cam.x -= dx / cam.s; cam.y -= dy / cam.s; last = [e.offsetX, e.offsetY]; mdraw(); $("mhint").style.display = "none"; }
+  });
+  cv.addEventListener("pointerup", function (e) {
+    var tap = pts.size === 1 && !moved; pts.delete(e.pointerId); if (pts.size < 2) pinch = null; cv.classList.remove("drag");
+    if (!tap) return; var p = wld(e.offsetX, e.offsetY), i = mhit(p[0], p[1]);
+    if (i < 0) return;
+    if (cam.s * ML.pos[i * 3 + 2] >= 16) { if (mmode === "mark") mtoggle(i); mselect(i); }
+    else mfly(p[0], p[1], 34 / ML.pos[i * 3 + 2]);
+  });
+  cv.addEventListener("pointercancel", function (e) { pts.delete(e.pointerId); pinch = null; });
+  cv.addEventListener("wheel", function (e) { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); mzoom(e.offsetX, e.offsetY, Math.exp(-e.deltaY * .004)); $("mhint").style.display = "none"; }, { passive:false });
+  function mzoom(px, py, f) { var a = wld(px, py); cam.s = Math.max(.8, Math.min(90, cam.s * f)); var b = wld(px, py); cam.x += a[0] - b[0]; cam.y += a[1] - b[1]; mdraw(); }
+  function mfly(x, y, s2) { var s0 = cam.s, x0 = cam.x, y0 = cam.y, t0 = performance.now();
+    (function step(t) { var k = Math.min(1, (t - t0) / 500), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; cam.x = x0 + (x - x0) * e; cam.y = y0 + (y - y0) * e; cam.s = s0 + (s2 - s0) * e; mdraw(); if (k < 1) requestAnimationFrame(step); })(t0); }
+  $("zIn").onclick = function () { mzoom(mw.clientWidth / 2, mw.clientHeight / 2, 1.6); };
+  $("zOut").onclick = function () { mzoom(mw.clientWidth / 2, mw.clientHeight / 2, 1 / 1.6); };
+  $("zFit").onclick = function () { mfit(); };
+  function mtoggle(i) { var h = W[i][0]; if (known.has(h)) known.delete(h); else known.add(h); persist(); refreshAll(); }
+  function mselect(i) {
+    msel = i; var w = W[i], k = known.has(w[0]), m = move(w), hz = F.trad && w[6] ? w[6] : w[0];
+    var pop = $("pop"); pop.innerHTML = '<button class="x" type="button" aria-label="Close">×</button>' +
+      '<div><a class="bz zh" href="' + wordUrl(w) + '" target="_blank" rel="noopener">' + esc(hz) + '</a> <span class="bp">' + esc(w[1]) + '</span></div>' +
+      '<div class="bm">' + esc(w[2]) + '</div>' +
+      '<div class="mv">' + (w[5] ? '<span class="lv">2.0 · ' + w[5] + '</span>' : '<span class="lv">not in 2.0</span>') + '<span style="color:' + MOVES[m][2] + '">→</span>' +
+      (w[4] ? '<span class="lv n3">3.0 · ' + L3(w[4]) + '</span>' : '<span class="lv">not in 3.0</span>') + '<span style="color:' + MOVES[m][2] + '">' + MOVES[m][0] + '</span></div>' +
+      '<button class="btn ' + (k ? "on" : "ghost") + '" type="button" id="pK">' + (k ? "✓ I know this" : "I know this") + '</button>';
+    pop.classList.add("on"); pop.querySelector(".x").onclick = function () { pop.classList.remove("on"); msel = -1; mdraw(); };
+    $("pK").onclick = function () { mtoggle(i); mselect(i); };
+    mdraw();
+  }
+  function mset(v) {
+    mver = v; S.ver = v; [].forEach.call(document.querySelectorAll("#mapS .seg button[data-v]"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.v === v)); });
+    ML = mlayout(v); persist(false); $("pop").classList.remove("on"); msel = -1; mfit();
+  }
+  [].forEach.call(document.querySelectorAll("#mapS .seg button[data-v]"), function (b) { b.onclick = function () { mset(+b.dataset.v); }; });
+  [].forEach.call(document.querySelectorAll("#mapS .seg button[data-m]"), function (b) { b.onclick = function () { mmode = b.dataset.m;
+    [].forEach.call(document.querySelectorAll("#mapS .seg button[data-m]"), function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }; });
+  $("mPy").onchange = function () { mpy = this.checked; mdraw(); };
+  $("mLegend").innerHTML = MV_ORDER.map(function (k) { return '<span><i style="background:' + MOVES[k][1] + '"></i>' + MOVES[k][0] + "</span>"; }).join("") + "<span>· solid square = you know it</span>";
+  function showOnMap(h) {
+    var i = -1; for (var j = 0; j < W.length; j++) if (W[j][0] === h) { i = j; break; } if (i < 0) return;
+    if (!W[i][mver === 3 ? 4 : 5]) mset(mver === 3 ? 2 : 3);
+    try { $("mapS").scrollIntoView({ behavior:"smooth", block:"start" }); } catch (x) {}
+    var t = ML.pos[i * 3 + 2]; mfly(ML.pos[i * 3] + t / 2, ML.pos[i * 3 + 1] + t / 2, 60 / t); mselect(i);
+  }
+  $("list").addEventListener("click", function (e) { var b = e.target.closest(".pin"); if (b) showOnMap(b.closest(".w").dataset.h); });
+  function mapInit() { ML = mlayout(mver); [].forEach.call(document.querySelectorAll("#mapS .seg button[data-v]"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.v === mver)); });
+    mresize(); mfit(); if (window.ResizeObserver) new ResizeObserver(function () { mresize(); }).observe(mw);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(mdraw); }
+
   // ---------- height for the website frame ----------
   function report() { try { parent.postMessage({ mz:"height", h:Math.ceil(document.documentElement.scrollHeight + 4) }, "*"); } catch (e) {} }
   if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
@@ -450,7 +648,7 @@
 
   fetch("hskmap/words.json?v=3").then(function (r) { return r.json(); }).then(function (d) {
     W = d.w; W.forEach(function (w) { w._p = plain(w[1]); });
-    refreshAll();
+    mapInit(); refreshAll();
   });
 })();
 </script>
