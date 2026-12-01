@@ -102,9 +102,11 @@ that opens the trial page in a new tab.
   visitor's own time zone, for the club landing page. Options in the URL:
   `?count=3` (1 to 6 sessions, default 1), `&bg=f8dacd` (background colour; default
   transparent).
-- `pricing.html`: the Monthly / Yearly membership cards for the club page,
-  with the Stripe links (they open in a new tab). Edit prices and bullets
-  directly in the file.
+- `pricing.html`: the three plans for the club page (1 Dec 2026): Free trial (7 days, no card, "Start free" opens
+  app.mandarinzest.com where an email starts the trial), Self-Study (US$10/month or US$99/year) and Club
+  (US$39/month or US$390/year), with a Monthly / Yearly switch that changes the prices and Stripe links
+  (`data-m` / `data-y` on the price and button). The Club app recognises these four links. Edit prices and
+  bullets directly in the file. Sends its height to the page (`{mz:"height"}`) so the frame fits.
 - `trial.html`: the upcoming `#trial` sessions as booking cards, for the
   trial page (price and Stripe link at the top of its script).
   Meta Pixel steps: clicking "Book my seat" sends `InitiateCheckout`, going on to Stripe sends `AddPaymentInfo`

@@ -458,21 +458,21 @@
       <div class="plan">
         <span class="badge" id="deal" hidden></span>
         <h3>Monthly</h3>
-        <div class="price" id="mprice"><span class="amount">US$25</span><span class="per">/ month</span></div>
+        <div class="price" id="mprice"><span class="amount">US$39</span><span class="per">/ month</span></div>
         <ul id="incl1"></ul>
         <div class="small" id="msmall">Cancel anytime</div>
-        <a class="pbtn" data-plan="monthly" href="https://buy.stripe.com/4gM6oH94BcTz2nm4lT6oo0p" target="_blank" rel="noopener">Join monthly</a>
+        <a class="pbtn" data-plan="monthly" href="https://buy.stripe.com/5kQ8wPcgNf1H1ji19H6oo0A" target="_blank" rel="noopener">Join monthly</a>
       </div>
       <div class="plan best">
         <span class="badge">Best value: 2 months free</span>
         <h3>Yearly</h3>
-        <div class="price"><span class="amount">US$250</span><span class="per">/ year</span></div>
+        <div class="price"><span class="amount">US$390</span><span class="per">/ year</span></div>
         <ul id="incl2"></ul>
-        <div class="small">One-time payment, no auto-renewal</div>
-        <a class="pbtn" data-plan="yearly" href="https://buy.stripe.com/eVqcN52Gd7zf6DC8C96oo0o" target="_blank" rel="noopener">Join yearly</a>
+        <div class="small">Renews yearly, cancel anytime</div>
+        <a class="pbtn" data-plan="yearly" href="https://buy.stripe.com/eVqcN5gx37zf2nmbOl6oo0B" target="_blank" rel="noopener">Join yearly</a>
       </div>
     </div>
-    <p class="trial">Not sure yet? <a href="https://www.mandarinzest.com/mandarin-zest-club-trial-session" target="_blank" rel="noopener" data-cta="trial bottom">Try one live session for US$2.50 ↗</a></p>
+    <p class="trial">Not sure yet? <a href="https://www.mandarinzest.com/mandarin-zest-club-trial-session" target="_blank" rel="noopener" data-cta="trial bottom">Try one live session for US$2.50 ↗</a> · Just the app? <a href="https://app.mandarinzest.com" target="_blank" rel="noopener" data-cta="free trial">Self-Study from US$10/month, free for 7 days ↗</a></p>
   </section>
 
 </div>
@@ -501,7 +501,7 @@
   }
   document.querySelectorAll("a[data-plan]").forEach(function (a) {
     a.addEventListener("click", function () {
-      var y = a.getAttribute("data-plan") === "yearly", v = y ? 250 : (window.CLUB_OFFER ? CLUB_OFFER.value : 25);
+      var y = a.getAttribute("data-plan") === "yearly", v = y ? 390 : (window.CLUB_OFFER ? CLUB_OFFER.value : 39);
       track("plan", { event:"begin_checkout", params:{ currency:"USD", value:v, items:[{ item_id:y ? "club-yearly" : "club-monthly", item_name:y ? "Club membership (yearly)" : "Club membership (monthly)", price:v, quantity:1 }] } });
     });
   });
