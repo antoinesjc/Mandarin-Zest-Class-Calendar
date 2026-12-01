@@ -3,121 +3,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Speak Chinese every week · Mandarin Zest Club</title>
+<title>Two ways to learn with Mandarin Zest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Homepage Club section: what you get, trial card + price, and the hosts.
-     Hosts (photo, name, the line under the name) come from hosts.json, rebuilt every sync from the
-     "Meet your hosts" cards on the Club page: add a card there and it shows up here. Prices and links: CONFIG below.
-     Height: resizes itself through the <head> listener ({mz:"height"}); fallback height in README. */
-  :root { --ink:#2a2420; --ink2:#3a312b; --orange:#f37a48; --orange-d:#e2632f; --peach:#f8dacd; --muted:#5c4f47; --line:#efe2d9; }
+  /* Homepage section (1 Dec 2026, was the Club-only section): "Two ways to learn with us".
+     Self-Study (the whole app) and the Club (app + live sessions), both starting with the 7-day free trial, then the hosts.
+     Hosts (photo, name, line under the name) come from hosts.json, rebuilt every sync from the "Meet your hosts" cards on the
+     Club page. Prices and links: CONFIG below. Resizes itself through the <head> listener ({mz:"height"}). */
+  :root { --ink:#2a2420; --ink2:#3a312b; --orange:#f37a48; --orange-d:#e2632f; --peach:#f8dacd; --green:#1b6f1b; --muted:#5c4f47; --line:#efe2d9; }
   * { box-sizing:border-box; }
   html, body { margin:0; background:transparent; }
   body { font-family:'Outfit',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
-  .sec { background:var(--ink); color:#fff; border-radius:28px; padding:56px 48px 48px; display:flex; flex-direction:column; gap:44px; }
-  .top { display:flex; flex-wrap:wrap; gap:44px; align-items:center; }
-  .txt { flex:1 1 480px; min-width:0; display:flex; flex-direction:column; gap:20px; }
+  .sec { background:var(--ink); color:#fff; border-radius:28px; padding:52px 48px 44px; display:flex; flex-direction:column; gap:34px; }
+  .head { text-align:center; display:flex; flex-direction:column; gap:10px; align-items:center; }
   .eb { font-size:13px; font-weight:800; letter-spacing:.09em; color:var(--peach); }
-  h2 { margin:0; font-size:44px; line-height:1.08; font-weight:800; }
-  ul.pts { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; font-size:17px; line-height:1.45; color:#efe6df; }
-  ul.pts li { display:flex; gap:12px; }
-  ul.pts svg { flex:none; margin-top:1px; }
-  .trial { flex:1 1 340px; min-width:0; background:#fff; color:var(--ink); border-radius:24px; padding:28px; display:flex; flex-direction:column; gap:14px; }
-  .trial .eb { color:#a8431a; }
-  .trial strong { font-size:26px; font-weight:800; line-height:1.2; }
-  .trial p { margin:0; font-size:15px; line-height:1.5; color:var(--muted); }
-  .btn { display:flex; align-items:center; justify-content:center; min-height:54px; border-radius:999px; background:var(--orange); color:var(--ink); font-weight:800; font-size:17px; text-decoration:none; transition:background .2s, transform .2s; }
-  .btn:hover { background:var(--orange-d); transform:translateY(-1px); }
+  h2 { margin:0; font-size:42px; line-height:1.08; font-weight:800; max-width:760px; }
+  .head p { margin:0; font-size:17px; color:#e6ddd6; }
+  .ways { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .way { background:#fff; color:var(--ink); border-radius:24px; overflow:hidden; display:flex; flex-direction:column; }
+  .way.club { box-shadow:0 0 0 3px var(--orange); }
+  .pic { position:relative; height:190px; overflow:hidden; background:#8fcf6a; }
+  .pic img { width:100%; height:100%; object-fit:cover; display:block; }
+  .pic img.px { image-rendering:pixelated; object-position:50% 45%; }
+  .pill { position:absolute; left:14px; top:14px; display:inline-flex; gap:6px; align-items:center; background:rgba(42,36,32,.85); color:#fff; font-size:12px; font-weight:800; letter-spacing:.06em; padding:6px 11px; border-radius:99px; }
+  .pill i { width:8px; height:8px; border-radius:50%; background:#e74c3c; animation:blink 1.4s infinite; }
+  @keyframes blink { 50% { opacity:.25; } }
+  .icons { position:absolute; left:12px; right:12px; bottom:10px; display:flex; gap:6px; }
+  .icons img { height:34px; image-rendering:pixelated; filter:drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+  .body { padding:24px 26px 26px; display:flex; flex-direction:column; gap:14px; flex:1; }
+  .tag { font-size:12.5px; font-weight:800; letter-spacing:.09em; color:#a8431a; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .tag b { color:var(--ink); letter-spacing:0; font-size:15px; }
+  .way h3 { margin:0; font-size:25px; line-height:1.15; font-weight:800; }
+  .way ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; font-size:15.5px; line-height:1.4; color:#3d332d; }
+  .way li { display:flex; gap:10px; } .way li svg { flex:none; margin-top:1px; }
+  .acts { margin-top:auto; padding-top:6px; display:flex; flex-direction:column; gap:10px; }
+  .btn { display:flex; align-items:center; justify-content:center; min-height:52px; border-radius:999px; font-weight:800; font-size:16.5px; text-decoration:none; transition:background .2s, transform .2s; text-align:center; padding:0 16px; }
+  .btn.o { background:var(--orange); color:var(--ink); } .btn.o:hover { background:var(--orange-d); }
+  .btn.l { border:2px solid var(--ink); color:var(--ink); } .btn.l:hover { background:var(--ink); color:#fff; }
+  .btn:hover { transform:translateY(-1px); }
   .btn:focus-visible, .link:focus-visible { outline:3px solid var(--orange); outline-offset:3px; }
-  .hr { height:1px; background:var(--line); }
-  .price { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline; justify-content:space-between; }
-  .price span { font-size:15px; color:var(--muted); }
-  .price b { font-size:18px; font-weight:800; }
-  .price b small { font-weight:500; color:var(--muted); font-size:15px; }
-  .link { font-size:15px; font-weight:700; color:#1b6f1b; }
-  .deal { display:flex; flex-direction:column; gap:8px; background:var(--peach); border-radius:16px; padding:14px 16px; }
+  .link { text-align:center; font-size:14.5px; font-weight:700; color:var(--green); }
+  .deal { background:var(--peach); border-radius:14px; padding:10px 14px; font-size:14px; line-height:1.4; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
   .deal[hidden] { display:none; }
-  .deal b { font-size:13px; font-weight:800; letter-spacing:.08em; color:#a8431a; }
-  .deal span { font-size:15px; line-height:1.45; color:var(--ink); }
-  .deal button { align-self:flex-start; border:1.5px dashed #a8431a; background:#fff; border-radius:10px; padding:6px 12px; font:inherit; font-weight:800; font-size:14px; color:var(--ink); cursor:pointer; min-height:36px; }
+  .deal button { border:1.5px dashed #a8431a; background:#fff; border-radius:9px; padding:4px 10px; font:inherit; font-weight:800; cursor:pointer; }
+  .free { text-align:center; font-size:15px; color:#e6ddd6; margin:-14px 0 0; }
+  .free b { color:#fff; }
   .hosts { display:flex; flex-direction:column; gap:16px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(176px, 1fr)); gap:14px; }
   .host { background:var(--ink2); border-radius:18px; padding:18px 16px; display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
   .host img { width:64px; height:64px; border-radius:50%; object-fit:cover; flex:none; background:#4a4038; }
   .host b { display:block; font-size:16px; font-weight:800; }
   .host span { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; font-size:13px; line-height:1.4; color:#d8cbc2; margin-top:3px; }
+  @media (max-width:860px) { .ways { grid-template-columns:1fr; } }
   @media (max-width:700px) {
-    .sec { padding:32px 20px 24px; border-radius:22px; gap:30px; }
-    h2 { font-size:32px; } ul.pts { font-size:15.5px; }
-    .trial { padding:22px; } .trial strong { font-size:22px; }
+    .sec { padding:32px 16px 22px; border-radius:22px; gap:26px; }
+    h2 { font-size:30px; } .head p { font-size:15.5px; }
+    .pic { height:160px; } .body { padding:20px 18px 20px; } .way h3 { font-size:22px; }
     .grid { grid-template-columns:minmax(0,1fr); gap:10px; }
     .host { flex-direction:row; gap:13px; padding:14px; } .host img { width:54px; height:54px; }
   }
+  @media (prefers-reduced-motion:reduce) { .pill i { animation:none; } .btn { transition:none; } }
 </style>
 </head>
 <body>
 <section class="sec" aria-labelledby="ttl">
-  <div class="top">
-    <div class="txt">
-      <div class="eb">THE MANDARIN ZEST CLUB</div>
-      <h2 id="ttl">Speak Chinese every week, with real people</h2>
-      <ul class="pts">
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f37a48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>20+ live sessions a month on video call: conversation, culture, grammar, reading and more</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f37a48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Hosted by native teachers and advanced learners, from beginner to advanced</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f37a48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Session notes and the Club app, now with Zest Town: flashcards, HSK words and a streak tree</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f37a48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>70% off all our materials, and Club prices on bootcamps</li>
-      </ul>
-    </div>
-    <div class="trial">
-      <div class="eb">NOT SURE YET?</div>
-      <strong id="trialH">Join one session for US$2.50</strong>
-      <p>Pick a session that fits your level and time zone. One trial per person.</p>
-      <a class="btn" id="trialBtn" target="_blank" rel="noopener">See trial sessions ↗</a>
-      <div class="hr"></div>
-      <div class="price"><span>Membership</span><b id="price"></b></div>
-      <div class="deal" id="deal" hidden><b id="dealT"></b><span id="dealS"></span><button type="button" id="dealC"></button></div>
-      <p>Cancel anytime. No contract. <a class="link" id="clubLink" target="_blank" rel="noopener">About the Club ↗</a></p>
-    </div>
+  <div class="head">
+    <div class="eb">TWO WAYS TO LEARN WITH US</div>
+    <h2 id="ttl">Start with the app. Add live speaking when you're ready.</h2>
+    <p>Both start with 7 days free. No card needed.</p>
   </div>
+
+  <div class="ways">
+    <article class="way">
+      <div class="pic"><img class="px" src="app/zt/town8-wide.png" alt="Zest Town, the map of the Mandarin Zest app">
+        <span class="pill">📱 THE APP</span>
+        <div class="icons" aria-hidden="true"><img src="app/zt/library.png" alt=""><img src="app/zt/house.png" alt=""><img src="app/zt/temple.png" alt=""><img src="app/zt/callig.png" alt=""><img src="app/zt/arcade.png" alt=""><img src="app/zt/post.png" alt=""></div></div>
+      <div class="body">
+        <div class="tag">SELF-STUDY <b id="selfPrice"></b></div>
+        <h3>The whole app, at your own pace</h3>
+        <ul id="selfList"></ul>
+        <div class="acts">
+          <a class="btn o" id="selfBtn" target="_blank" rel="noopener" data-t="trial self">Start free for 7 days ↗</a>
+          <a class="link" id="tourLink" target="_blank" rel="noopener" data-t="app tour">Take the app tour ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="way club">
+      <div class="pic"><img id="shot" src="sessions/s02.jpg" alt="A Mandarin Zest Club speaking session on Google Meet"><span class="pill"><i></i>LIVE ON GOOGLE MEET</span></div>
+      <div class="body">
+        <div class="tag">THE CLUB <b id="clubPrice"></b></div>
+        <h3>The app, plus live speaking every week</h3>
+        <ul id="clubList"></ul>
+        <div class="deal" id="deal" hidden><span id="dealS"></span><button type="button" id="dealC"></button></div>
+        <div class="acts">
+          <a class="btn l" id="clubBtn" target="_blank" rel="noopener" data-t="club page">See the Club ↗</a>
+          <a class="link" id="plansLink" target="_blank" rel="noopener" data-t="compare plans">Compare the plans ↗</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <p class="free">On the free trial or Self-Study? <b>Try one live session for US$2.50</b>, right from the app.</p>
+
   <div class="hosts">
-    <div class="eb">YOUR HOSTS</div>
+    <div class="eb">YOUR CLUB HOSTS</div>
     <div class="grid" id="grid" aria-live="polite"></div>
   </div>
 </section>
-<script src="club-offer.js?v=1"></script>
+<script src="club-offer.js?v=2"></script>
 <script>
-  // ═══ CONFIG: prices and links ═══
+  // ═══ CONFIG: prices, lists and links ═══
   var CONFIG = {
-    trial: "US$2.50",
-    monthly: "US$39/month",
-    yearly: "US$390/year",
-    trialUrl: "https://www.mandarinzest.com/mandarin-zest-club",   // page with the trial board
+    self: "US$10/month",
+    club: "US$39/month",
+    selfList: ["Graded readers and workbooks, HSK 1 to 6", "Smart flashcards and every New HSK word", "Character writing, games and letters in Chinese", "Streaks, XP and stickers to keep you going"],
+    clubList: ["<b>Everything in Self-Study</b>", "30+ live sessions a month, small groups by level", "Notes after every session, the private Discord", "70% off our materials, Club prices on bootcamps"],
+    appUrl: "https://app.mandarinzest.com",
+    tourUrl: "https://www.mandarinzest.com/mandarin-zest-app",
     clubUrl: "https://www.mandarinzest.com/mandarin-zest-club"
   };
-  document.getElementById("trialH").textContent = "Join one session for " + CONFIG.trial;
-  document.getElementById("trialBtn").href = CONFIG.trialUrl;
-  document.getElementById("clubLink").href = CONFIG.clubUrl;
-  document.getElementById("price").innerHTML = CONFIG.monthly + " <small>or " + CONFIG.yearly + "</small>";
+  var $ = function (id) { return document.getElementById(id); };
+  var TICK = function (c) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'; };
+  $("selfPrice").textContent = CONFIG.self; $("clubPrice").textContent = CONFIG.club;
+  $("selfList").innerHTML = CONFIG.selfList.map(function (t) { return "<li>" + TICK("#1b6f1b") + "<span>" + t + "</span></li>"; }).join("");
+  $("clubList").innerHTML = CONFIG.clubList.map(function (t) { return "<li>" + TICK("#e2632f") + "<span>" + t + "</span></li>"; }).join("");
+  $("selfBtn").href = CONFIG.appUrl; $("tourLink").href = CONFIG.tourUrl; $("clubBtn").href = CONFIG.clubUrl; $("plansLink").href = CONFIG.clubUrl;
+  $("shot").src = ["sessions/s02.jpg", "sessions/s05.jpg", "sessions/s01.jpg"][Math.floor(Math.random() * 3)];
   // seasonal Club offer (club-offer.js), back to normal by itself after the last day
   if (window.CLUB_OFFER) {
     var co = CLUB_OFFER;
-    document.getElementById("deal").hidden = false;
-    document.getElementById("dealT").textContent = co.name.toUpperCase() + " · " + co.pct + "% OFF · ENDS " + co.ends.toUpperCase();
-    document.getElementById("dealS").textContent = co.price + " for " + co.first + " instead of " + co.regular + ". Use the code at checkout.";
-    var cb = document.getElementById("dealC"); cb.textContent = co.code + " · tap to copy";
-    cb.addEventListener("click", function () { clubCopy(cb, co.code); });
+    $("deal").hidden = false;
+    $("dealS").innerHTML = "<b>" + co.name + ":</b> " + co.price + " for " + co.first + " instead of " + co.regular + ", until " + co.ends + ".";
+    $("dealC").textContent = co.code + " · tap to copy";
+    $("dealC").addEventListener("click", function () { clubCopy($("dealC"), co.code); });
   }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
-  function track(name) { try { window.top.postMessage({ mz:"track", event:"ViewContent", params:{ content_name:name }, ga:{ event:"select_content", params:{ content_type:"club_home", item_id:name } } }, "*"); } catch (e) {} }
-  document.getElementById("trialBtn").addEventListener("click", function () { track("trial sessions"); });
-  document.getElementById("clubLink").addEventListener("click", function () { track("club page"); });
+  document.querySelectorAll("[data-t]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var n = a.getAttribute("data-t");
+      try { window.top.postMessage(n === "trial self"
+        ? { mz:"track", event:"Lead", ga:{ event:"generate_lead", params:{ lead_source:"home two ways trial" } } }
+        : { mz:"track", event:"ViewContent", params:{ content_name:n }, ga:{ event:"select_content", params:{ content_type:"home_two_ways", item_id:n } } }, "*"); } catch (e) {}
+    });
+  });
 
   // hosts, in the same order as on the Club page
   fetch("hosts.json?v=" + Math.floor(Date.now() / 600000)).then(function (r) { return r.json(); }).then(function (h) {
-    document.getElementById("grid").innerHTML = Object.keys(h).map(function (k) {
+    $("grid").innerHTML = Object.keys(h).map(function (k) {
       var x = h[k];
       return '<div class="host"><img src="' + esc(x.photo) + '" alt="" loading="lazy"><div><b>' + esc(x.name) + '</b>' +
         (x.bio ? '<span>' + esc(x.bio) + '</span>' : '') + '</div></div>';
@@ -126,7 +161,7 @@
 
   // tell the website how tall this is (the <head> listener resizes the frame)
   function report() { var h = Math.ceil(document.documentElement.scrollHeight); try { parent.postMessage({ mz:"height", h:h }, "*"); } catch (e) {} }
-  new ResizeObserver(report).observe(document.body);
+  if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
   window.addEventListener("load", report);
 </script>
 </body>

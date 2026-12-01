@@ -57,19 +57,18 @@
   </div>
   <div class="txt">
     <h2 id="ttl">Your first Chinese conversation is closer than you think</h2>
-    <p>Join a real Club session, at your level, with a host who keeps it relaxed. Turn your camera on or off, it's up to you.</p>
+    <p>Learn the words in the app, then say them out loud in a live session at your level, with a host who keeps it relaxed. Try the app free for 7 days, no card needed.</p>
     <div class="btns">
       <a class="btn" id="trial" target="_blank" rel="noopener"></a>
       <a class="btn alt" id="guide" target="_blank" rel="noopener">Get the free guide</a>
     </div>
-    <span class="small">One trial session per person.</span>
+    <span class="small">Then Self-Study from US$10/month, or the Club with live sessions from US$39/month.</span>
   </div>
 </section>
 <script>
   // ═══ CONFIG ═══
   var CONFIG = {
-    trialPrice: "US$2.50",
-    trialUrl: "https://www.mandarinzest.com/mandarin-zest-club",
+    trialUrl: "https://app.mandarinzest.com",
     guideUrl: "https://www.mandarinzest.com/new-to-chinese-start-here"
   };
   // Real session screenshots (members' faces covered). One is picked at random on each visit.
@@ -83,10 +82,10 @@
   var s = SHOTS[Math.floor(Math.random() * SHOTS.length)];
   var img = document.getElementById("img"); img.src = s.src; img.alt = s.alt;
   document.getElementById("cap").textContent = "Mandarin Zest Club · " + s.cap;
-  var t = document.getElementById("trial"); t.href = CONFIG.trialUrl; t.textContent = "Try a Club session · " + CONFIG.trialPrice + " ↗";
+  var t = document.getElementById("trial"); t.href = CONFIG.trialUrl; t.textContent = "Start your 7-day free trial ↗";
   document.getElementById("guide").href = CONFIG.guideUrl;
   function track(name) { try { window.top.postMessage({ mz:"track", event:"ViewContent", params:{ content_name:name }, ga:{ event:"select_content", params:{ content_type:"home_final_cta", item_id:name } } }, "*"); } catch (e) {} }
-  t.addEventListener("click", function () { track("trial"); });
+  t.addEventListener("click", function () { track("free trial"); try { window.top.postMessage({ mz:"track", event:"Lead", ga:{ event:"generate_lead", params:{ lead_source:"home final cta trial" } } }, "*"); } catch (e) {} });
   document.getElementById("guide").addEventListener("click", function () { track("free guide"); });
   // tell the website how tall this is (the <head> listener resizes the frame)
   function report() { try { parent.postMessage({ mz:"height", h:Math.ceil(document.body.getBoundingClientRect().height + 8) }, "*"); } catch (e) {} }
