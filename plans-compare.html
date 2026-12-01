@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Study or Club? · Mandarin Zest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Free trial / Self-Study / Club, feature by feature (App & Club page, under pricing.html).
+     Edit the rows in ROWS at the bottom. Prices and links: same as pricing.html. Resizes itself. */
+  :root { --o:#f37a48; --od:#e2632f; --peach:#fdf1ea; --g:#1b6f1b; --gd:#173f17; --mint:#e6f1e1; --ink:#2a2420; --mu:#5c4f47; --line:#ecdcd2; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:transparent; }
+  body { font-family:'Outfit',system-ui,sans-serif; color:var(--ink); padding:10px 12px 16px; }
+  .wrap { max-width:1000px; margin:0 auto; }
+  .head { text-align:center; margin-bottom:20px; }
+  .eb { font-size:12.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#a8431a; }
+  h2 { margin:6px 0 6px; font-size:clamp(26px,3.6vw,36px); line-height:1.1; font-weight:800; }
+  .head p { margin:0; color:var(--mu); font-size:16.5px; }
+  .tbl { background:#fff; border:1px solid var(--line); border-radius:22px; overflow:hidden; }
+  .row { display:grid; grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)); align-items:center; border-top:1px solid var(--line); }
+  .row:first-child { border-top:0; }
+  .row > div { padding:13px 14px; font-size:15.5px; line-height:1.35; }
+  .row > div:not(:first-child) { text-align:center; }
+  .hd { background:var(--peach); position:sticky; top:0; }
+  .hd > div { font-weight:800; font-size:16px; }
+  .hd small { display:block; font-size:12.5px; font-weight:600; color:var(--mu); }
+  .hd .club { color:var(--od); }
+  .grp > div { padding:9px 14px !important; font-size:12px !important; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--g); background:#f7fbf5; text-align:left !important; grid-column:1/-1; }
+  .y { color:var(--g); font-weight:800; font-size:19px; }
+  .n { color:#c9bfb8; font-size:18px; }
+  .t { font-weight:700; font-size:14.5px; }
+  .clubcol { background:rgba(243,122,72,.06); }
+  .cta > div { padding:16px 10px; }
+  .btn { display:inline-block; border-radius:999px; padding:10px 16px; font-weight:800; font-size:14.5px; text-decoration:none; color:var(--ink); border:2px solid var(--ink); background:#fff; white-space:nowrap; }
+  .btn.o { background:var(--o); border-color:var(--o); }
+  .btn:hover { background:var(--ink); color:#fff; } .btn.o:hover { background:var(--od); border-color:var(--od); color:var(--ink); }
+  .foot { text-align:center; color:var(--mu); font-size:14px; margin-top:14px; }
+  @media (max-width:640px) {
+    body { padding:6px 4px 12px; }
+    .row { grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,.8fr)); }
+    .row > div { padding:10px 6px; font-size:13.5px; }
+    .row > div:first-child { padding-left:10px; }
+    .hd > div { font-size:13.5px; } .hd small { font-size:11px; }
+    .t { font-size:12px; } .btn { padding:8px 4px; font-size:12px; white-space:normal; width:100%; line-height:1.15; }
+    .cta > div { padding:12px 4px; } .cta > div:first-child { font-size:12.5px; padding-left:10px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><div class="eb">Compare the plans</div><h2>Self-Study or Club?</h2><p>The whole app is in both. The Club adds live speaking with our teachers.</p></div>
+  <div class="tbl" id="tbl"></div>
+  <p class="foot">Cancel anytime. Switch between Self-Study and the Club from your app (Me → Plan).</p>
+</div>
+<script>
+(function () {
+  var Y = '<span class="y" aria-label="Included">✓</span>', N = '<span class="n" aria-label="Not included">–</span>';
+  var ROWS = [
+    ["g", "In the app"],
+    ["Our HSK textbooks as step-by-step lessons (University)", Y, Y, Y],
+    ["Graded readers and workbooks, HSK 1 to 6 (Library)", Y, Y, Y],
+    ["Flashcards and every New HSK word (HSK Temple)", Y, Y, Y],
+    ["Character writing with stroke order (Calligraphy School)", Y, Y, Y],
+    ["Learning games (Arcade)", Y, Y, Y],
+    ["Letters to learners around the world (Post Office)", Y, Y, Y],
+    ["Streaks, XP, stickers and avatars", Y, Y, Y],
+    ["g", "Live speaking"],
+    ["Live sessions on Google Meet, 30+ a month, small groups by level", N, '<span class="t">1 trial for US$2.50</span>', '<span class="t" style="color:#1b6f1b">Unlimited</span>'],
+    ["Your host's notes after every session", N, N, Y],
+    ["Members, hongbao and the private Discord", N, N, Y],
+    ["g", "Extras"],
+    ["Discounts on bootcamps and trips", N, N, Y],
+    ["70% off our shop materials", N, N, Y],
+  ];
+  var head = '<div class="row hd"><div></div><div>Free trial<small>US$0 · 7 days</small></div><div>Self-Study<small>US$10/mo · US$99/yr</small></div><div class="club">Club<small>US$39/mo · US$390/yr</small></div></div>';
+  var body = ROWS.map(function (r) {
+    if (r[0] === "g") return '<div class="row grp"><div>' + r[1] + '</div></div>';
+    return '<div class="row"><div>' + r[0] + '</div><div>' + r[1] + '</div><div>' + r[2] + '</div><div class="clubcol">' + r[3] + '</div></div>';
+  }).join("");
+  var cta = '<div class="row cta"><div style="font-weight:700">No card needed for the trial</div>' +
+    '<div><a class="btn" data-plan="trial" href="https://app.mandarinzest.com" target="_blank" rel="noopener">Start free</a></div>' +
+    '<div><a class="btn" data-plan="self" href="https://buy.stripe.com/9B628r94B9Hn4vu9Gd6oo0z" target="_blank" rel="noopener">Self-Study</a></div>' +
+    '<div class="clubcol"><a class="btn o" data-plan="club" href="https://buy.stripe.com/5kQ8wPcgNf1H1ji19H6oo0A" target="_blank" rel="noopener">Join the Club</a></div></div>';
+  document.getElementById("tbl").innerHTML = head + body + cta;
+
+  // tracking (same events as pricing.html)
+  var VAL = { trial: 0, self: 10, club: 39 };
+  document.querySelectorAll("a[data-plan]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var p = a.getAttribute("data-plan");
+      try { window.top.postMessage(p === "trial"
+        ? { mz:"track", event:"Lead", ga:{ event:"generate_lead", params:{ lead_source:"plans-compare trial" } } }
+        : { mz:"track", event:"InitiateCheckout", params:{ value:VAL[p], currency:"USD" }, ga:{ event:"begin_checkout", params:{ currency:"USD", value:VAL[p], items:[{ item_id:p === "self" ? "self-monthly" : "club-monthly", item_name:p === "self" ? "Self-Study (monthly)" : "Club membership (monthly)", price:VAL[p], quantity:1 }] } } }, "*"); } catch (e) {}
+    });
+  });
+  function report() { try { parent.postMessage({ mz:"height", h:Math.ceil(document.documentElement.scrollHeight + 4) }, "*"); } catch (e) {} }
+  if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
+  window.addEventListener("load", report);
+})();
+</script>
+</body>
+</html>

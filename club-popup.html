@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mandarin Zest Club</title>
+<title>Mandarin Zest app · 7 days free</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Website pop-up card for the Club, same shape as shop-popup.html: a real session (top), what you get + price (middle),
-     "Try a session" (trial page) and "Discover the Club" (bottom). Fixed 4:5 shape, all sizes in vw so it scales
+  /* Website pop-up card for the app's 7-day free trial, same shape as shop-popup.html: Zest Town (top), what you get + price (middle),
+     "Start free" (the app) and "See the plans" (App & Club page) (bottom). Fixed 4:5 shape, all sizes in vw so it scales
      with the frame. Text, price and links: CONFIG below. Embed: see README (aspect-ratio 4/5). */
   :root { --ink:#2a2420; --orange:#f37a48; --orange-d:#e2632f; --green:#1b6f1b; --mint:#e6f1e1; }
   * { box-sizing:border-box; }
@@ -48,55 +48,53 @@
   .btn.main { background:var(--orange); color:var(--ink); } .btn.main:hover { background:var(--orange-d); }
   .btn.alt { background:var(--mint); color:#173f17; } .btn.alt:hover { background:#d5e9cd; }
   .btn:focus-visible { outline:.7vw solid #f8b48f; outline-offset:.6vw; }
+  .photo.town { background:#cfe8b0; }
+  .photo.town img { object-position:50% 60%; animation-duration:18s; }
+  .px { image-rendering:pixelated; }
+  .live.free { background:var(--orange); color:var(--ink); }
   @media (prefers-reduced-motion:reduce) { .photo img, .live i { animation:none; } }
 </style>
 </head>
 <body>
 <section class="card" aria-labelledby="ttl">
-  <div class="photo">
-    <span class="live"><i></i>LIVE ON GOOGLE MEET</span>
-    <img id="shot" src="sessions/s02.jpg" alt="A Mandarin Zest Club speaking session on Google Meet">
+  <div class="photo town">
+    <span class="live free">7 DAYS FREE · NO CARD</span>
+    <img id="shot" class="px" src="app/zt/town8-wide.png" alt="Zest Town, the map of the Mandarin Zest app">
   </div>
   <div class="body">
-    <div class="eyebrow">THE MANDARIN ZEST CLUB</div>
-    <h2 id="ttl">Speak Chinese <em>every week</em></h2>
+    <div class="eyebrow">THE MANDARIN ZEST APP</div>
+    <h2 id="ttl">Learn Chinese <em>in Zest Town</em></h2>
     <ul>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#9fd89f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>20+ live sessions a month</b> in small groups</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#9fd89f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Sorted by level</b>, from HSK 1 to advanced</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#9fd89f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>The Club app</b>: notes, flashcards, Zest Town</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#9fd89f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Our HSK textbooks</b> as step-by-step lessons</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#9fd89f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Readers, flashcards, writing</b> and games</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#9fd89f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Live speaking</b> with the Club plan</span></li>
     </ul>
     <div class="price"><b id="price"></b><span id="perSession"></span></div>
-    <span class="deal" id="deal" hidden></span>
   </div>
   <div class="actions">
-    <a class="btn main" id="trial" target="_blank" rel="noopener">Try a session ↗<small id="trialSmall"></small></a>
-    <a class="btn alt" id="club" target="_blank" rel="noopener">Discover the Club ↗<small>&nbsp;</small></a>
+    <a class="btn main" id="trial" target="_blank" rel="noopener">Start free ↗<small id="trialSmall"></small></a>
+    <a class="btn alt" id="club" target="_blank" rel="noopener">See the plans ↗<small id="clubSmall"></small></a>
   </div>
 </section>
-<script src="club-offer.js?v=1"></script>
 <script>
-  // ═══ CONFIG: price and links ═══
+  // ═══ CONFIG: text and links ═══
   var CONFIG = {
-    price: "US$39/month",
-    perSession: "under $2 a session",
-    trialPrice: "US$2.50 · one per person",
-    trial: "https://www.mandarinzest.com/mandarin-zest-club-trial-session",
+    price: "Free for 7 days",
+    perSession: "",
+    trialSmall: "No card needed",
+    clubSmall: "From US$10/month",
+    trial: "https://app.mandarinzest.com",
     club: "https://www.mandarinzest.com/mandarin-zest-club"
   };
-  // a different real session screenshot on each visit
-  document.getElementById("shot").src = ["sessions/s02.jpg", "sessions/s05.jpg", "sessions/s01.jpg"][Math.floor(Math.random() * 3)];
   document.getElementById("price").textContent = CONFIG.price;
   document.getElementById("perSession").textContent = CONFIG.perSession;
-  // seasonal Club offer (club-offer.js): discounted price + code, then back to normal by itself
-  if (window.CLUB_OFFER) {
-    var co = CLUB_OFFER;
-    document.getElementById("price").innerHTML = "<s>" + co.regular + "</s> " + co.price + '<small style="font-size:.5em;font-weight:700;white-space:nowrap"> 1st month</small>';
-    document.getElementById("perSession").textContent = "code " + co.code;
-    var eb = document.querySelector(".eyebrow"); eb.textContent = (co.name + " · " + co.pct + "% off " + co.first).toUpperCase(); eb.style.color = "#f8b28f";
-  }
-  document.getElementById("trialSmall").textContent = CONFIG.trialPrice;
+  document.getElementById("trialSmall").textContent = CONFIG.trialSmall;
+  document.getElementById("clubSmall").textContent = CONFIG.clubSmall;
   document.getElementById("trial").href = CONFIG.trial;
   document.getElementById("club").href = CONFIG.club;
+  document.getElementById("trial").addEventListener("click", function () {
+    try { window.top.postMessage({ mz:"track", event:"Lead", ga:{ event:"generate_lead", params:{ lead_source:"popup trial" } } }, "*"); } catch (e) {}
+  });
 </script>
 </body>
 </html>

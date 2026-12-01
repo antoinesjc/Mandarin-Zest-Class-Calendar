@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mandarin Zest app · Zest Town</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Short app overview for the App & Club page (and anywhere else). The full tour is /mandarin-zest-app.
+     ?cta=none hides the two buttons. Edit buildings in PLACES below. Resizes itself. */
+  :root { --o:#f37a48; --od:#e2632f; --peach:#fdf1ea; --g:#1b6f1b; --gd:#173f17; --ink:#2a2420; --mu:#5c4f47; --line:#ecdcd2; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:transparent; }
+  body { font-family:'Outfit',system-ui,sans-serif; color:var(--ink); padding:10px 12px 16px; }
+  .wrap { max-width:1060px; margin:0 auto; }
+  .head { text-align:center; margin-bottom:18px; }
+  .eb { font-size:12.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#a8431a; }
+  h2 { margin:6px 0 6px; font-size:clamp(26px,3.6vw,36px); line-height:1.1; font-weight:800; }
+  .head p { margin:0 auto; color:var(--mu); font-size:16.5px; max-width:620px; }
+  .town { border-radius:22px; overflow:hidden; border:1px solid var(--line); background:#cfe8b0; }
+  .town img { display:block; width:100%; aspect-ratio:16/7; object-fit:cover; object-position:50% 45%; image-rendering:pixelated; }
+  @media (max-width:600px) { .town img { aspect-ratio:4/3; } }
+  .px { image-rendering:pixelated; }
+  .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:16px; list-style:none; padding:0; }
+  .grid li { background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px 14px 15px; display:flex; flex-direction:column; gap:4px; }
+  .grid img { width:56px; height:56px; object-fit:contain; margin-bottom:4px; }
+  .grid b { font-size:16.5px; font-weight:800; }
+  .grid span { font-size:14.5px; color:var(--mu); line-height:1.4; }
+  .grid li.live { background:var(--peach); border-color:#f6cfb8; }
+  .tag { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.08em; color:#a8431a; text-transform:uppercase; }
+  .ctas { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:20px; }
+  .btn { display:inline-block; border-radius:999px; padding:13px 22px; font-weight:800; font-size:16px; text-decoration:none; color:var(--ink); border:2px solid var(--ink); background:#fff; }
+  .btn.o { background:var(--o); border-color:var(--o); }
+  .btn:hover { background:var(--ink); color:#fff; } .btn.o:hover { background:var(--od); border-color:var(--od); color:var(--ink); }
+  .note { text-align:center; color:var(--mu); font-size:14px; margin-top:10px; }
+  body.nocta .ctas, body.nocta .note { display:none; }
+  @media (max-width:860px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:420px) { .grid li { padding:12px; } .grid img { width:46px; height:46px; } .grid b { font-size:15px; } .grid span { font-size:13.5px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="eb">The Mandarin Zest app</div>
+    <h2>Your whole Chinese routine, in one little town</h2>
+    <p>Lessons, reading, flashcards, writing, games and letters. Every building in Zest Town trains a different skill.</p>
+  </div>
+  <div class="town"><picture><source media="(max-width:600px)" srcset="app/zt/town8-phone.png"><img src="app/zt/town8-wide.png" alt="Zest Town, the map of the Mandarin Zest app" loading="lazy"></picture></div>
+  <ul class="grid" id="grid"></ul>
+  <div class="ctas">
+    <a class="btn o" data-t="trial" href="https://app.mandarinzest.com" target="_blank" rel="noopener">Start your 7-day free trial</a>
+    <a class="btn" data-t="tour" href="https://www.mandarinzest.com/mandarin-zest-app" target="_blank" rel="noopener">Take the full tour</a>
+  </div>
+  <p class="note">No card needed. Works on your phone and computer.</p>
+</div>
+<script>
+(function () {
+  if (/[?&]cta=none/.test(location.search)) document.body.classList.add("nocta");
+  var PLACES = [
+    ["uni-gate.png", "University", "Our HSK textbooks as step-by-step lessons, with audio and exercises."],
+    ["library.png", "Library", "Graded readers and workbooks from HSK 1 to 6, free to read."],
+    ["house.png", "Flashcard Center", "Smart flashcards that bring words back right before you forget them."],
+    ["temple.png", "HSK Temple", "Every New HSK word, and how well you know each one."],
+    ["callig.png", "Calligraphy School", "Write characters stroke by stroke, with feedback."],
+    ["arcade.png", "Arcade", "Fight monsters with your Chinese. Games for every level."],
+    ["post.png", "Post Office", "Write letters in Chinese to learners around the world."],
+    ["tree-5.png", "Streak tree", "Study a little every day and watch your tree grow."]
+  ];
+  document.getElementById("grid").innerHTML = PLACES.map(function (p) {
+    return '<li' + (p[3] ? ' class="' + p[3] + '"' : '') + '><img class="px" src="app/zt/' + p[0] + '" alt="" loading="lazy"><b>' + p[1] + '</b><span>' + p[2] + '</span></li>';
+  }).join("");
+  document.querySelectorAll("a[data-t]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (a.getAttribute("data-t") !== "trial") return;
+      try { window.top.postMessage({ mz:"track", event:"Lead", ga:{ event:"generate_lead", params:{ lead_source:"app-overview trial" } } }, "*"); } catch (e) {}
+    });
+  });
+  function report() { try { parent.postMessage({ mz:"height", h:Math.ceil(document.documentElement.scrollHeight + 4) }, "*"); } catch (e) {} }
+  if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
+  window.addEventListener("load", report);
+})();
+</script>
+</body>
+</html>
