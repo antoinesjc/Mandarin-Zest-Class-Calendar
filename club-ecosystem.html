@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Mandarin Zest Club · everything in one place</title>
+<title>The Mandarin Zest app · everything in one place</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  /* The Club as a whole Chinese learning ecosystem: practise (Club app / Zest Town), community, live sessions, then the plans.
+  /* The Mandarin Zest app as a whole Chinese learning ecosystem (page /mandarin-zest-app): practise (Zest Town), community, live sessions (Club plan), then the 3 plans.
+     Since 1 Dec 2026: 7-day free trial, Self-Study (whole app) and Club (app + live sessions + community). Club-only features carry a "Club" tag.
      Every feature has a small live preview. Art copied from the club-app repo (app/zt/, app/books/, app/eco-art.js).
      Prices / Stripe links: same as pricing.html (Club offer from club-offer.js). Resizes itself (mz height message). */
   :root {
@@ -76,6 +77,13 @@
 
   /* feature cards */
   .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  .feat.wide { grid-column:1/-1; flex-direction:row; } .feat.wide .pv { flex:0 0 50%; height:auto; min-height:260px; } .feat.wide .ft { align-self:center; }
+  .pv.uni { background:#a9d97a; } .pv.uni > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; image-rendering:pixelated; }
+  .unic { position:relative; background:#fff; border-radius:16px; padding:14px 16px; width:min(86%,330px); box-shadow:0 10px 26px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:6px; }
+  .unic .uk { font-size:11px; font-weight:800; letter-spacing:.1em; color:#a8431a; } .unic b { font-size:26px; }
+  .unic .us { display:flex; flex-wrap:wrap; gap:5px; } .unic .us span { font-size:11.5px; font-weight:700; border-radius:99px; padding:3px 8px; background:#f2ece8; color:#5c4f47; }
+  .unic .us .ok { background:#e6f1e1; color:#1b6f1b; } .unic .us .on { background:#f37a48; color:#2a2420; }
+  .unic .bar { height:6px; border-radius:9px; background:#f2ece8; overflow:hidden; } .unic .bar i { display:block; height:100%; width:45%; background:#1b6f1b; }
   .feat { background:#fff; border:1px solid var(--line); border-radius:24px; overflow:hidden; display:flex; flex-direction:column; scroll-margin-top:20px; }
   .pv { height:230px; position:relative; overflow:hidden; background:var(--peach); display:flex; align-items:center; justify-content:center; }
   .ft { padding:16px 18px 18px; }
@@ -254,6 +262,8 @@
   .pbtn:hover { background:var(--ink); color:#fff; }
   .best .pbtn { background:var(--o); border-color:var(--o); font-weight:800; }
   .best .pbtn:hover { background:var(--od); border-color:var(--od); color:var(--ink); }
+  .plans.three .plan { flex:1 1 280px; max-width:360px; padding:32px 26px 26px; }
+  .ylink { text-align:center; font-size:14.5px; font-weight:700; color:var(--brick); text-decoration:none; margin-top:-6px; } .ylink:hover { text-decoration:underline; }
   .trial { font-size:16px; color:var(--mu); } .trial a { color:var(--brick); font-weight:800; }
 
   @media (max-width:960px) {
@@ -264,6 +274,7 @@
     .sh { grid-template-columns:1fr; }
   }
   @media (max-width:620px) {
+    .feat.wide { flex-direction:column; } .feat.wide .pv { flex:none; height:230px; min-height:0; }
     .w { padding:12px 10px 20px; gap:18px; }
     .grid { grid-template-columns:1fr; }
     .hero { border-radius:24px; padding:26px 18px; }
@@ -281,15 +292,15 @@
   <!-- ═══ HERO ═══ -->
   <header class="hero">
     <div>
-      <div class="eb">The Mandarin Zest Club</div>
+      <div class="eb">The Mandarin Zest app</div>
       <h1>Your whole Chinese learning world, <em>in one place</em></h1>
-      <p class="lead">Practise everything in the Club app, learn alongside a friendly community, and on top of it all, join live sessions with teachers every week. One membership, nothing else to juggle.</p>
-      <div class="acts"><a class="btn" href="#plans" data-go="plans">See the plans ↓</a><a class="btn line" href="https://www.mandarinzest.com/mandarin-zest-club-trial-session" target="_blank" rel="noopener" data-cta="trial hero">Try one session · US$2.50 ↗</a></div>
+      <p class="lead">Practise everything in one app, learn alongside a friendly community, and when you want to speak, join live sessions with teachers every week. Try it free for 7 days, no card needed.</p>
+      <div class="acts"><a class="btn" href="https://app.mandarinzest.com" target="_blank" rel="noopener" data-cta="free trial hero">Start your 7-day free trial ↗</a><a class="btn line" href="#plans" data-go="plans">See the plans ↓</a></div>
     </div>
     <div>
-      <div class="pyr" aria-label="The Club: practise, community and live sessions">
-        <div class="lay l1"><span class="tag">ON TOP</span><b>Live sessions with teachers</b><span>Small groups, every week, every level</span><div class="faces" id="heroFaces"></div></div>
-        <div class="lay l2"><b>A community</b><span>Members, streaks, hongbao and Discord</span><div class="fr" id="heroFruits"></div></div>
+      <div class="pyr" aria-label="The app: practise, community and live sessions">
+        <div class="lay l1"><span class="tag">CLUB PLAN</span><b>Live sessions with teachers</b><span>Small groups, every week, every level</span><div class="faces" id="heroFaces"></div></div>
+        <div class="lay l2"><b>A community</b><span>Letters and streaks, plus hongbao and Discord in the Club</span><div class="fr" id="heroFruits"></div></div>
         <div class="lay l3"><b>Practise everything</b><span>Flashcards, HSK, reading, writing, letters and games</span>
           <div class="ics"><img class="px" src="app/zt/house.png" alt=""><img class="px" src="app/zt/temple.png" alt=""><img class="px" src="app/zt/library.png" alt=""><img class="px" src="app/zt/callig.png" alt=""><img class="px" src="app/zt/post.png" alt=""><img class="px" src="app/zt/arcade.png" alt=""></div></div>
       </div>
@@ -308,11 +319,12 @@
   <section id="practise" style="display:flex;flex-direction:column;gap:18px;scroll-margin-top:20px">
     <div><div class="eb"><span class="num">1</span>Practise everything</div>
       <h2>Zest Town: every way to practise, one tap away</h2>
-      <p class="lead">The Club app is a little pixel town. Each building is a different way to learn Chinese, and they all work together: words from your sessions, books and the HSK lists end up in the same flashcards.</p></div>
+      <p class="lead">The app is a little pixel town. Each building is a different way to learn Chinese, and they all work together: words from your sessions, books and the HSK lists end up in the same flashcards.</p></div>
     <div class="townwrap">
       <div>
         <p>Tap a place to see it in action:</p>
         <div class="places">
+          <a href="#f-uni" data-go="f-uni"><img class="px" src="app/zt/uni-gate.png" alt="">University</a>
           <a href="#f-tree" data-go="f-tree"><img class="px" src="app/zt/tree-5.png" alt="">Streak tree</a>
           <a href="#f-cards" data-go="f-cards"><img class="px" src="app/zt/house.png" alt="">Flashcard Center</a>
           <a href="#f-temple" data-go="f-temple"><img class="px" src="app/zt/temple.png" alt="">HSK Temple</a>
@@ -324,10 +336,16 @@
           <a href="#f-forest" data-go="f-forest"><img class="px" src="app/zt/sign-forest.png" alt="">Magical Forest</a>
         </div>
       </div>
-      <div class="townimg"><img class="px" src="app/zt/town8-wide.png" alt="Zest Town in the Club app"><span class="fruitwalk" id="walker"></span></div>
+      <div class="townimg"><img class="px" src="app/zt/town8-wide.png" alt="Zest Town in the Mandarin Zest app"><span class="fruitwalk" id="walker"></span></div>
     </div>
 
     <div class="grid">
+      <article class="feat wide" id="f-uni"><div class="pv uni"><img class="px" src="app/zt/uni-campus4-wide.png" alt="">
+          <div class="unic"><span class="uk">FIRST COURSE · WELCOME TO CHINESE</span><b class="zh">你好！</b><div class="us"><span class="ok">Sounds ✓</span><span class="ok">Tones ✓</span><span class="on">Tips</span><span>Check</span></div><div class="bar"><i></i></div></div></div>
+        <div class="ft"><div class="bn"><img class="px" src="app/zt/uni-gate.png" alt="">University <span class="new">OPENING SOON</span></div><h3>Our HSK textbooks, lesson by lesson</h3>
+          <p>A campus at the top of Zest Town where you study our own textbooks lesson by lesson, with recordings and a check at the end of each section. The first course, Welcome to Chinese (pinyin, zhuyin and tones from our New HSK 1 textbook), is almost ready.</p>
+          <ul><li>Included in every plan</li><li>Pick up where you left off, on any device</li></ul></div></article>
+
       <article class="feat" id="f-cards"><div class="pv">
           <span class="due">🃏 12 due today</span>
           <div class="fc" id="fc"><div class="in"><div class="side"><span class="hz zh" id="fcF">朋友</span></div><div class="side back"><span class="hz zh" id="fcB">朋友</span><span class="pyw" id="fcP">péngyou</span><span class="mn" id="fcM">friend</span></div></div></div>
@@ -351,7 +369,7 @@
             <div class="page zh">小MZ今天第一次去<u>上学</u>，他很高兴。<span class="pop" id="pop"><b>上学</b> shàngxué · to go to school · <b>+ flashcard</b></span></div></div></div>
         <div class="ft"><div class="bn"><img class="px" src="app/zt/library.png" alt="">Library</div><h3>Read real stories in Chinese</h3>
           <p>Graded readers and workbooks from HSK 1 to 6, right in the app. Tap any word to see it, add it to your flashcards.</p>
-          <ul><li>One free book to start</li><li>Buy once, keep it on all your devices</li></ul></div></article>
+          <ul><li>Every book included in all plans</li><li>Your progress on all your devices</li></ul></div></article>
 
       <article class="feat" id="f-callig"><div class="pv">
           <div class="cg"><div class="cgbox"><svg class="grid" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0L100 100M100 0L0 100M50 0V100M0 50H100" stroke="#f6e3d9" stroke-width=".6" stroke-dasharray="2 2" fill="none"/></svg><div id="hwz"></div></div>
@@ -392,22 +410,22 @@
   <section class="comm" id="community" style="scroll-margin-top:20px">
     <div><div class="eb"><span class="num">2</span>A community</div>
       <h2>Learn with people, not alone</h2>
-      <p class="lead">Members from all over the world, at every level. See who's studying, cheer each other on, and chat any time.</p></div>
+      <p class="lead">Learners from all over the world, at every level. See who's studying and write letters in any plan. Member cards, hongbao and the private Discord come with the Club.</p></div>
     <div class="grid">
       <article class="feat" id="f-forest"><div class="pv"><div class="forest" id="forest" style="background-image:url(app/zt/forest5-wide.png)"><span class="cnt">🌳 6 members studied in the last 24 hours</span></div></div>
         <div class="ft"><div class="bn"><img class="px" src="app/zt/sign-forest.png" alt="">Magical Forest</div><h3>See who's studying today</h3>
-          <p>Everyone who opened the app in the last 24 hours, with their streak tree. Tap a fruit to see their tree and send them a hongbao.</p></div></article>
+          <p>Everyone who opened the app in the last 24 hours, with their streak tree. Tap a fruit to see their tree. Club members can send them a hongbao.</p></div></article>
       <article class="feat"><div class="pv"><div class="hb"><b class="zh">福</b></div><div class="hbx">🧧 From Mango<br><em>+30 XP</em></div></div>
-        <div class="ft"><div class="bn">🧧 Hongbao</div><h3>Send a red envelope</h3>
+        <div class="ft"><div class="bn">🧧 Hongbao <span class="new">CLUB</span></div><h3>Send a red envelope</h3>
           <p>One hongbao a month to give to any member. They get +30 XP and know it's from you.</p></div></article>
       <article class="feat"><div class="pv"><div class="nb"><div class="h">📌 Notice board 公告栏</div><div>🌳 Kiwi's tree reached day 30</div><div>📚 Peach finished a book</div><div>🏅 Lychee unlocked a sticker</div><div>✉️ 12 letters sent this week</div></div></div>
-        <div class="ft"><div class="bn"><img class="px" src="app/zt/noticeboard.png" alt="">Notice board</div><h3>Celebrate the Club's wins</h3>
+        <div class="ft"><div class="bn"><img class="px" src="app/zt/noticeboard.png" alt="">Notice board</div><h3>Celebrate everyone's wins</h3>
           <p>Streaks, finished books, new stickers: the last two weeks of wins, pinned in the forest.</p></div></article>
       <article class="feat"><div class="pv"><div class="lb" id="board"></div></div>
-        <div class="ft"><div class="bn">🏆 Members</div><h3>Member cards &amp; leaderboard</h3>
+        <div class="ft"><div class="bn">🏆 Members <span class="new">CLUB</span></div><h3>Member cards &amp; leaderboard</h3>
           <p>See everyone's avatar, level and country on the Club's world map, and climb the monthly leaderboard.</p></div></article>
       <article class="feat"><div class="pv" style="background:#5865f2"><div style="color:#fff;text-align:center;font-weight:800;font-size:20px"><div style="font-size:44px">💬</div>Club Discord</div></div>
-        <div class="ft"><div class="bn">💬 Discord</div><h3>A private chat for members</h3>
+        <div class="ft"><div class="bn">💬 Discord <span class="new">CLUB</span></div><h3>A private chat for members</h3>
           <p>Ask questions, share what you're learning and keep talking between sessions.</p></div></article>
       <article class="feat"><div class="pv"><div class="lb" id="pals"></div></div>
         <div class="ft"><div class="bn">✉️ Pen pals</div><h3>Friends who write back</h3>
@@ -417,9 +435,9 @@
 
   <!-- ═══ 3 · LIVE ═══ -->
   <section class="live" id="live" style="scroll-margin-top:20px">
-    <div><div class="eb"><span class="num" style="background:var(--o);color:var(--ink)">3</span>On top of it all</div>
+    <div><div class="eb"><span class="num" style="background:var(--o);color:var(--ink)">3</span>With the Club plan</div>
       <h2>Live sessions with teachers, every week</h2>
-      <p class="lead">Small groups on Google Meet, by level, from HSK 1 to advanced. Conversation, culture, grammar, characters and more. Join as many as you like.</p></div>
+      <p class="lead">Small groups on Google Meet, by level, from HSK 1 to advanced. Conversation, culture, grammar, characters and more. Club members join as many as they like; on the free trial or Self-Study, you can try one session for US$2.50.</p></div>
     <div class="grid">
       <article class="feat"><div class="pv"><div class="ss" id="ss"></div></div>
         <div class="ft"><div class="bn">📅 Sessions</div><h3>Pick your sessions, tap "I'm in"</h3>
@@ -453,26 +471,34 @@
 
   <!-- ═══ PLANS (same as pricing.html) ═══ -->
   <section class="plansec" id="plans">
-    <div><div class="eb">Join the Club</div><h2>Everything above, one membership</h2><p class="lead" style="margin:0 auto">Practise, community and live sessions with teachers. Cancel anytime.</p></div>
-    <div class="plans">
+    <div><div class="eb">Choose your plan</div><h2>Start free, then pick what fits</h2><p class="lead" style="margin:0 auto">The whole app is in every plan. The Club adds live speaking with our teachers. Cancel anytime.</p></div>
+    <div class="plans three">
       <div class="plan">
-        <span class="badge" id="deal" hidden></span>
-        <h3>Monthly</h3>
-        <div class="price" id="mprice"><span class="amount">US$39</span><span class="per">/ month</span></div>
-        <ul id="incl1"></ul>
-        <div class="small" id="msmall">Cancel anytime</div>
-        <a class="pbtn" data-plan="monthly" href="https://buy.stripe.com/5kQ8wPcgNf1H1ji19H6oo0A" target="_blank" rel="noopener">Join monthly</a>
+        <h3>Free trial</h3>
+        <div class="price"><span class="amount">US$0</span><span class="per">for 7 days</span></div>
+        <ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#228b22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Everything in Self-Study for a week</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#228b22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>No card needed</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#228b22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Keep your progress when you pick a plan</span></li></ul>
+        <div class="small">Sign up with your email in the app</div>
+        <a class="pbtn" data-plan="trial" href="https://app.mandarinzest.com" target="_blank" rel="noopener">Start free</a>
+      </div>
+      <div class="plan">
+        <h3>Self-Study</h3>
+        <div class="price"><span class="amount">US$10</span><span class="per">/ month</span></div>
+        <ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#228b22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>All of Zest Town: Library, flashcards, HSK Temple, Calligraphy School, Arcade, Post Office, and the University (opening soon)</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#228b22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Streaks, XP, stickers and avatars</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#228b22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Try one live session for US$2.50</span></li></ul>
+        <div class="small">Or US$99 a year (2 months free). Cancel anytime</div>
+        <a class="pbtn" data-plan="self" href="https://buy.stripe.com/9B628r94B9Hn4vu9Gd6oo0z" target="_blank" rel="noopener">Start Self-Study</a>
+        <a class="ylink" data-plan="self-y" href="https://buy.stripe.com/eVq28ra8Ff1Hd20f0x6oo0y" target="_blank" rel="noopener">or pay yearly, US$99 ↗</a>
       </div>
       <div class="plan best">
-        <span class="badge">Best value: 2 months free</span>
-        <h3>Yearly</h3>
-        <div class="price"><span class="amount">US$390</span><span class="per">/ year</span></div>
-        <ul id="incl2"></ul>
-        <div class="small">Renews yearly, cancel anytime</div>
-        <a class="pbtn" data-plan="yearly" href="https://buy.stripe.com/eVqcN5gx37zf2nmbOl6oo0B" target="_blank" rel="noopener">Join yearly</a>
+        <span class="badge" id="deal">Most popular</span>
+        <h3>Club</h3>
+        <div class="price" id="mprice"><span class="amount">US$39</span><span class="per">/ month</span></div>
+        <ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#228b22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Everything in Self-Study</b></span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#228b22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Unlimited live speaking sessions, 30+ a month</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#228b22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Notes after every session</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#228b22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Members, hongbao and the private Discord</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#228b22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>70% off our materials, Club prices on bootcamps</span></li></ul>
+        <div class="small" id="msmall">Or US$390 a year (2 months free). Cancel anytime</div>
+        <a class="pbtn" data-plan="club" href="https://buy.stripe.com/5kQ8wPcgNf1H1ji19H6oo0A" target="_blank" rel="noopener">Join the Club</a>
+        <a class="ylink" data-plan="club-y" href="https://buy.stripe.com/eVqcN5gx37zf2nmbOl6oo0B" target="_blank" rel="noopener">or pay yearly, US$390 ↗</a>
       </div>
     </div>
-    <p class="trial">Not sure yet? <a href="https://www.mandarinzest.com/mandarin-zest-club-trial-session" target="_blank" rel="noopener" data-cta="trial bottom">Try one live session for US$2.50 ↗</a> · Just the app? <a href="https://app.mandarinzest.com" target="_blank" rel="noopener" data-cta="free trial">Self-Study from US$10/month, free for 7 days ↗</a></p>
+    <p class="trial">Already have an account? <a href="https://app.mandarinzest.com" target="_blank" rel="noopener" data-cta="open app">Open the app ↗</a> · Switch plans anytime from Me → Plan.</p>
   </section>
 
 </div>
@@ -490,19 +516,20 @@
 
   // ---------- plans: same bullets and offer logic as pricing.html ----------
   var TICK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#228b22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
-  var INCL = ["Unlimited speaking sessions", "The Mandarin Zest Club App, now with Zest Town", "Private Discord community", "70% off all our materials", "Special prices on bootcamps and trips"];
-  $("incl1").innerHTML = $("incl2").innerHTML = INCL.map(function (t) { return "<li>" + TICK + t + "</li>"; }).join("");
-  if (window.CLUB_OFFER) {
+  if (window.CLUB_OFFER) { // seasonal Club deal (club-offer.js): first month of the monthly Club plan
     var co = CLUB_OFFER;
-    var dl = $("deal"); dl.hidden = false; dl.textContent = co.name + " · " + co.pct + "% off";
+    $("deal").textContent = co.name + " · " + co.pct + "% off";
     $("mprice").innerHTML = '<span class="amount"><s>' + co.regular + '</s>' + co.price + '</span><span class="per">for ' + co.first + ', then ' + co.regular + ' / month</span>';
-    $("msmall").innerHTML = 'Then ' + co.regular + '/month. Code <button type="button" class="codebtn" id="code">' + co.code + '</button> at checkout, until ' + co.ends + '. Cancel anytime.';
+    $("msmall").innerHTML = 'Code <button type="button" class="codebtn" id="code">' + co.code + '</button> at checkout, until ' + co.ends + '. Or US$390 a year. Cancel anytime.';
     $("code").addEventListener("click", function () { clubCopy(this, co.code); });
   }
+  var PL = { self:[10, "self-monthly", "Self-Study (monthly)"], "self-y":[99, "self-yearly", "Self-Study (yearly)"], club:[39, "club-monthly", "Club membership (monthly)"], "club-y":[390, "club-yearly", "Club membership (yearly)"] };
   document.querySelectorAll("a[data-plan]").forEach(function (a) {
     a.addEventListener("click", function () {
-      var y = a.getAttribute("data-plan") === "yearly", v = y ? 390 : (window.CLUB_OFFER ? CLUB_OFFER.value : 39);
-      track("plan", { event:"begin_checkout", params:{ currency:"USD", value:v, items:[{ item_id:y ? "club-yearly" : "club-monthly", item_name:y ? "Club membership (yearly)" : "Club membership (monthly)", price:v, quantity:1 }] } });
+      var k = a.getAttribute("data-plan");
+      if (k === "trial") { try { window.top.postMessage({ mz:"track", event:"Lead", ga:{ event:"generate_lead", params:{ lead_source:"app page trial" } } }, "*"); } catch (e) {} return; }
+      var p = PL[k], v = k === "club" && window.CLUB_OFFER ? CLUB_OFFER.value : p[0];
+      try { window.top.postMessage({ mz:"track", event:"InitiateCheckout", params:{ value:v, currency:"USD" }, ga:{ event:"begin_checkout", params:{ currency:"USD", value:v, items:[{ item_id:p[1], item_name:p[2], price:v, quantity:1 }] } } }, "*"); } catch (e) {}
     });
   });
   document.querySelectorAll("[data-cta]").forEach(function (a) { a.addEventListener("click", function () { track(a.getAttribute("data-cta")); }); });
