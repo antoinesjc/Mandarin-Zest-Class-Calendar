@@ -284,21 +284,21 @@
       </div>
     </div>
     <div class="offer club">
-      <a class="pic" href="https://www.mandarinzest.com/mandarin-zest-club" target="_blank" rel="noopener" data-cta="club"><img src="promo/mascot-laptop.png" alt="Mandarin Zest mascot on a laptop" loading="lazy"></a>
+      <a class="pic" href="https://app.mandarinzest.com" target="_blank" rel="noopener" data-cta="app"><img src="promo/mascot-laptop.png" alt="Mandarin Zest mascot on a laptop" loading="lazy"></a>
       <div>
-        <span class="tag">Mandarin Zest Club</span>
-        <h3>Say them out loud, every week</h3>
+        <span class="tag">The Mandarin Zest app</span>
+        <h3>Keep practising in Zest Town</h3>
         <ul>
-          <li>Live speaking sessions, HSK 1 friendly</li>
-          <li>Notes after every session</li>
-          <li>The Club app: HSK flashcards, Zest Town and the Library</li>
+          <li>Calligraphy School: write characters stroke by stroke</li>
+          <li>Flashcards, every HSK word and graded readers</li>
+          <li>With the Club: live speaking sessions every week</li>
         </ul>
-        <div class="price" id="clubPrice"><span class="new">US$39</span><span class="note">per month, cancel anytime</span></div>
+        <div class="price" id="clubPrice"><span class="new">Free</span><span class="note">for 7 days, no card needed</span></div>
         <div class="acts">
-          <a class="btn" href="https://www.mandarinzest.com/mandarin-zest-club" target="_blank" rel="noopener" data-cta="club">Join the Club ↗</a>
+          <a class="btn" href="https://app.mandarinzest.com" target="_blank" rel="noopener" data-cta="app trial">Start your free trial ↗</a>
           <button class="code" type="button" id="clubCode" hidden></button>
         </div>
-        <p class="alt" style="margin:10px 0 0">Not sure yet? <a href="https://www.mandarinzest.com/mandarin-zest-club" target="_blank" rel="noopener" data-cta="club trial">Try one session for US$2.50 ↗</a></p>
+        <p class="alt" style="margin:10px 0 0">Then Self-Study from US$10/month or the Club from US$39/month. <a href="https://www.mandarinzest.com/mandarin-zest-club" target="_blank" rel="noopener" data-cta="plans">See the plans ↗</a></p>
       </div>
     </div>
   </div>
@@ -341,7 +341,7 @@
       var bl = OFFER.off + " · " + OFFER.code; $("bookCode").textContent = bl; $("bookCode").hidden = false;
       $("bookCode").onclick = function () { copy(this, OFFER.code, bl); };
     }
-    if (window.CLUB_OFFER) {
+    if (false && window.CLUB_OFFER) { // the box now sells the free trial; Club deals show on the Club page
       $("clubPrice").innerHTML = '<span class="old">' + CLUB_OFFER.regular + '</span><span class="new">' + CLUB_OFFER.price + '</span><span class="note">' + CLUB_OFFER.name + ': ' + CLUB_OFFER.pct + '% off ' + CLUB_OFFER.first + '</span>';
       var cl = CLUB_OFFER.code; $("clubCode").textContent = cl; $("clubCode").hidden = false;
       $("clubCode").onclick = function () { copy(this, CLUB_OFFER.code, cl); };

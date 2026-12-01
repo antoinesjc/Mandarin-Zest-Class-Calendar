@@ -10,7 +10,7 @@
 <style>
   /* "Your Mandarin Zest hub" for the website's My account page (customer accounts, not the Club).
      Sections: Home (starter checklist), Stay updated (email → Start Here sheet), Community (Discord + socials),
-     The Club (preview + trial), Bootcamps (bootcamps.json, waitlist → Bootcamp waitlist sheet), Free tools.
+     The app (Zest Town + 7-day free trial, 1 Dec 2026; was the Club tab, key "club" kept for saved progress), Bootcamps (bootcamps.json, waitlist → Bootcamp waitlist sheet), Free tools.
      Checklist progress is saved in this browser. Links open in a new tab. Resizes itself. Embed: see README. */
   :root { --ink:#2a2420; --muted:#5c4f47; --green:#1b6f1b; --dk:#173f17; --mint:#e6f1e1; --peach:#fdf1ea; --orange:#f37a48; --orange-d:#e2632f; --brick:#a8431a; --line:#ece2da; --blue:#e3eef7; }
   * { box-sizing:border-box; }
@@ -94,6 +94,8 @@
   .shot img.on { opacity:1; }
   .shot .live { position:absolute; left:10px; bottom:10px; background:#fff; border-radius:999px; padding:6px 11px; font-size:12px; font-weight:800; display:flex; align-items:center; gap:6px; }
   .shot .live i { width:8px; height:8px; border-radius:50%; background:#e0492b; }
+  .shot img.px { image-rendering:pixelated; object-position:50% 40%; }
+  .shot .live.free { background:#f37a48; color:#2a2420; z-index:2; }
   .pts { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 14px; }
   .pts li { display:flex; gap:8px; font-size:14.5px; line-height:1.45; }
   .pts li svg { flex:none; margin-top:2px; }
@@ -141,7 +143,7 @@
     <button class="tab" role="tab" data-p="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
     <button class="tab" role="tab" data-p="updates"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z M4 7l8 6 8-6"/></svg>Stay updated<span class="ck" data-k="updates">✓</span></button>
     <button class="tab" role="tab" data-p="community"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M23 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8"/></svg>Community<span class="ck" data-k="community">✓</span></button>
-    <button class="tab" role="tab" data-p="club"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>The Club<span class="ck" data-k="club">✓</span></button>
+    <button class="tab" role="tab" data-p="club"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>The app<span class="ck" data-k="club">✓</span></button>
     <button class="tab" role="tab" data-p="bootcamps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4"/></svg>Bootcamps<span class="ck" data-k="bootcamps">✓</span></button>
     <button class="tab" role="tab" data-p="tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Free tools<span class="ck" data-k="tools">✓</span></button>
     <div class="prog"><span id="progT">0 of 5 done</span><div class="bar"><i id="progB" style="width:0"></i></div></div>
@@ -158,14 +160,14 @@
     <!-- UPDATES -->
     <section class="pane" id="p-updates" role="tabpanel">
       <div><div class="eb">STAY UPDATED</div><h2 style="margin-top:4px">Be the first to know</h2></div>
-      <p>New materials, bootcamp dates, Club news and the occasional Chinese tip. No spam, unsubscribe anytime.</p>
+      <p>New materials, bootcamp dates, app news and the occasional Chinese tip. No spam, unsubscribe anytime.</p>
       <form id="fUp" novalidate>
         <div class="form-body" style="display:flex;flex-direction:column;gap:10px">
           <div style="font-size:13.5px;font-weight:800">What would you like to hear about? <span style="font-weight:500;color:var(--muted)">(optional)</span></div>
           <div class="chips">
             <label><input type="checkbox" value="new materials"><span>New materials</span></label>
             <label><input type="checkbox" value="bootcamps"><span>Bootcamp dates</span></label>
-            <label><input type="checkbox" value="club"><span>The Club</span></label>
+            <label><input type="checkbox" value="club"><span>The app &amp; Club</span></label>
             <label><input type="checkbox" value="hsk"><span>HSK exam</span></label>
             <label><input type="checkbox" value="taiwan"><span>Taiwanese Mandarin</span></label>
           </div>
@@ -193,16 +195,16 @@
 
     <!-- CLUB -->
     <section class="pane" id="p-club" role="tabpanel">
-      <div><div class="eb">THE MANDARIN ZEST CLUB</div><h2 style="margin-top:4px">Ready to speak, not just read?</h2></div>
-      <div class="shot" id="shot"><span class="live"><i></i>Live every week</span></div>
-      <p>The Club is our speaking community: small-group conversation sessions online, at your level, with friendly hosts. It's a separate membership from your account here.</p>
+      <div><div class="eb">THE MANDARIN ZEST APP</div><h2 style="margin-top:4px">Keep learning in Zest Town, free for 7 days</h2></div>
+      <div class="shot" id="shot"><span class="live free">7 days free · no card</span></div>
+      <p>Our app gathers everything you need to keep going between downloads: graded readers, flashcards, every HSK word, writing, games and letters, in one little pixel town. Add live speaking sessions with the Club whenever you're ready. The app has its own sign-up, separate from your account here.</p>
       <ul class="pts" id="pts"></ul>
       <div class="deal" id="deal"></div>
       <div class="row">
-        <a class="btn" id="trial" href="https://www.mandarinzest.com/mandarin-zest-club" target="_blank" rel="noopener" data-mark="club">Try a session · US$2.50 ↗</a>
-        <a class="btn ghost" href="https://www.mandarinzest.com/mandarin-zest-club" target="_blank" rel="noopener" data-mark="club">Discover the Club ↗</a>
+        <a class="btn" id="trial" href="https://app.mandarinzest.com" target="_blank" rel="noopener" data-mark="club">Start your 7-day free trial ↗</a>
+        <a class="btn ghost" href="https://www.mandarinzest.com/mandarin-zest-app" target="_blank" rel="noopener" data-mark="club">Take the app tour ↗</a>
       </div>
-      <span style="font-size:13px;color:var(--muted)" id="clubPrice">Membership from US$39 a month, cancel anytime. One trial session per person.</span>
+      <span style="font-size:13px;color:var(--muted)" id="clubPrice">No card needed. Then Self-Study from US$10 a month, or the Club with live sessions from US$39 a month. <a href="https://www.mandarinzest.com/mandarin-zest-club" target="_blank" rel="noopener" style="color:#1b6f1b;font-weight:700">Compare the plans ↗</a></span>
     </section>
 
     <!-- BOOTCAMPS -->
@@ -227,9 +229,9 @@
   var SHEET_URL = "https://script.google.com/macros/s/AKfycbwPWbx4dg8r7HWMa_uMV-2ZH6Xis7VnzEWvUgVc8G3AUzY4lnrtaooCZGgsDrwHZ9VMYg/exec"; // Start Here sheet
   var WAITLIST_URL = "https://script.google.com/macros/s/AKfycbzI5QAO9wEhywb_Wm7GqwTQ9uPjAZEvU689N4eT25Ruja5iaj7S4Tp7FB4PClciMGs/exec"; // Bootcamp waitlist sheet
   var STEPS = [
-    ["updates", "Get our updates", "New materials, bootcamp dates and Club news"],
+    ["updates", "Get our updates", "New materials, bootcamp dates and app news"],
     ["community", "Join the community", "Our free Discord and our socials"],
-    ["club", "Discover the Club", "Speak Chinese live with other learners"],
+    ["club", "Try the app free", "7 days of Zest Town, no card needed"],
     ["bootcamps", "Check the bootcamps", "Short intensive courses with a teacher"],
     ["tools", "Try our free tools", "Level test, stroke order, pinyin and more"]
   ];
@@ -241,7 +243,7 @@
     ["Zhuyin (bopomofo)", "Learn the symbols used in Taiwan", "/learn-bopomofo-zhuyin", "ㄅ", "#e6f1e1", "#1b6f1b"],
     ["Learning calculator", "How long until your goal?", "/chinese-learning-calculator", "算", "#e3eef7", "#2f6fa3"]
   ];
-  var CLUB_PTS = ["Several 45-minute sessions every week", "Beginner to advanced, in small groups", "The Club app with Zest Town to practise in between", "70% off our materials for members"];
+  var CLUB_PTS = ["Graded readers and workbooks, HSK 1 to 6", "Smart flashcards and every New HSK word", "Character writing, games and letters in Chinese", "With the Club: 30+ live speaking sessions a month"];
 
   // saved progress (this browser only)
   var done = {};
@@ -289,8 +291,8 @@
   });
 
   // club
-  var SH = ["sessions/s02.jpg", "sessions/s05.jpg", "sessions/s01.jpg", "sessions/s03.jpg"], shot = document.getElementById("shot");
-  shot.insertAdjacentHTML("afterbegin", SH.map(function (s, i) { return '<img src="' + s + '" alt="A Club session on video call" class="' + (i ? "" : "on") + '" loading="lazy">'; }).join(""));
+  var SH = ["app/zt/town8-wide.png", "app/zt/town8-wide-winter.png", "sessions/s02.jpg", "app/zt/town8-wide-spring.png"], shot = document.getElementById("shot");
+  shot.insertAdjacentHTML("afterbegin", SH.map(function (s, i) { var px = s.indexOf("app/") === 0; return '<img src="' + s + '" alt="' + (px ? "Zest Town in the Mandarin Zest app" : "A live Club session on video call") + '" class="' + (i ? "" : "on") + (px ? " px" : "") + '" loading="lazy">'; }).join(""));
   var si = 0; setInterval(function () { var im = shot.querySelectorAll("img"); im[si].classList.remove("on"); si = (si + 1) % im.length; im[si].classList.add("on"); }, 3500);
   var tick = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b6f1b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
   document.getElementById("pts").innerHTML = CLUB_PTS.map(function (p) { return "<li>" + tick + "<span>" + p + "</span></li>"; }).join("");

@@ -3,12 +3,10 @@
  *
  * Every 10 minutes: looks at new rows in the Start Here sheet (the sheet that collects the emails of the
  * website forms). The first time an email address asks for any free PDF, it gets ONE welcome email
- * (from Mandarin Zest <mandarinzest@polylocal.eu>) presenting the Club + trial session, the upcoming
- * bootcamps and our textbooks. No attachment: people already download the PDF on the page.
+ * (from Mandarin Zest <mandarinzest@polylocal.eu>) about the Mandarin Zest app and its 7-day free trial (no card), and
+ * nothing else (since 1 Dec 2026; before: Club, bootcamps and textbooks). No attachment: people already download the PDF on the page.
  * Someone who takes 5 PDFs (5 rows) still gets the email only once. It does not touch the sheet's form script.
  *
- * Bootcamps are read live from the website's bootcamp list (bootcamps.json, updated daily),
- * so the email always shows what's currently open.
  * Rows that were already in the sheet before `setup` ran are never emailed.
  *
  * Set up (once):
@@ -18,7 +16,7 @@
  *  Test without waiting: run `sendTestToMe` (sends the email to the account running the script).
  *  To stop it: run `stop`.
  *
- * To edit the email: the texts are in TEXT and MATERIALS below (and the layout in buildEmail).
+ * To edit the email: the texts are in TEXT and TOWN below (and the layout in buildEmail).
  */
 
 var SITE = 'https://antoinesjc.github.io/Mandarin-Zest-Class-Calendar/';   // only read by the script, never shown in the email
@@ -31,57 +29,35 @@ var RID = '';   // id of the email being built
 
 /* ═══ TEXTS (edit freely; write \' for an apostrophe) ═══ */
 var TEXT = {
-  subject: 'Welcome to Mandarin Zest: what to do next',
+  subject: 'Your free week in Zest Town',
   hello: 'Hi,',
-  intro: 'Thanks for %PDF% from Mandarin Zest! We\'re a small team of advanced learners and native teachers, and we build everything to help you actually use your Chinese. Here\'s what we do.',
-  clubTitle: 'The Mandarin Zest Club',
-  clubText: 'Live speaking sessions on Google Meet every week, in small groups by level, from HSK 1 to advanced. After each session you get the notes, and between sessions you keep practising in the Club app.',
-  clubPrice: 'US$25 a month, cancel anytime. Club members also get 70% off our materials.',
-  trialButton: 'Try one session for US$2.50',
-  clubLink: 'Discover the Club',
-  townTag: 'INCLUDED IN THE CLUB',
-  townTitle: 'Zest Town: keep practising between sessions',
-  townText: 'The Club app turns your study time into a little town that grows with you.',
-  townLink: 'See everything the app can do',
-  bootTitle: 'Upcoming bootcamps',
-  bootText: 'Short, focused courses with live sessions and a small group.',
-  bootNone: 'New bootcamps are coming soon. You\'ll find them on our bootcamps page.',
-  matTitle: 'Our textbooks and materials',
-  matText: 'Written by advanced learners and checked by professional native teachers.',
-  matButton: 'See all our materials',
+  intro: 'Thanks for %PDF% from Mandarin Zest! The best way to make it stick: practise it a little every day in our app. You can use all of it free for 7 days, no card needed.',
+  heroTag: '7 DAYS FREE · NO CARD NEEDED',
+  heroTitle: 'Learn Chinese in Zest Town',
+  heroText: 'The Mandarin Zest app turns your study time into a little pixel town. Every building trains a different skill, and everything you learn ends up in the same flashcards.',
+  trialButton: 'Start my free week',
+  tourLink: 'Take the app tour',
+  townTitle: 'What\'s in town',
+  after: 'Sign up with your email in the app and start right away. After the 7 days, keep going with Self-Study from US$10 a month, or the Club with live speaking sessions from US$39 a month. Cancel anytime.',
+  ctaTitle: 'Ready for your first day?',
   outro: 'Questions? Just reply to this email, it comes straight to us.',
   sign: '加油！<br>The Mandarin Zest team',
   footer: 'You\'re receiving this one-time email because you used one of our free resources on mandarinzest.com.'
 };
 var LINKS = {
-  app: 'https://www.mandarinzest.com/mandarin-zest-app',
-  club: 'https://www.mandarinzest.com/mandarin-zest-club',
-  trial: 'https://www.mandarinzest.com/mandarin-zest-club-trial-session',
-  bootcamps: 'https://www.mandarinzest.com/bootcamps',
-  shop: 'https://www.mandarinzest.com/shop'
+  app: 'https://app.mandarinzest.com',                          // the app: sign up = 7-day free trial
+  tour: 'https://www.mandarinzest.com/mandarin-zest-app',       // the app page on the website
+  plans: 'https://www.mandarinzest.com/mandarin-zest-club'      // plans (Self-Study / Club)
 };
 // Zest Town buildings shown in the email (pictures from the app, enlarged in app/zt/email/)
 var TOWN = [
-  { img: 'tree-5.png', name: 'Streak tree', text: 'Join a session or review each day, and watch a seed grow into an orange tree.' },
-  { img: 'house.png', name: 'Flashcard Center', text: 'Review the words from your sessions and the HSK lists, a few new ones every day.' },
+  { img: 'library.png', name: 'Library', text: 'Graded readers and workbooks from HSK 1 to 6. Tap any word to add it to your flashcards.' },
+  { img: 'house.png', name: 'Flashcard Center', text: 'Smart flashcards that bring words back right before you forget them.' },
   { img: 'temple.png', name: 'HSK Temple', text: 'Every New HSK 1–9 word, how well you know each one, and a map of your progress.' },
-  { img: 'library.png', name: 'Library', text: 'Graded readers and workbooks from HSK 1 to 6. Add a book\'s words to your flashcards.' },
-  { img: 'callig.png', name: 'Calligraphy School', text: 'Look up any character, watch its strokes and practise writing it.' },
-  { img: 'post.png', name: 'Post Office', text: 'Write short letters in Chinese to other members and hosts, and get letters back.' },
-  { img: 'arcade.png', name: 'Arcade (new)', text: 'Learning games, starting with Character Clash <span style="white-space:nowrap">字妖大战</span>: beat ink monsters by picking the right meaning.' },
-  { img: 'gallery.png', name: 'Sticker Gallery', text: 'Collect stickers from bootcamps, reading and Club life.' },
-  { img: 'sign-forest.png', name: 'Magical Forest', text: 'See who else studied in the last 24 hours, with their streaks.' }
-];
-var MATERIALS = [
-  { name: 'NEW HSK 1: A Comprehensive Introduction to the Chinese Language',
-    url: 'https://www.mandarinzest.com/shop/new-hsk-1-a-comprehensive-introduction-to-the-chinese-language-10',
-    img: 'https://www.mandarinzest.com/web/image/product.template/10/image_256' },
-  { name: 'TOCFL Novice 1: Beginner Mandarin, One Real Conversation at a Time',
-    url: 'https://www.mandarinzest.com/shop/textbooks-3/tocfl-novice-1-beginner-mandarin-one-real-conversation-at-a-time-60',
-    img: 'https://www.mandarinzest.com/web/image/product.template/60/image_256' },
-  { name: 'Unlocking Chinese Characters: understanding the Chinese writing system',
-    url: 'https://www.mandarinzest.com/shop/textbooks-3/unlocking-chinese-characters-a-guide-on-understanding-the-chinese-writing-system-26',
-    img: 'https://www.mandarinzest.com/web/image/product.template/26/image_256' }
+  { img: 'callig.png', name: 'Calligraphy School', text: 'Watch any character\'s strokes and practise writing it.' },
+  { img: 'arcade.png', name: 'Arcade', text: 'Learning games, like Character Clash <span style="white-space:nowrap">字妖大战</span>: beat ink monsters by picking the right meaning.' },
+  { img: 'post.png', name: 'Post Office', text: 'Write short letters in Chinese to other learners, and get letters back.' },
+  { img: 'tree-5.png', name: 'Streak tree', text: 'Study a little each day and watch a seed grow into an orange tree.' }
 ];
 
 /* ═══ which sign-ups count as "free PDF" (start of the source written by each widget) ═══ */
@@ -111,7 +87,7 @@ function sendPdfEmails() {
     var data = sh.getRange(1, 1, last, sh.getLastColumn()).getValues();
     var done = {};   // emails that already got the welcome email
     for (var r = 1; r < data.length; r++) if (/^sent/i.test(String(data[r][cols.status - 1] || ''))) done[String(data[r][cols.email - 1]).trim().toLowerCase()] = 1;
-    var budget = 40, boot = null;   // max 40 per run, far below Gmail's daily limit
+    var budget = 40;   // max 40 per run, far below Gmail's daily limit
     for (var i = 1; i < data.length; i++) {
       var st0 = String(data[i][cols.status - 1] || '');
       if (st0 && !(st0 === 'not a PDF' && pdfName(data[i][cols.source - 1]))) continue;   // rows skipped before a source was added get another chance
@@ -122,9 +98,8 @@ function sendPdfEmails() {
       if (done[email]) { cell.setValue('already welcomed'); continue; }
       if (budget <= 0) break;
       try {
-        if (!boot) boot = upcomingBootcamps();
         var rid = Utilities.getUuid().replace(/-/g, '').slice(0, 20);
-        sendWelcome(email, name, boot, rid);
+        sendWelcome(email, name, rid);
         done[email] = 1; budget--;
         cell.setValue('sent ' + Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd HH:mm'));
         sh.getRange(i + 1, cols.rid).setValue(rid);
@@ -164,17 +139,13 @@ function updateClicks(sh, cols) {
 }
 
 /* ---------- the email ---------- */
-function sendWelcome(email, pdfLabel, boot, rid) {
+function sendWelcome(email, pdfLabel, rid) {
   RID = rid || '';
-  var photo = null;
-  try { photo = UrlFetchApp.fetch(SITE + 'sessions/s02.jpg').getBlob().setName('club-session.jpg'); } catch (e) {}
   var imgs = {};
-  if (photo) imgs.session = photo;
-  ['town8-phone.png'].concat(TOWN.map(function (t) { return t.img; })).forEach(function (f) {
+  ['town8-wide.png'].concat(TOWN.map(function (t) { return t.img; })).forEach(function (f) {
     try { imgs['zt_' + f.replace(/\W/g, '_')] = UrlFetchApp.fetch(SITE + 'app/zt/email/' + f).getBlob().setName(f); } catch (e) {}
   });
-  var opts = { to: email, subject: TEXT.subject, htmlBody: buildEmail(pdfLabel, boot, !!photo, imgs) };
-  opts.inlineImages = imgs;
+  var opts = { to: email, subject: TEXT.subject, htmlBody: buildEmail(pdfLabel, imgs), inlineImages: imgs };
   RID = '';
   mzSend(opts);
 }
@@ -187,80 +158,45 @@ function tag(url, content) {
   if (!GO || !RID) return full;
   return GO + '?r=' + RID + '&l=' + slug + '&u=' + encodeURIComponent(full);
 }
-function buildEmail(pdfLabel, boot, withPhoto, imgs) {
+function buildEmail(pdfLabel, imgs) {
   imgs = imgs || {};
   var zt = function (f) { var k = 'zt_' + f.replace(/\W/g, '_'); return imgs[k] ? 'cid:' + k : ''; };
-  var ink = '#2a2420', muted = '#5c4f47', orange = '#f37a48', brick = '#a8431a';
-  var btn = function (href, label, bg, fg) { return '<a href="' + href + '" style="display:inline-block;background:' + bg + ';color:' + fg + ';text-decoration:none;font-weight:bold;font-size:15px;padding:12px 22px;border-radius:999px">' + label + '</a>'; };
-  var h2 = function (t) { return '<h2 style="margin:0 0 6px;font-size:21px;line-height:1.25;color:' + ink + '">' + t + '</h2>'; };
+  var ink = '#2a2420', muted = '#5c4f47', orange = '#f37a48';
+  var btn = function (href, label) { return '<a href="' + href + '" style="display:inline-block;background:' + orange + ';color:' + ink + ';text-decoration:none;font-weight:bold;font-size:16px;padding:13px 26px;border-radius:999px">' + label + '</a>'; };
   var p = function (t, extra) { return '<p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:' + ink + ';' + (extra || '') + '">' + t + '</p>'; };
 
-  var club = '<tr><td style="padding:22px;background:#173f17;border-radius:18px;color:#fff">' +
-    (withPhoto ? '<img src="cid:session" alt="A Mandarin Zest Club session" width="516" style="display:block;width:100%;max-width:516px;height:auto;border-radius:12px;margin:0 0 16px">' : '') +
-    '<div style="font-size:12px;font-weight:bold;letter-spacing:1.5px;color:#9fd49f;margin-bottom:4px">LIVE EVERY WEEK</div>' +
-    '<h2 style="margin:0 0 8px;font-size:22px;color:#fff">' + TEXT.clubTitle + '</h2>' +
-    '<p style="margin:0 0 10px;font-size:15px;line-height:1.55;color:#fff">' + TEXT.clubText + '</p>' +
-    '<p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#cfe5c7">' + TEXT.clubPrice + '</p>' +
-    btn(tag(LINKS.trial, 'trial-button'), TEXT.trialButton, orange, ink) +
-    '&nbsp;&nbsp;<a href="' + tag(LINKS.club, 'club-link') + '" style="color:#fff;font-size:14px;font-weight:bold">' + TEXT.clubLink + '</a>' +
+  var hero = '<tr><td style="padding:22px;background:#173f17;border-radius:18px;color:#fff">' +
+    (zt('town8-wide.png') ? '<img src="' + zt('town8-wide.png') + '" alt="Zest Town, the map of the Mandarin Zest app" width="516" style="display:block;width:100%;max-width:516px;height:auto;border-radius:12px;margin:0 0 16px;image-rendering:pixelated">' : '') +
+    '<div style="font-size:12px;font-weight:bold;letter-spacing:1.5px;color:#9fd49f;margin-bottom:4px">' + TEXT.heroTag + '</div>' +
+    '<h2 style="margin:0 0 8px;font-size:23px;color:#fff">' + TEXT.heroTitle + '</h2>' +
+    '<p style="margin:0 0 16px;font-size:15px;line-height:1.55;color:#fff">' + TEXT.heroText + '</p>' +
+    btn(tag(LINKS.app, 'trial-button'), TEXT.trialButton) +
+    '&nbsp;&nbsp;<a href="' + tag(LINKS.tour, 'app-tour') + '" style="color:#fff;font-size:14px;font-weight:bold">' + TEXT.tourLink + '</a>' +
     '</td></tr>';
 
-
-  var town = '<tr><td style="padding:14px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e6f1e1;border-radius:18px"><tr>' +
-    (zt('town8-phone.png') ? '<td width="150" valign="top" style="padding:20px 0 20px 20px"><img src="' + zt('town8-phone.png') + '" alt="Zest Town" width="130" style="display:block;width:130px;height:auto;border-radius:12px;image-rendering:pixelated"></td>' : '') +
-    '<td valign="top" style="padding:20px">' +
-    '<div style="font-size:12px;font-weight:bold;letter-spacing:1.5px;color:#1b6f1b;margin-bottom:4px">' + TEXT.townTag + '</div>' +
-    '<h2 style="margin:0 0 6px;font-size:19px;line-height:1.25;color:' + ink + '">' + TEXT.townTitle + '</h2>' +
-    '<p style="margin:0 0 10px;font-size:14px;line-height:1.5;color:' + muted + '">' + TEXT.townText + '</p>' +
+  var town = '<tr><td style="padding:14px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e6f1e1;border-radius:18px"><tr><td style="padding:20px">' +
+    '<h2 style="margin:0 0 8px;font-size:19px;line-height:1.25;color:' + ink + '">' + TEXT.townTitle + '</h2>' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
     TOWN.map(function (t) {
-      return '<tr><td width="40" valign="top" style="padding:5px 8px 5px 0">' + (zt(t.img) ? '<img src="' + zt(t.img) + '" alt="" width="36" style="display:block;width:36px;height:auto;image-rendering:pixelated">' : '') + '</td>' +
-        '<td valign="top" style="padding:5px 0;font-size:13.5px;line-height:1.4;color:' + ink + '"><b>' + t.name + '</b><br><span style="color:' + muted + '">' + t.text + '</span></td></tr>';
+      return '<tr><td width="44" valign="top" style="padding:6px 8px 6px 0">' + (zt(t.img) ? '<img src="' + zt(t.img) + '" alt="" width="38" style="display:block;width:38px;height:auto;image-rendering:pixelated">' : '') + '</td>' +
+        '<td valign="top" style="padding:6px 0;font-size:14px;line-height:1.45;color:' + ink + '"><b>' + t.name + '</b><br><span style="color:' + muted + '">' + t.text + '</span></td></tr>';
     }).join('') +
-    '</table><p style="margin:12px 0 0"><a href="' + tag(LINKS.app, 'app-button') + '" style="display:inline-block;background:#1b6f1b;color:#fff;text-decoration:none;font-weight:bold;font-size:14px;padding:10px 18px;border-radius:999px">' + TEXT.townLink + ' →</a></p></td></tr></table></td></tr>';
-  var bootRows = boot.length ? boot.map(function (b) {
-    var price = b.datesTbd || !b.price ? 'Waitlist open' : (b.early && !earlyOver(b) ? 'From ' + b.early + ' (early bird)' : 'From ' + b.price) + (b.club ? ' · Club members ' + b.club : '');
-    return '<tr><td style="padding:12px 0;border-top:1px solid #ecdcd2">' +
-      '<a href="' + tag(b.url, 'bootcamp-' + b.title) + '" style="font-size:16px;font-weight:bold;color:' + ink + ';text-decoration:none">' + b.title + '</a>' +
-      '<div style="font-size:14px;color:' + muted + ';line-height:1.5;margin-top:2px">' + [b.dates, b.format, b.level].filter(Boolean).join(' · ') + '</div>' +
-      '<div style="font-size:14px;margin-top:4px"><span style="color:' + brick + ';font-weight:bold">' + price + '</span> &nbsp;<a href="' + tag(b.url, 'bootcamp-' + b.title) + '" style="color:' + brick + '">' + (b.datesTbd || !b.price ? 'Join the waitlist' : 'See the bootcamp') + ' →</a></div>' +
-      '</td></tr>';
-  }).join('') : '<tr><td style="padding:10px 0;font-size:14px;color:' + muted + '">' + TEXT.bootNone + '</td></tr>';
-  var bootcamps = '<tr><td style="padding:26px 4px 0">' + h2(TEXT.bootTitle) + p(TEXT.bootText, 'color:' + muted) +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + bootRows + '</table>' +
-    '<p style="margin:8px 0 0;font-size:14px"><a href="' + tag(LINKS.bootcamps, 'all-bootcamps') + '" style="color:' + brick + ';font-weight:bold">All bootcamps →</a></p></td></tr>';
+    '</table></td></tr></table></td></tr>';
 
-  var mats = '<tr><td style="padding:26px 4px 0">' + h2(TEXT.matTitle) + p(TEXT.matText, 'color:' + muted) +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
-    MATERIALS.map(function (m) {
-      return '<td width="33%" valign="top" style="padding:0 5px;text-align:center">' +
-        '<a href="' + tag(m.url, 'book-' + m.name.split(':')[0]) + '" style="text-decoration:none;color:' + ink + '"><img src="' + m.img + '" alt="" width="150" style="display:block;width:100%;max-width:150px;height:auto;margin:0 auto 8px;border-radius:10px;background:#fdf1ea">' +
-        '<span style="font-size:13px;line-height:1.35;font-weight:bold;display:block">' + m.name + '</span></a>' +
-        '</td>';
-    }).join('') +
-    '</tr></table><p style="margin:16px 0 0;text-align:center">' + btn(tag(LINKS.shop, 'shop-button'), TEXT.matButton, '#fdf1ea', ink) + '</p></td></tr>';
+  var cta = '<tr><td style="padding:26px 4px 0;text-align:center">' +
+    '<h2 style="margin:0 0 8px;font-size:21px;line-height:1.25;color:' + ink + '">' + TEXT.ctaTitle + '</h2>' +
+    p(TEXT.after, 'color:' + muted + ';text-align:center') +
+    '<p style="margin:4px 0 0">' + btn(tag(LINKS.app, 'trial-button-2'), TEXT.trialButton) + '</p>' +
+    '<p style="margin:12px 0 0;font-size:14px"><a href="' + tag(LINKS.plans, 'plans') + '" style="color:#a8431a;font-weight:bold">Compare the plans →</a></p></td></tr>';
 
   return '<div style="background:#fffaf6;padding:20px 10px;font-family:Arial,Helvetica,sans-serif">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto"><tbody>' +
     '<tr><td style="padding:0 4px 18px">' + p(TEXT.hello) + p(TEXT.intro.replace('%PDF%', pdfLabel)) + '</td></tr>' +
-    club + town + bootcamps + mats +
+    hero + town + cta +
     '<tr><td style="padding:26px 4px 0">' + p(TEXT.outro) + p(TEXT.sign) +
     '<p style="margin:18px 0 0;padding-top:10px;border-top:1px solid #ecdcd2;font-size:12px;color:#8a7b72">' + TEXT.footer + '</p></td></tr>' +
     '</tbody></table></div>';
 }
-
-// bootcamps still open (or with a waitlist), soonest first, max 3
-function upcomingBootcamps() {
-  var list = [];
-  try { list = JSON.parse(UrlFetchApp.fetch(SITE + 'bootcamps.json?t=' + Date.now()).getContentText()).bootcamps || []; } catch (e) {}
-  var today = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd');
-  return list.filter(function (b) {
-    if (b.signupBy && b.signupBy < today) return false;
-    if (b.start && b.start < today) return false;
-    return true;
-  }).sort(function (a, b) { return (a.start || '9999') < (b.start || '9999') ? -1 : 1; }).slice(0, 3);
-}
-function earlyOver(b) { return b.earlyEnds && b.earlyEnds < Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd'); }
 
 /* ---------- set up / test / stop ---------- */
 function setup() {
@@ -277,7 +213,7 @@ function setup() {
     (aliasOk ? 'Emails will come from ' + FROM + '.' : 'WARNING: ' + FROM + ' is not under "Send mail as" for ' + Session.getEffectiveUser().getEmail() + ', emails will come from that account.'));
 }
 function sendTestToMe() {
-  sendWelcome(Session.getEffectiveUser().getEmail(), 'downloading the New HSK 1 vocabulary list', upcomingBootcamps());
+  sendWelcome(Session.getEffectiveUser().getEmail(), 'downloading the New HSK 1 vocabulary list');
   Logger.log('Test sent to ' + Session.getEffectiveUser().getEmail());
 }
 function stop() {
