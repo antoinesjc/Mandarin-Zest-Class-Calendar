@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mandarin Zest Club</title>
+<title>Try the Mandarin Zest app free for 7 days</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
 <style>
-  /* Fills whatever height the frame has. EDIT TEXT AND LINKS DIRECTLY IN THE HTML BELOW. */
+  /* Blog banner for the app (1 Dec 2026, was the Club chat banner). Fills whatever height the frame has.
+     EDIT TEXT AND LINKS DIRECTLY IN THE HTML BELOW. */
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: transparent; }
   body { font-family: 'Outfit', system-ui, sans-serif; color: #fff; padding: 4px; }
@@ -37,67 +38,68 @@
   .side { font-size: 14px; color: #d9cec6; }
   .short { display: none; }
 
-  /* chat: bubbles pop in one after another, hold, then start again */
-  .visual {
-    flex: 0 0 150px; min-height: 150px; align-self: stretch; border-radius: 14px; background: #3a322c;
-    display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 18px;
-  }
-  .bubble {
-    font-family: 'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', serif; font-size: 17px; font-weight: 700;
-    padding: 7px 12px; line-height: 1.2; white-space: nowrap;
-    opacity: 0; animation: pop 7s infinite both;
-  }
-  .b1 { align-self: flex-start; background: #f37a48; color: #2a2420; border-radius: 14px 14px 14px 4px; transform-origin: bottom left; animation-delay: .3s; }
-  .b2 { align-self: flex-end; background: #fff; color: #2a2420; border-radius: 14px 14px 4px 14px; transform-origin: bottom right; animation-name: pop2; animation-delay: .3s; }
-  .b3 { align-self: flex-start; background: #9fd89f; color: #173f17; border-radius: 14px 14px 14px 4px; transform-origin: bottom left; animation-name: pop3; animation-delay: .3s; }
-  @keyframes pop  { 0% { opacity: 0; transform: scale(.4) translateY(8px); } 4% { opacity: 1; transform: scale(1.08); } 7%, 82% { opacity: 1; transform: scale(1); } 90%, 100% { opacity: 0; transform: scale(.95) translateY(-4px); } }
-  @keyframes pop2 { 0%, 14% { opacity: 0; transform: scale(.4) translateY(8px); } 18% { opacity: 1; transform: scale(1.08); } 21%, 82% { opacity: 1; transform: scale(1); } 90%, 100% { opacity: 0; transform: scale(.95) translateY(-4px); } }
-  @keyframes pop3 { 0%, 28% { opacity: 0; transform: scale(.4) translateY(8px); } 32% { opacity: 1; transform: scale(1.08); } 35%, 82% { opacity: 1; transform: scale(1); } 90%, 100% { opacity: 0; transform: scale(.95) translateY(-4px); } }
+  /* visual: a phone showing Zest Town, app moments popping up (MOMENTS in the script) */
+  .visual { flex: 0 0 150px; align-self: stretch; min-height: 200px; border-radius: 14px; background: #3a322c; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; padding: 14px 0; }
+  .phone { width: 116px; height: 220px; background: #14110f; border-radius: 19px; padding: 5px; box-shadow: 0 12px 24px rgba(0,0,0,.35); transform: rotate(-3deg); }
+  .scr { position: relative; width: 100%; height: 100%; border-radius: 15px; overflow: hidden; background: #8fcf6a; }
+  .scr img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; image-rendering: pixelated; display: block; }
+  .tag { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); white-space: nowrap; background: #f37a48; color: #2a2420; font-size: 9px; font-weight: 800; letter-spacing: .06em; padding: 2px 7px; border-radius: 99px; }
+  .note { position: absolute; left: 5px; right: 5px; bottom: 7px; display: flex; gap: 5px; align-items: center; background: #fff; color: #2a2420; border-radius: 10px; padding: 5px 6px;
+    box-shadow: 0 6px 12px rgba(0,0,0,.3); transition: transform .3s cubic-bezier(.3,1.5,.5,1), opacity .2s; }
+  .note.out { transform: translateY(10px) scale(.9); opacity: 0; }
+  .note i { font-style: normal; font-size: 14px; flex: none; }
+  .note b { display: block; font-size: 9.5px; font-weight: 800; line-height: 1.15; font-family: 'Outfit', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+  .note span { display: block; font-size: 8.5px; color: #6b5a50; line-height: 1.2; }
+  .icons { display: none; }
+  .free { color: #9fd89f; font-weight: 800; }
 
-  /* narrow: the chat becomes a strip above the text */
+  /* narrow: a strip of Zest Town buildings above the text */
   @media (max-width: 640px) {
     .banner { flex-direction: column; align-items: stretch; padding: 18px 20px; gap: 14px; justify-content: center; }
-    .visual { flex: none; min-height: 0; align-self: stretch; height: auto; flex-direction: row; justify-content: flex-start; align-items: center; gap: 8px; padding: 10px 12px; }
-    .bubble { font-size: 15px; padding: 6px 10px; }
-    .b2 { align-self: center; }
-    .b1, .b3 { align-self: center; }
+    .visual { flex: none; min-height: 0; padding: 8px 12px; justify-content: space-between; }
+    .phone { display: none; } .text { flex: none; }
+    .icons { display: flex; gap: 8px; align-items: flex-end; }
+    .icons img { height: 30px; image-rendering: pixelated; }
+    .strip-tag { display: inline-block !important; background: #f37a48; color: #2a2420; font-size: 11px; font-weight: 800; letter-spacing: .06em; padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
     h3 { font-size: 21px; }
     p { font-size: 14px; line-height: 1.45; }
     .long { display: none; } .short { display: inline; }
     .btn { font-size: 15px; padding: 11px 18px; }
   }
-  @media (max-width: 300px) {
-    .bubble { font-size: 13px; padding: 5px 8px; }
-    .visual { gap: 6px; padding: 8px 10px; }
-    .side { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bubble, .btn::after { animation: none !important; opacity: 1; }
-  }
+  @media (max-width: 360px) { .icons img:nth-child(n+5) { display: none; } }
+  @media (max-width: 300px) { .side { display: none; } .icons img:nth-child(n+4) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .btn::after { animation: none !important; } .note { transition: none; } }
 </style>
 </head>
 <body>
 <div class="banner">
   <div class="visual" aria-hidden="true">
-    <span class="bubble b1">你好！</span>
-    <span class="bubble b2">你好！</span>
-    <span class="bubble b3">加油！</span>
+    <div class="phone"><div class="scr"><img src="../app/zt/town8-phone.png" alt=""><span class="tag">7 DAYS FREE</span>
+      <div class="note" id="note"><i id="nI">🃏</i><div><b id="nB">朋友 péngyou</b><span id="nS">friend · Good!</span></div></div></div></div>
+    <div class="icons"><img src="../app/zt/library.png" alt=""><img src="../app/zt/house.png" alt=""><img src="../app/zt/temple.png" alt=""><img src="../app/zt/callig.png" alt=""><img src="../app/zt/arcade.png" alt=""><img src="../app/zt/post.png" alt=""></div>
+    <span class="strip-tag" style="display:none">7 DAYS FREE</span>
   </div>
   <div class="text">
-    <div class="eyebrow">THE MANDARIN ZEST APP &amp; CLUB</div>
-    <h3>Reading is good. Speaking is better.</h3>
-    <p><span class="long">Learn in the Mandarin Zest app (flashcards, every HSK word, graded readers, games), then say it out loud in live speaking sessions every week with the Club. <b>Try the app free for 7 days.</b><span class="pr"></span></span><span class="short">The app, plus live speaking sessions every week. <b>7 days free.</b><span class="pr"></span></span></p>
+    <div class="eyebrow">THE MANDARIN ZEST APP</div>
+    <h3>Don't just read Chinese. Practise it every day.</h3>
+    <p><span class="long">Flashcards, every HSK word, graded readers, writing and games in one little pixel town. Add live speaking sessions with the Club whenever you're ready.</span><span class="short">Flashcards, HSK words, readers and games in one app, plus live sessions with the Club.</span></p>
     <div class="actions">
-      <a class="btn" href="https://app.mandarinzest.com" target="_blank" rel="noopener">Start your free trial</a>
-      <span class="side">No card needed · <a href="https://www.mandarinzest.com/mandarin-zest-club" target="_blank" rel="noopener" style="color:inherit;font-weight:700">See the plans ↗</a></span>
+      <a class="btn" href="https://app.mandarinzest.com" target="_blank" rel="noopener">Start your free week</a>
+      <span class="side"><span class="free">7 days free</span> · no card needed</span>
     </div>
   </div>
 </div>
 
-<script src="../club-offer.js?v=1"></script>
 <script>
-  if (window.CLUB_OFFER) { var co = CLUB_OFFER; document.querySelectorAll(".pr").forEach(function (e) {
-    e.innerHTML = " " + co.name + ": Club at " + co.price + " for " + co.first + " (code " + co.code + ", until " + co.ends + ")."; }); }
+  // app moments popping up on the phone: [icon, bold line, small line]
+  var MOMENTS = [["🃏", "朋友 péngyou", "friend · Good!"], ["🔥", "12-day streak", "Your tree grew"], ["📚", "Library", "Chapter 3 read"], ["🎮", "Arcade", "Level 3 cleared"], ["✉️", "New letter", "From Mango"]];
+  var m = 0, calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm) setInterval(function () {
+    var n = document.getElementById("note"); n.classList.add("out");
+    setTimeout(function () { m = (m + 1) % MOMENTS.length; document.getElementById("nI").textContent = MOMENTS[m][0];
+      document.getElementById("nB").textContent = MOMENTS[m][1]; document.getElementById("nS").textContent = MOMENTS[m][2]; n.classList.remove("out"); }, 250);
+  }, 2600);
 </script>
 </body>
 </html>

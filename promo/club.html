@@ -3,139 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mandarin Zest Club</title>
+<title>Try the Mandarin Zest app free for 7 days</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@700&display=swap" rel="stylesheet">
 <style>
-  /* Fills whatever height the frame has. Edit text and link in the HTML below. */
+  /* Blog sidebar / promo card for the app (1 Dec 2026, was the Club card): "7 days free" badge, text, button,
+     and a phone showing Zest Town with app moments popping up (MOMENTS below), mascot next to it.
+     Fills whatever height the frame has. Whole card links to the app (new tab). */
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: transparent; }
   body { font-family: 'Outfit', system-ui, sans-serif; color: #2a2420; padding: 4px; }
 
-  .card {
-    position: relative; overflow: hidden; height: 100%;
-    border-radius: 20px; background: #fdf1ea;
-    display: flex; align-items: center; gap: 22px; padding: 24px 26px;
-    text-decoration: none; color: inherit;
-  }
+  .card { position: relative; overflow: hidden; height: 100%; border-radius: 20px; background: #fdf1ea;
+    display: flex; align-items: center; gap: 22px; padding: 24px 26px; text-decoration: none; color: inherit; }
   .card:focus-visible { outline: 3px solid #4f7a94; outline-offset: 2px; }
 
-  /* text */
   .text { position: relative; z-index: 2; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-  .live { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; color: #a8431a; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: #e2463a; position: relative; }
-  .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #e2463a; animation: ping 1.8s ease-out infinite; }
-  @keyframes ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.8); opacity: 0; } }
+  .free { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; background: #1b6f1b; color: #fff;
+    font-size: 12px; font-weight: 800; letter-spacing: .08em; padding: 6px 11px; border-radius: 999px; }
+  .free i { font-style: normal; font-size: 13px; }
   h3 { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.1; }
-  h3 .hl { color: #fff; background: #f37a48; padding: 0 8px; border-radius: 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  h3 .hl { color: #fff; background: #f37a48; padding: 0 8px; border-radius: 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone; white-space: nowrap; }
   p { margin: 0; font-size: 15px; line-height: 1.45; color: #5c4f47; max-width: 34ch; }
-  .btn {
-    position: relative; overflow: hidden; align-self: flex-start; margin-top: 4px;
-    background: #2a2420; color: #fff; font-weight: 700; font-size: 15px;
-    padding: 12px 20px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center;
-  }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 4px; }
+  .btn { position: relative; overflow: hidden; background: #2a2420; color: #fff; font-weight: 800; font-size: 15px;
+    padding: 12px 20px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; }
   .btn .arrow { transition: transform .2s; }
   .card:hover .btn .arrow { transform: translateX(4px); }
-  .btn::after {
-    content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
-    animation: shine 4.5s ease-in-out infinite 1.5s;
-  }
+  .btn::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); animation: shine 4.5s ease-in-out infinite 1.5s; }
   @keyframes shine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+  .nocard { font-size: 13px; font-weight: 700; color: #1b6f1b; }
 
-  /* visual: video call + mascot */
-  .visual { position: relative; z-index: 1; flex: 0 0 250px; width: 250px; height: 200px; }
-  .call {
-    position: absolute; left: 0; top: 6px; width: 200px; height: 150px;
-    background: #2a2420; border-radius: 14px; padding: 8px;
-    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px;
-    box-shadow: 0 10px 24px rgba(42,36,32,.18);
-  }
-  .tile { border-radius: 8px; position: relative; display: flex; align-items: center; justify-content: center; outline: 2px solid transparent; }
-  .t1 { background: #f8dacd; } .t2 { background: #e0f4e0; } .t3 { background: #dfe8ee; } .t4 { background: #f3e6c9; }
-  .face { width: 26px; height: 26px; border-radius: 50%; position: relative; }
-  .face::after { content: ""; position: absolute; left: -8px; right: -8px; top: 28px; height: 14px; border-radius: 12px 12px 4px 4px; background: inherit; opacity: .85; }
-  .t1 .face { background: #e9906a; } .t2 .face { background: #6fae6f; } .t3 .face { background: #7d9db3; } .t4 .face { background: #c9a35a; }
-  .bars { position: absolute; right: 6px; bottom: 6px; display: flex; gap: 2px; align-items: flex-end; height: 12px; opacity: 0; }
-  .bars i { width: 3px; background: #2a2420; border-radius: 2px; animation: eq .6s ease-in-out infinite alternate; }
-  .bars i:nth-child(2) { animation-delay: .15s; } .bars i:nth-child(3) { animation-delay: .3s; }
-  @keyframes eq { from { height: 3px; } to { height: 12px; } }
-  /* speaker rotates every 2s across 4 tiles (8s cycle) */
-  .tile { animation: speak 8s infinite; }
-  .tile .bars { animation: bars 8s infinite; }
-  .t2, .t2 .bars { animation-delay: 2s; } .t3, .t3 .bars { animation-delay: 4s; } .t4, .t4 .bars { animation-delay: 6s; }
-  @keyframes speak { 0%, 24% { outline-color: #f37a48; } 25%, 100% { outline-color: transparent; } }
-  @keyframes bars { 0%, 24% { opacity: 1; } 25%, 100% { opacity: 0; } }
-
-  .bubble {
-    position: absolute; left: 150px; top: -2px; z-index: 3;
-    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-weight: 700; font-size: 15px;
-    background: #fff; color: #2a2420; padding: 6px 11px; border-radius: 14px 14px 14px 4px;
-    box-shadow: 0 6px 14px rgba(42,36,32,.14); opacity: 0; transform: scale(.6); transform-origin: bottom left;
-    animation: pop 8s infinite;
-  }
-  .b2 { animation-delay: 2s; background: #f37a48; color: #2a2420; }
-  .b3 { animation-delay: 4s; background: #9fd89f; color: #173f17; }
-  .b4 { animation-delay: 6s; }
-  @keyframes pop { 0% { opacity: 0; transform: scale(.6); } 4%, 20% { opacity: 1; transform: scale(1); } 25%, 100% { opacity: 0; transform: scale(.9) translateY(-6px); } }
-
-  .mascot { position: absolute; right: -6px; bottom: -14px; width: 118px; animation: bob 3s ease-in-out infinite; transform-origin: bottom center; }
+  /* visual: phone with Zest Town + mascot */
+  .visual { position: relative; z-index: 1; flex: 0 0 250px; width: 250px; height: 230px; }
+  .phone { position: absolute; left: 30px; top: 0; width: 120px; height: 230px; background: #2a2420; border-radius: 20px; padding: 5px;
+    box-shadow: 0 12px 26px rgba(42,36,32,.22); transform: rotate(-4deg); }
+  .scr { position: relative; width: 100%; height: 100%; border-radius: 16px; overflow: hidden; background: #8fcf6a; }
+  .scr img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; image-rendering: pixelated; display: block; }
+  .bar { position: absolute; left: 0; right: 0; top: 0; padding: 6px 7px 4px; display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(rgba(42,36,32,.75), rgba(42,36,32,0)); color: #fff; font-size: 8px; font-weight: 800; letter-spacing: .06em; }
+  .bar em { font-style: normal; background: #f37a48; color: #2a2420; border-radius: 99px; padding: 1px 5px; letter-spacing: 0; }
+  .note { position: absolute; left: 5px; right: 5px; bottom: 7px; display: flex; gap: 5px; align-items: center; background: #fff; border-radius: 10px; padding: 5px 6px;
+    box-shadow: 0 6px 12px rgba(42,36,32,.25); transition: transform .3s cubic-bezier(.3,1.5,.5,1), opacity .2s; }
+  .note.out { transform: translateY(10px) scale(.9); opacity: 0; }
+  .note i { font-style: normal; font-size: 14px; flex: none; }
+  .note b { display: block; font-size: 9.5px; font-weight: 800; line-height: 1.15; }
+  .note span { display: block; font-size: 8.5px; color: #6b5a50; line-height: 1.2; }
+  .zh { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+  .mascot { position: absolute; right: -6px; bottom: -14px; width: 112px; z-index: 3; animation: bob 3s ease-in-out infinite; transform-origin: bottom center; }
   @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
 
-  /* narrow frames (sidebars, phones): text first, mascot peeking bottom-right */
+  /* narrow frames (sidebars, phones): text first, phone peeking from the bottom right, no mascot */
   @media (max-width: 680px) {
     .card { padding: 20px; align-items: flex-start; }
-    .text { gap: 9px; }
-    .visual { position: absolute; right: -6px; bottom: -8px; width: 92px; height: 104px; flex: none; }
-    .call, .bubble { display: none; }
-    .mascot { width: 92px; right: 0; bottom: 0; }
+    .text { gap: 9px; padding-right: 0; }
+    .visual { position: absolute; right: 8px; bottom: -58px; width: 92px; height: 176px; flex: none; }
+    .phone { left: 0; width: 92px; height: 176px; border-radius: 17px; padding: 4px; transform: rotate(8deg); }
+    .scr { border-radius: 13px; }
+    .note { display: none; } .bar span { display: none; } .bar { justify-content: flex-end; }
+    .mascot { display: none; }
     h3 { font-size: 24px; }
-    p { font-size: 14px; max-width: none; }
-    .btn { margin-top: 6px; }
+    p { font-size: 14px; max-width: none; padding-right: 0; }
+    .acts { margin-top: 6px; flex-direction: column; align-items: flex-start; gap: 8px; }
   }
   .short { display: none; }
-  .btn { white-space: nowrap; }
   @media (max-width: 320px) {
-    .card { padding: 16px 16px; }
+    .card { padding: 16px; }
     .text { gap: 7px; }
     .long { display: none; } .short { display: inline; }
-    h3 { font-size: 21px; }
-    .hl { padding: 0 6px; }
+    h3 { font-size: 21px; } .hl { padding: 0 6px; }
     p { font-size: 13.5px; line-height: 1.4; }
-    .btn { font-size: 14px; padding: 10px 16px; margin-top: 4px; }
-    .visual { width: 70px; height: 80px; right: -4px; bottom: -6px; }
-    .mascot { width: 70px; }
+    .btn { font-size: 14px; padding: 10px 16px; }
+    .visual { width: 74px; height: 142px; bottom: -50px; } .phone { width: 74px; height: 142px; border-radius: 14px; }
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .bubble.b1 { opacity: 1; transform: none; }
-    .t1 { outline-color: #f37a48; } .t1 .bars { opacity: 1; }
-  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<a class="card" href="https://app.mandarinzest.com" target="_blank" rel="noopener" aria-label="Try the Mandarin Zest app free for 7 days">
+<a class="card" href="https://app.mandarinzest.com" target="_blank" rel="noopener" aria-label="Try the Mandarin Zest app free for 7 days, no card needed">
   <div class="text">
-    <span class="live"><span class="dot" aria-hidden="true"></span><span>LIVE<span class="long"> SESSIONS EVERY WEEK</span><span class="short"> EVERY WEEK</span></span></span>
-    <h3>Practice makes <span class="hl">perfect.</span></h3>
-    <p>Learn in the app, then speak in live sessions.<span class="long"> Free for 7 days, no card.</span></p>
-    <span class="btn">Try it free <span class="arrow" aria-hidden="true">→</span></span>
+    <span class="free"><i aria-hidden="true">🍊</i>7 DAYS FREE</span>
+    <h3>Learn Chinese in <span class="hl">Zest Town.</span></h3>
+    <p><span class="long">Flashcards, every HSK word, graded readers and games in one app. Live speaking sessions with the Club.</span><span class="short">Flashcards, HSK words, readers and games in one app.</span></p>
+    <div class="acts"><span class="btn">Start free <span class="arrow" aria-hidden="true">→</span></span><span class="nocard">No card needed</span></div>
   </div>
   <div class="visual" aria-hidden="true">
-    <div class="call">
-      <div class="tile t1"><span class="face"></span><span class="bars"><i></i><i></i><i></i></span></div>
-      <div class="tile t2"><span class="face"></span><span class="bars"><i></i><i></i><i></i></span></div>
-      <div class="tile t3"><span class="face"></span><span class="bars"><i></i><i></i><i></i></span></div>
-      <div class="tile t4"><span class="face"></span><span class="bars"><i></i><i></i><i></i></span></div>
-    </div>
-    <span class="bubble b1">你好！</span>
-    <span class="bubble b2">我觉得…</span>
-    <span class="bubble b3">加油！</span>
-    <span class="bubble b4">对对对！</span>
+    <div class="phone"><div class="scr"><img src="../app/zt/town8-phone.png" alt=""><div class="bar"><span>ZEST TOWN</span><em>🔥 12</em></div>
+      <div class="note" id="note"><i id="nI">🃏</i><div><b id="nB" class="zh">朋友 péngyou</b><span id="nS">friend · Good!</span></div></div></div></div>
     <img class="mascot" src="mascot-laptop.png" alt="">
   </div>
 </a>
+<script>
+  // app moments popping up on the phone: [icon, bold line, small line]
+  var MOMENTS = [["🃏", "朋友 péngyou", "friend · Good!"], ["🔥", "12-day streak", "Your tree grew"], ["📚", "Library", "Chapter 3 read"], ["🎮", "Arcade", "Level 3 cleared"], ["✉️", "New letter", "From Mango"]];
+  var m = 0, calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm) setInterval(function () {
+    var n = document.getElementById("note"); n.classList.add("out");
+    setTimeout(function () { m = (m + 1) % MOMENTS.length; document.getElementById("nI").textContent = MOMENTS[m][0];
+      document.getElementById("nB").textContent = MOMENTS[m][1]; document.getElementById("nS").textContent = MOMENTS[m][2]; n.classList.remove("out"); }, 250);
+  }, 2600);
+</script>
 </body>
 </html>
