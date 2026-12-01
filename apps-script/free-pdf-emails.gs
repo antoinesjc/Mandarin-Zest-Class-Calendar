@@ -146,8 +146,7 @@ function sendWelcome(email, pdfLabel, rid) {
     try { imgs['zt_' + f.replace(/\W/g, '_')] = UrlFetchApp.fetch(SITE + 'app/zt/email/' + f).getBlob().setName(f); } catch (e) {}
   });
   var opts = { to: email, subject: TEXT.subject, htmlBody: buildEmail(pdfLabel, imgs), inlineImages: imgs };
-  RID = '';
-  mzSend(opts);
+  try { mzSend(opts); } finally { RID = ''; }
 }
 
 // Adds Google Analytics tags to a link, so GA shows visits from this email and which link was clicked
@@ -209,8 +208,9 @@ function setup() {
   stop();
   ScriptApp.newTrigger('sendPdfEmails').timeBased().everyMinutes(10).create();
   var aliasOk = false; try { aliasOk = GmailApp.getAliases().indexOf(FROM) >= 0; } catch (e) {}
+  var resend = !!PropertiesService.getScriptProperties().getProperty('RESEND_KEY');
   Logger.log('Ready. Sheet "' + sh.getName() + '": email in column ' + cols.email + ', source in column ' + cols.source + ', status in column ' + cols.status + '. ' +
-    (aliasOk ? 'Emails will come from ' + FROM + '.' : 'WARNING: ' + FROM + ' is not under "Send mail as" for ' + Session.getEffectiveUser().getEmail() + ', emails will come from that account.'));
+    (resend ? 'Emails go out through Resend as ' + RESEND_FROM + ', replies to ' + FROM + '.' : aliasOk ? 'Emails will come from ' + FROM + ' (Gmail).' : 'WARNING: ' + FROM + ' is not under "Send mail as" for ' + Session.getEffectiveUser().getEmail() + ', emails will come from that account.'));
 }
 function sendTestToMe() {
   sendWelcome(Session.getEffectiveUser().getEmail(), 'downloading the New HSK 1 vocabulary list');
@@ -260,13 +260,33 @@ function columns(sh) {
   return c;
 }
 
-/* ---------- sender: every email to customers goes out as Mandarin Zest <mandarinzest@polylocal.eu> ---------- */
-var FROM = 'mandarinzest@polylocal.eu';
+/* ---------- sender ----------
+ * With Resend (from 1 Dec 2026): put your Resend API key in Project Settings → Script properties as RESEND_KEY
+ * (you add it yourself; it never goes in this file). Emails then go out through Resend as RESEND_FROM below
+ * (mandarinzest.com is verified in Resend), replies go to FROM. Without the key: Gmail, as before.
+ * Resend also shows every email (delivered, bounced, opened) in its dashboard under Emails. */
+var FROM = 'mandarinzest@polylocal.eu';                      // reply-to, and the Gmail sender when Resend isn't set up
+var RESEND_FROM = 'Mandarin Zest <contact@mandarinzest.com>';  // sender through Resend
 function mzSend(o) {
+  var text = String(o.htmlBody || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|tr|h2)>/gi, '\n\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim();
+  var key = PropertiesService.getScriptProperties().getProperty('RESEND_KEY');
+  if (key) {
+    var body = { from: RESEND_FROM, to: [o.to], reply_to: FROM, subject: o.subject, html: o.htmlBody, text: text, tags: [{ name: 'kind', value: 'free_pdf_welcome' }] };
+    var att = [];
+    Object.keys(o.inlineImages || {}).forEach(function (cid) {   // pictures shown inside the email (cid:…)
+      var b = o.inlineImages[cid];
+      att.push({ filename: b.getName() || cid + '.png', content: Utilities.base64Encode(b.getBytes()), content_type: b.getContentType() || 'image/png', content_id: cid });
+    });
+    (o.attachments || []).forEach(function (b) { att.push({ filename: b.getName(), content: Utilities.base64Encode(b.getBytes()) }); });
+    if (att.length) body.attachments = att;
+    var res = UrlFetchApp.fetch('https://api.resend.com/emails', { method: 'post', contentType: 'application/json',
+      headers: { Authorization: 'Bearer ' + key, 'Idempotency-Key': (RID || Utilities.getUuid()) + '-' + o.to }, payload: JSON.stringify(body), muteHttpExceptions: true });
+    if (res.getResponseCode() >= 300) throw new Error('Resend ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 200));
+    return;
+  }
   var opts = { htmlBody: o.htmlBody, name: o.name || 'Mandarin Zest', replyTo: FROM };
   if (o.attachments) opts.attachments = o.attachments;
   if (o.inlineImages) opts.inlineImages = o.inlineImages;
   try { if (GmailApp.getAliases().indexOf(FROM) >= 0) opts.from = FROM; } catch (e) {}
-  var text = String(o.htmlBody || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|tr|h2)>/gi, '\n\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim();
   GmailApp.sendEmail(o.to, o.subject, text, opts);
 }
