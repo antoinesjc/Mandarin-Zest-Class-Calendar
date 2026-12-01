@@ -465,19 +465,24 @@ YouTube, LinkedIn), The Club (session screenshots, 4 points, trial + Discover, C
 Free tools (level test, HSK lists, stroke order, pinyin, zhuyin, calculator). Resizes itself.
 Embed: `height:max(1050px, min(1400px, calc((761px - 100vw) * 10000)))`, `scrolling="no"`.
 
-## HSK Map (25 Nov 2026)
-`hskmap.html` + `hskmap/words.json`: every HSK 2.0 and HSK 3.0 word as a square on a squares map (since 25 Nov 2026,
-at Antoine's request, instead of the world map): one box per level sized by its number of words (squarified, HSK 1 top left,
-the biggest level on the right), words grouped by class inside each box (nouns, verbs, adjectives…). Switch HSK 2.0 / 3.0; mark words
-known (tap mode "Mark it known", the details panel, or "Quick start" = a whole level and below); the right panel shows
-where you stand in the other version. Search by hanzi, pinyin without tones or English. Pinyin / traditional toggles.
-Progress: saved in the browser; "Save my progress" = email + 4-digit PIN in Supabase (club-app project, table
-`hskmap_progress`, RPCs `hskmap_save` / `hskmap_load`), then it syncs by itself; the email also goes to the Start Here
-sheet (source `hsk-map | …`, only the first save). Data: HSK 3.0 words, pinyin, meanings and classes from the club-app
-`data/hsk_words.json` (same list as the HSK Temple); HSK 2.0 levels matched from drkameleon/complete-hsk-vocabulary (MIT).
-Words dropped from HSK 3.0 only appear on the 2.0 map. Inspired by app.kandedong.com/hskmap's bento view (own code).
-Embed: `hskmap.html?v=2`, `height:max(1240px, min(2250px, calc((861px - 100vw) * 10000)))`, `scrolling="no"` (phones: resizes itself). Boxes are filled exactly: each level picks its own square size and number of columns (25 Nov 2026).
-
+## HSK 2.0 → 3.0 Bridge (rebuilt 1 Dec 2026)
+`hskmap.html` + `hskmap/words.json`. On 1 Dec 2026 the earlier "HSK Map" (25 Nov 2026) was taken down and replaced by
+this new design, after app.kandedong.com told us our map looked too much like their HSK map. The old version took its layout
+from theirs; this one is a different concept, written from scratch:
+1. **The bridge**: a flow diagram, HSK 2.0 levels on the left, HSK 3.0 levels on the right, ribbons sized by how many
+   words went from one to the other, coloured by movement (same level, harder, easier, new in 3.0, dropped). The darker
+   part of a ribbon = words you ticked. Tap a ribbon to list its words.
+2. **Coverage**: bars per level in both versions, and the HSK 3.0 level you match (80% of the words up to that level).
+3. **The words**: cards with pinyin, meaning and a "2.0 level → 3.0 level" badge; filter by movement and by levels,
+   search (hanzi, pinyin without tones, English), tick what you know, traditional toggle; each word opens in the
+   Mandarin Zest Dictionary.
+Quick start: "Start from the level you studied" ticks every word up to a level (2.0 or 3.0).
+Progress: same storage as before (localStorage `mz-hskmap`, and email + 4-digit PIN in Supabase, table `hskmap_progress`,
+RPCs `hskmap_save` / `hskmap_load`), so people keep their ticks; the first save sends the email to the Start Here sheet
+(source `hsk-map | …`). Data: our HSK 3.0 list (club-app `data/hsk_words.json`, same as the HSK Temple); HSK 2.0 levels
+from drkameleon/complete-hsk-vocabulary (MIT).
+Embed: `hskmap.html?v=3`, `height:max(3950px, min(5900px, calc((601px - 100vw) * 10000)))`, `scrolling="no"` (it also
+resizes itself).
 ## Seats: members + trial guests (25 Nov 2026)
 `seats.js` (loaded by the calendar, `trial.html` and `trial-board.html`): a session holds 8 people max (members who tapped
 "I'm in" in the Club app + trial guests), and at most 6 of them can be trial guests. Trial seats left =
