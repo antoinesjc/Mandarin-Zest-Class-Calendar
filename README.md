@@ -521,3 +521,14 @@ Change MAX_TOTAL / MAX_TRIAL in seats.js. The Apps Script still only checks the 
   with the `scrolltop` line the page also scrolls to the board. A past session shows "This session has passed".
 - Height: resizes itself through the <head> listener (`{mz:"height"}`). Embed with a starting height:
   `<iframe src="…/trial-board.html" referrerpolicy="no-referrer-when-downgrade" style="width:100%;border:0;height:1700px" scrolling="no"></iframe>`.
+
+## Chinese number converter (2 Dec 2026)
+`number-converter.html` + `numbers/mascot-abacus.png` (Antoine's abacus mascot, white background removed).
+Type a number (commas OK, up to 16 digits, decimals, negatives) → Chinese characters (简 / 繁), pinyin with the tone
+changes of 一, Listen (browser voice) and Copy, financial characters (大写), the English reading, and "Same number,
+different groups": the digits split by 3 (English) and by 4 (Chinese, coloured by 亿 / 万). "Read it as": a number,
+a year (二〇二六年; in 繁 also the Minguo year, 民國115年) or phone / room (digit by digit, 1 = 幺). 10¹² = 万亿 in 简,
+兆 in 繁. Below: "How numbers work in Chinese" (0–10, building numbers, units, counting in 万, the 零 rule, 二 or 两,
+digit-by-digit reading, Taiwan note), then the app free trial.
+Embed: `height:max(2320px, min(3150px, calc((821px - 100vw) * 10000)), min(4000px, calc((601px - 100vw) * 10000)))`,
+`scrolling="no"` (it also reports its height).
