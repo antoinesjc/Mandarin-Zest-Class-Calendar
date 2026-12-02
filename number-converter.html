@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinese Number Converter · Mandarin Zest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* Chinese number converter (2 Dec 2026): type a number, get it in Chinese characters (简/繁), pinyin with tone changes,
+     the 4-digit grouping (万 / 亿) next to the Western 3-digit one, financial characters (大写), and "read as" modes
+     for years (二〇二六年, and 民國 year in 繁) and phone numbers (幺). Below: short explanation of how Chinese numbers
+     work, with the abacus mascot. Embed: one iframe, resizes itself ({mz:"height"}). */
+  :root { --ink:#2a2420; --mu:#5c4f47; --line:#ecdcd2; --bg:#fffaf6; --peach:#fdf1ea; --o:#f37a48; --od:#e2632f; --g:#1b6f1b; --gd:#173f17; --mint:#e6f1e1; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); }
+  body { font-family:'Outfit',system-ui,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; padding:14px 12px 24px; }
+  .zh { font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif; } .trad .zh { font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif; }
+  button, input { font:inherit; color:inherit; }
+  .wrap { max-width:1040px; margin:0 auto; display:flex; flex-direction:column; gap:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px; }
+  .eb { font-size:12.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#a8431a; }
+  h1 { margin:6px 0 8px; font-size:clamp(28px,4.2vw,42px); line-height:1.08; font-weight:800; }
+  h2 { margin:4px 0 8px; font-size:clamp(23px,3vw,30px); font-weight:800; line-height:1.15; }
+  h3 { margin:0 0 6px; font-size:18px; font-weight:800; }
+  .lead { margin:0; color:var(--mu); font-size:16.5px; line-height:1.5; max-width:660px; }
+  p { line-height:1.55; }
+
+  /* converter */
+  .conv { background:linear-gradient(135deg,#fff 0%,#fff 60%,var(--peach) 100%); }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .inp { position:relative; flex:1 1 320px; }
+  .inp input { width:100%; min-height:64px; border-radius:18px; border:2px solid #e0d2c7; background:#fff; padding:0 52px 0 20px; font-size:28px; font-weight:700; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
+  .inp input:focus { outline:none; border-color:var(--o); box-shadow:0 0 0 4px rgba(243,122,72,.18); }
+  .inp .clr { position:absolute; right:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; border:0; background:#f1e8e1; cursor:pointer; font-size:18px; color:var(--mu); }
+  .seg { display:inline-flex; background:#f1e8e1; border-radius:999px; padding:3px; }
+  .seg button { border:0; background:none; border-radius:999px; padding:8px 14px; font-size:14px; font-weight:800; color:var(--mu); cursor:pointer; white-space:nowrap; }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .chip { border:1.5px solid #e0d2c7; background:#fff; border-radius:999px; padding:6px 12px; font-size:13.5px; font-weight:700; cursor:pointer; }
+  .chip:hover { background:var(--peach); }
+  .opts { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:14px; font-size:14px; color:var(--mu); font-weight:700; }
+
+  .out { margin-top:18px; display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:14px; }
+  .main { background:var(--gd); color:#fff; border-radius:20px; padding:22px; position:relative; min-height:170px; }
+  .main .lab { font-size:12px; font-weight:800; letter-spacing:.1em; color:#b9dcae; text-transform:uppercase; }
+  .main .hz { font-size:clamp(30px,4.6vw,46px); font-weight:700; line-height:1.25; margin:8px 0 6px; word-break:break-all; }
+  .main .py { font-size:18px; color:#d5ecca; line-height:1.4; }
+  .main .acts { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .main .acts button { border:0; border-radius:999px; padding:8px 14px; font-weight:800; font-size:14px; cursor:pointer; background:rgba(255,255,255,.14); color:#fff; }
+  .main .acts button:hover { background:rgba(255,255,255,.24); }
+  .main .acts .pri { background:var(--o); color:var(--ink); } .main .acts .pri:hover { background:var(--od); }
+  .side { display:flex; flex-direction:column; gap:14px; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px; }
+  .box .lab { font-size:12px; font-weight:800; letter-spacing:.1em; color:#a8431a; text-transform:uppercase; margin-bottom:6px; }
+  .box .val { font-size:22px; font-weight:700; word-break:break-all; }
+  .box .small { font-size:13.5px; color:var(--mu); margin-top:4px; line-height:1.45; }
+  .muted { color:var(--mu); }
+
+  /* 3 vs 4 grouping */
+  .groups { margin-top:14px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px 18px; }
+  .gline { display:flex; flex-wrap:wrap; align-items:flex-end; gap:6px 4px; margin-top:8px; }
+  .gl { width:118px; font-size:13px; font-weight:800; color:var(--mu); padding-bottom:9px; }
+  .g { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .g .d { display:flex; gap:2px; }
+  .g .d span { width:26px; height:36px; display:grid; place-items:center; border-radius:8px; font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .w3 .d span { background:#f1e8e1; color:var(--mu); }
+  .g .u { font-size:13px; font-weight:800; }
+  .sep { font-size:22px; font-weight:800; color:#cdbdb1; padding-bottom:22px; }
+  .c0 .d span { background:#e6f1e1; color:var(--gd); } .c0 .u { color:var(--g); }
+  .c1 .d span { background:#fde3d6; color:#a8431a; } .c1 .u { color:#c4521f; }
+  .c2 .d span { background:#dfeaf4; color:#234f75; } .c2 .u { color:#2f6fa3; }
+  .c3 .d span { background:#efe6f6; color:#5b3a78; } .c3 .u { color:#7b55a0; }
+  .gsum { margin-top:10px; font-size:15px; }
+  .gsum b { font-weight:800; }
+
+  /* explanation */
+  .learn { display:grid; grid-template-columns:200px 1fr; gap:24px; align-items:start; }
+  .learn img { width:100%; max-width:200px; position:sticky; top:16px; }
+  .tiles { display:grid; grid-template-columns:repeat(11,1fr); gap:6px; margin:12px 0 4px; }
+  .tile { background:var(--peach); border-radius:12px; padding:8px 2px 6px; text-align:center; }
+  .tile .c { font-size:24px; font-weight:700; line-height:1.1; } .tile .n { font-size:12px; font-weight:800; color:var(--mu); } .tile .p { font-size:12px; color:var(--g); font-weight:700; }
+  .units { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:12px 0 4px; }
+  .unit { border:1px solid var(--line); border-radius:14px; padding:10px 12px; }
+  .unit .c { font-size:28px; font-weight:700; } .unit .p { color:var(--g); font-weight:700; font-size:14px; margin-left:6px; } .unit .n { font-size:14px; color:var(--mu); }
+  .rules { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+  .rule { background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px; }
+  .rule p { margin:0 0 8px; font-size:15px; color:var(--mu); }
+  .ex { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; font-size:15px; align-items:baseline; }
+  .ex .w { font-weight:800; font-variant-numeric:tabular-nums; text-align:right; } .ex .z { font-weight:700; } .ex .z i { font-style:normal; color:var(--g); font-weight:600; font-size:13px; margin-left:6px; font-family:'Outfit',sans-serif; }
+  .tw { margin-top:14px; background:var(--mint); color:var(--gd); border-radius:16px; padding:14px 16px; font-size:15px; line-height:1.5; }
+
+  .cta { display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center; background:var(--gd); color:#fff; border-radius:22px; padding:22px 24px; }
+  .cta p { margin:4px 0 0; color:#cfe5c7; font-size:15px; line-height:1.45; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 20px; border-radius:999px; background:var(--o); color:var(--ink); font-weight:800; text-decoration:none; white-space:nowrap; }
+  .btn:hover { background:var(--od); }
+  .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--g); color:#fff; font-weight:700; padding:10px 16px; border-radius:999px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.on { opacity:1; }
+
+  @media (max-width:820px) {
+    .out, .rules { grid-template-columns:1fr; } .learn { grid-template-columns:1fr; } .learn img { position:static; max-width:150px; margin:0 auto; display:block; }
+    .tiles { grid-template-columns:repeat(6,1fr); } .units { grid-template-columns:1fr 1fr; } .cta { grid-template-columns:1fr; }
+    .card { padding:18px; border-radius:18px; } body { padding:8px 6px 18px; } .gl { width:100%; padding-bottom:0; }
+  }
+  @media (max-width:420px) { .g .d span { width:21px; height:30px; font-size:17px; } .inp input { font-size:24px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card conv">
+    <div class="eb">Free tool · 数字转换</div>
+    <h1>Chinese number converter</h1>
+    <p class="lead">Type any number and see how to write and say it in Chinese. Big numbers work differently in Chinese, so the tool also shows how to regroup the digits.</p>
+
+    <div class="row" style="margin-top:18px">
+      <div class="inp"><input id="n" inputmode="decimal" autocomplete="off" placeholder="Type a number, e.g. 1,234,567" aria-label="Number" value="123456789"><button class="clr" type="button" id="clr" aria-label="Clear">×</button></div>
+    </div>
+    <div class="opts">
+      <span>Read it as</span>
+      <div class="seg" role="group" aria-label="Read as"><button type="button" data-m="num" aria-pressed="true">A number</button><button type="button" data-m="year" aria-pressed="false">A year</button><button type="button" data-m="digits" aria-pressed="false">Phone / room</button></div>
+      <div class="seg" role="group" aria-label="Characters"><button type="button" data-s="s" aria-pressed="true">简 Simplified</button><button type="button" data-s="t" aria-pressed="false">繁 Traditional</button></div>
+    </div>
+    <div class="chips" id="chips"></div>
+
+    <div class="out">
+      <div class="main">
+        <div class="lab" id="mLab">In Chinese</div>
+        <div class="hz zh" id="hz"></div>
+        <div class="py" id="py"></div>
+        <div class="acts"><button type="button" class="pri" id="say">🔊 Listen</button><button type="button" id="copy">Copy characters</button><button type="button" id="copyPy">Copy pinyin</button></div>
+      </div>
+      <div class="side">
+        <div class="box" id="finBox"><div class="lab">Financial characters · 大写</div><div class="val zh" id="fin"></div><div class="small">Used on cheques, invoices and banknotes, because they are hard to alter.</div></div>
+        <div class="box" id="engBox"><div class="lab">In English</div><div class="val" id="eng" style="font-size:18px"></div></div>
+      </div>
+    </div>
+    <div class="groups" id="groups"></div>
+  </section>
+
+  <section class="card">
+    <div class="learn">
+      <img src="numbers/mascot-abacus.png" alt="Mandarin Zest mascot holding an abacus">
+      <div>
+        <div class="eb">How it works</div>
+        <h2>How numbers work in Chinese</h2>
+        <p class="lead">Chinese numbers are very logical: learn eleven characters and a few units, and you can say any number. The only real trap is that big numbers are grouped by four digits, not three.</p>
+
+        <h3 style="margin-top:18px">1. Eleven characters for 0 to 10</h3>
+        <div class="tiles" id="tiles"></div>
+
+        <h3 style="margin-top:18px">2. Build the rest like a sum</h3>
+        <div class="ex">
+          <span class="w">11</span><span class="z zh">十一 <i>shíyī · ten + one</i></span>
+          <span class="w">20</span><span class="z zh">二十 <i>èrshí · two × ten</i></span>
+          <span class="w">35</span><span class="z zh">三十五 <i>sānshíwǔ · three × ten + five</i></span>
+          <span class="w">999</span><span class="z zh">九百九十九 <i>jiǔbǎi jiǔshíjiǔ</i></span>
+        </div>
+
+        <h3 style="margin-top:18px">3. Units for bigger numbers</h3>
+        <div class="units">
+          <div class="unit"><span class="c zh">百</span><span class="p">bǎi</span><div class="n">100</div></div>
+          <div class="unit"><span class="c zh">千</span><span class="p">qiān</span><div class="n">1,000</div></div>
+          <div class="unit"><span class="c zh">万</span><span class="p">wàn</span><div class="n">10,000</div></div>
+          <div class="unit"><span class="c zh">亿</span><span class="p">yì</span><div class="n">100,000,000</div></div>
+        </div>
+
+        <div class="rules">
+          <div class="rule"><h3>Count in 万, not in thousands</h3><p>English groups digits by three (thousand, million, billion). Chinese groups them by four: 万 is 10,000 and 亿 is 10,000 万. So "one million" is a hundred 万.</p>
+            <div class="ex"><span class="w">10,000</span><span class="z zh">一万 <i>yíwàn</i></span><span class="w">1,000,000</span><span class="z zh">一百万 <i>yìbǎi wàn</i></span><span class="w">10,000,000</span><span class="z zh">一千万 <i>yìqiān wàn</i></span><span class="w">1,000,000,000</span><span class="z zh">十亿 <i>shí yì</i></span></div></div>
+          <div class="rule"><h3>Say 零 once for any gap</h3><p>When zeros sit in the middle of a number, say 零 (líng) once, however many zeros there are. Zeros at the end are not said.</p>
+            <div class="ex"><span class="w">105</span><span class="z zh">一百零五</span><span class="w">1,005</span><span class="z zh">一千零五</span><span class="w">10,050</span><span class="z zh">一万零五十</span><span class="w">1,500</span><span class="z zh">一千五百 <i>(or 一千五 in speech)</i></span></div></div>
+          <div class="rule"><h3>二 or 两?</h3><p>Both mean two. Use 两 (liǎng) before 千, 万 and 亿, and before measure words (两个人). Use 二 (èr) for counting and inside numbers. Before 百, both are fine.</p>
+            <div class="ex"><span class="w">2,000</span><span class="z zh">两千</span><span class="w">20,000</span><span class="z zh">两万</span><span class="w">22</span><span class="z zh">二十二</span><span class="w">200</span><span class="z zh">二百 / 两百</span></div></div>
+          <div class="rule"><h3>Years and phone numbers: digit by digit</h3><p>Years, phone numbers and room numbers are read one digit at a time. On the phone, 1 is often said 幺 (yāo) so it isn't confused with 7 (qī).</p>
+            <div class="ex"><span class="w">2026</span><span class="z zh">二〇二六年 <i>èr líng èr liù nián</i></span><span class="w">Room 101</span><span class="z zh">幺零幺 <i>yāo líng yāo</i></span></div></div>
+        </div>
+        <div class="tw"><b>In Taiwan:</b> numbers are written in traditional characters (萬, 億, 兩), 兆 (zhào) is used for a trillion (10¹²), and official dates often use the Minguo calendar, where 2026 is 民國115年. Switch the tool to 繁 to see it.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div><b style="font-size:20px">Practise numbers every day</b>
+      <p>Keep practising with flashcards, every HSK word and graded readers in the Mandarin Zest app. Try it free for 7 days, no card needed.</p></div>
+    <a class="btn" href="https://app.mandarinzest.com" target="_blank" rel="noopener">Try the app free ↗</a>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { mode:"num", sc:"s" };
+  var DIG = { s:"零一二三四五六七八九", t:"零一二三四五六七八九" };
+  var FIN = { s:"零壹贰叁肆伍陆柒捌玖", t:"零壹貳參肆伍陸柒捌玖" };
+  var PY = { "零":"líng","〇":"líng","一":"yī","二":"èr","两":"liǎng","兩":"liǎng","三":"sān","四":"sì","五":"wǔ","六":"liù","七":"qī","八":"bā","九":"jiǔ",
+    "十":"shí","百":"bǎi","千":"qiān","万":"wàn","萬":"wàn","亿":"yì","億":"yì","兆":"zhào","点":"diǎn","點":"diǎn","负":"fù","負":"fù","幺":"yāo","年":"nián","民":"mín","国":"guó","國":"guó" };
+  function U(sc) { return sc === "s" ? { wan:"万", yi:"亿", zhao:"万亿", liang:"两", dian:"点", fu:"负" } : { wan:"萬", yi:"億", zhao:"兆", liang:"兩", dian:"點", fu:"負" }; }
+
+  // 0–9999 group, digits as a string without leading zeros
+  function group(str, fin, sc, leading) {
+    var d = fin ? FIN[sc] : DIG[sc], u = fin ? ["仟", "佰", "拾", ""] : ["千", "百", "十", ""], out = "", zero = false;
+    str = ("0000" + str).slice(-4);
+    for (var i = 0; i < 4; i++) {
+      var c = +str[i];
+      if (!c) { if (out) zero = true; continue; }
+      if (zero) { out += d[0]; zero = false; }
+      var ch = d[c];
+      if (!fin && c === 2 && i === 0) ch = U(sc).liang;           // 两千
+      out += ch + u[i];
+    }
+    if (!fin && leading && out.indexOf("一十") === 0) out = out.slice(1);  // 十五, not 一十五
+    return out;
+  }
+  function intToZh(s, fin, sc) {
+    s = s.replace(/^0+(?=\d)/, "");
+    if (/^0*$/.test(s)) return (fin ? FIN : DIG)[sc][0];
+    var u = U(sc), gu = ["", fin ? (sc === "s" ? "万" : "萬") : u.wan, fin ? (sc === "s" ? "亿" : "億") : u.yi, fin ? (sc === "s" ? "万亿" : "兆") : u.zhao];
+    var gs = []; for (var e = s.length; e > 0; e -= 4) gs.unshift(s.slice(Math.max(0, e - 4), e));
+    var out = "", needZero = false, z = (fin ? FIN : DIG)[sc][0];
+    gs.forEach(function (g, k) {
+      var v = +g, unit = gu[gs.length - 1 - k];
+      if (!v) { if (out) needZero = true; return; }
+      if (out && (needZero || v < 1000)) out += z;
+      needZero = false;
+      var t = (!fin && v === 2 && unit) ? u.liang : group(String(v), fin, sc, !out);
+      out += t + unit;
+    });
+    return out;
+  }
+  function numToZh(raw, fin, sc) {
+    var neg = raw[0] === "-", s = raw.replace(/^-/, ""), parts = s.split("."), out = intToZh(parts[0] || "0", fin, sc);
+    if (parts[1]) out += (fin ? "点" : U(sc).dian) + parts[1].split("").map(function (c) { return (fin ? FIN : DIG)[sc][+c]; }).join("");
+    if (fin && sc === "t") out = out.replace("点", "點");
+    return (neg ? U(sc).fu : "") + out;
+  }
+  // pinyin, with the tone changes of 一 (yí before a 4th tone, yì before others, yī at the end / before 十 / digit by digit)
+  function pinyin(zh, perDigit) {
+    var chars = zh.split(""), dot = Math.max(zh.indexOf("点"), zh.indexOf("點")), syl = chars.map(function (c, i) {
+      var p = PY[c] || c;
+      if (c === "一" && !perDigit && (dot < 0 || i < dot)) { var nx = chars[i + 1]; if (nx && nx !== "十" && nx !== "点" && nx !== "點" && PY[nx]) p = /[àèìòùǜ]/.test(PY[nx]) ? "yí" : "yì"; }
+      return p;
+    });
+    if (perDigit) return syl.join(" ");
+    var words = [], cur = "";
+    chars.forEach(function (c, i) {
+      var p = syl[i], big = /[万萬亿億兆点點负負]/.test(c);
+      if (big) { if (cur) words.push(cur); words.push(p); cur = ""; return; }
+      cur += (cur && /^[aeoāáǎàēéěèōóǒò]/.test(p) ? "'" : "") + p;
+      if (/[千百零]/.test(c)) { words.push(cur); cur = ""; }
+    });
+    if (cur) words.push(cur);
+    return words.join(" ");
+  }
+  function english(intStr) {   // 123456789 → 123 million 456 thousand 789
+    var n = intStr.replace(/^0+(?=\d)/, ""), en = ["", "thousand", "million", "billion", "trillion", "quadrillion"], gs = [];
+    for (var e = n.length; e > 0; e -= 3) gs.unshift(n.slice(Math.max(0, e - 3), e));
+    var out = gs.map(function (g, i) { var k = gs.length - 1 - i, v = +g; return v ? v + (en[k] ? " " + en[k] : "") : null; }).filter(Boolean).join(" ");
+    return out || "0";
+  }
+
+  function clean(v) { return v.replace(/[,\s_']/g, "").replace(/。/g, "."); }
+  var last = { zh:"", py:"" };
+  function render() {
+    var raw = clean($("n").value), sc = S.sc, u = U(sc), ok = /^-?\d+(\.\d+)?$/.test(raw);
+    document.body.classList.toggle("trad", sc === "t");
+    var g = $("groups"), fb = $("finBox"), eb = $("engBox");
+    if (!ok) {
+      $("hz").textContent = raw ? "…" : ""; $("py").textContent = raw ? "Use digits only, e.g. 1234567 or 3.14" : "Type a number above";
+      $("fin").textContent = ""; $("eng").textContent = ""; g.innerHTML = ""; last = { zh:"", py:"" }; report(); return;
+    }
+    var intPart = raw.replace(/^-/, "").split(".")[0].replace(/^0+(?=\d)/, "");
+    if (S.mode === "num" && intPart.length > 16) { $("hz").textContent = "…"; $("py").textContent = "That's more than 16 digits: try a smaller number."; g.innerHTML = ""; report(); return; }
+    var zh, py;
+    if (S.mode === "num") {
+      zh = numToZh(raw, false, sc); py = pinyin(zh, false);
+      $("mLab").textContent = "In Chinese";
+      fb.style.display = ""; $("fin").textContent = numToZh(raw, true, sc);
+      eb.style.display = ""; $("eng").textContent = english(intPart) + (raw.indexOf(".") > 0 ? " point " + raw.split(".")[1].split("").join(" ") : "");
+      g.style.display = ""; g.innerHTML = groupsHtml(intPart, sc);
+    } else {
+      var digits = raw.replace(/[-.]/g, ""), d = S.mode === "year" ? "〇一二三四五六七八九" : "零幺二三四五六七八九";
+      zh = digits.split("").map(function (c) { return d[+c]; }).join("") + (S.mode === "year" ? "年" : "");
+      py = pinyin(zh, true);
+      $("mLab").textContent = S.mode === "year" ? "As a year" : "Digit by digit";
+      fb.style.display = "none"; g.style.display = "none";
+      if (S.mode === "year" && sc === "t" && +digits > 1911 && digits.length === 4) { eb.style.display = ""; eb.querySelector(".lab").textContent = "In Taiwan (Minguo calendar)"; $("eng").innerHTML = '<span class="zh">民國' + intToZh(String(+digits - 1911), false, "t") + "年</span> · " + (+digits - 1911); }
+      else if (S.mode === "digits") { eb.style.display = ""; eb.querySelector(".lab").textContent = "Good to know"; $("eng").innerHTML = '<span style="font-size:15px;font-weight:600">1 is said 幺 (yāo) in phone and room numbers, so it isn\'t confused with 七 (qī).</span>'; }
+      else eb.style.display = "none";
+    }
+    if (S.mode === "num") eb.querySelector(".lab").textContent = "In English";
+    $("hz").textContent = zh; $("py").textContent = py; last = { zh:zh, py:py };
+    report();
+  }
+  function groupsHtml(s, sc) {
+    if (s.length < 5) return '<div class="lab muted" style="font-size:14px">Numbers under 10,000 group the same way in both languages. From 10,000 on, Chinese groups digits by <b>four</b>.</div>';
+    var u = U(sc), w3 = [], c4 = [];
+    for (var e = s.length; e > 0; e -= 3) w3.unshift(s.slice(Math.max(0, e - 3), e));
+    for (e = s.length; e > 0; e -= 4) c4.unshift(s.slice(Math.max(0, e - 4), e));
+    var units = ["", u.wan, u.yi, u.zhao], en = ["", "thousand", "million", "billion", "trillion", "quadrillion"];
+    var row = function (arr, cls, lab) {
+      return '<div class="gline"><div class="gl">' + lab + "</div>" + arr.map(function (x, i) {
+        var k = arr.length - 1 - i;
+        return (i ? '<span class="sep">' + (cls === "w3" ? "," : "|") + "</span>" : "") + '<div class="g ' + (cls === "w3" ? "w3" : "c" + Math.min(k, 3)) + '"><div class="d">' + x.split("").map(function (c) { return "<span>" + c + "</span>"; }).join("") +
+          '</div><div class="u ' + (cls === "w3" ? "muted" : "zh") + '">' + (cls === "w3" ? (en[k] || "&nbsp;") : (units[k] || "&nbsp;")) + "</div></div>";
+      }).join("") + "</div>";
+    };
+    var sum = c4.map(function (x, i) { var k = c4.length - 1 - i, v = +x; if (!v) return null; return "<b>" + v.toLocaleString("en") + "</b> " + (k ? '<span class="zh">' + units[k] + "</span>" : ""); }).filter(Boolean).join(" + ");
+    return '<div class="lab" style="font-size:12px;font-weight:800;letter-spacing:.1em;color:#a8431a;text-transform:uppercase">Same number, different groups</div>' +
+      row(w3, "w3", "English (by 3)") + row(c4, "c4", "Chinese (by 4)") + '<div class="gsum">So you say ' + sum + ".</div>";
+  }
+
+  // controls
+  [].forEach.call(document.querySelectorAll("[data-m]"), function (b) { b.onclick = function () { S.mode = b.dataset.m; [].forEach.call(document.querySelectorAll("[data-m]"), function (x) { x.setAttribute("aria-pressed", String(x === b)); }); chips(); render(); }; });
+  [].forEach.call(document.querySelectorAll("[data-s]"), function (b) { b.onclick = function () { S.sc = b.dataset.s; [].forEach.call(document.querySelectorAll("[data-s]"), function (x) { x.setAttribute("aria-pressed", String(x === b)); }); render(); }; });
+  var EX = { num:[["10,000", "10000"], ["1 million", "1000000"], ["1 billion", "1000000000"], ["23.4 million", "23400000"], ["10,050", "10050"], ["3.14", "3.14"]],
+    year:[["2026", "2026"], ["1949", "1949"], ["2008", "2008"]], digits:[["Room 101", "101"], ["Phone 0912 345 678", "0912345678"], ["Bus 307", "307"]] };
+  function chips() { $("chips").innerHTML = "<span class=\"muted\" style=\"font-size:13.5px;font-weight:700;align-self:center\">Try:</span>" + EX[S.mode].map(function (e) { return '<button type="button" class="chip" data-v="' + e[1] + '">' + e[0] + "</button>"; }).join(""); }
+  $("chips").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; $("n").value = (+b.dataset.v).toLocaleString("en", { maximumFractionDigits:6 }); if (S.mode !== "num") $("n").value = b.dataset.v; render(); });
+  $("n").addEventListener("input", render);
+  $("clr").onclick = function () { $("n").value = ""; $("n").focus(); render(); };
+  function toast(t) { var el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("on"); }, 1600); }
+  function copy(t) { if (!t) return; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast("Copied"); }, function () { toast("Couldn't copy"); }); }
+  $("copy").onclick = function () { copy(last.zh); }; $("copyPy").onclick = function () { copy(last.py); };
+  $("say").onclick = function () {
+    if (!last.zh || !window.speechSynthesis) return toast("No Chinese voice on this device");
+    var u = new SpeechSynthesisUtterance(last.zh.replace(/〇/g, "零")); u.lang = S.sc === "t" ? "zh-TW" : "zh-CN"; u.rate = .85;
+    var v = speechSynthesis.getVoices().filter(function (x) { return x.lang.replace("_", "-").indexOf(u.lang) === 0; })[0] || speechSynthesis.getVoices().filter(function (x) { return /^zh/i.test(x.lang); })[0];
+    if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u);
+  };
+  // 0–10 tiles
+  $("tiles").innerHTML = "零一二三四五六七八九十".split("").map(function (c, i) { return '<div class="tile"><div class="c zh">' + c + '</div><div class="p">' + PY[c] + '</div><div class="n">' + i + "</div></div>"; }).join("");
+
+  function report() { try { parent.postMessage({ mz:"height", h:Math.ceil(document.documentElement.scrollHeight + 4) }, "*"); } catch (e) {} }
+  if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
+  $("n").value = "123,456,789"; chips(); render();
+})();
+</script>
+</body>
+</html>
