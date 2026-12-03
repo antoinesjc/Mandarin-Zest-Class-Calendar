@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Noto+Sans+SC:wght@700&display=swap" rel="stylesheet">
 <style>
-  /* Homepage hero, app version (1 Dec 2026): the mascot next to a phone showing Zest Town, with app moments
-     sliding in on the screen (MOMENTS below). Same 360x400 scene as home-hero.html, scales to fit any frame.
+  /* Homepage hero, app version (1 Dec 2026): the mascot next to a phone that tours the app (3 Dec 2026):
+     Zest Town, then Flashcard Center, HSK Temple, Library, Calligraphy School, Arcade and Post Office (.sc screens). Same 360x400 scene as home-hero.html, scales to fit any frame.
      Transparent background: it takes the colour of the section it sits in. */
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
@@ -27,16 +27,58 @@
     box-shadow: 0 18px 40px rgba(42,36,32,.25); animation: float 5s ease-in-out infinite; }
   @keyframes float { 0%,100% { transform: translateY(0) rotate(2deg); } 50% { transform: translateY(-6px) rotate(1deg); } }
   .scr { position: relative; width: 100%; height: 100%; border-radius: 22px; overflow: hidden; background: #8fcf6a; }
-  .scr img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; image-rendering: pixelated; display: block; }
+  .scr { background: #fffaf6; }
+  .sc { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 46px 12px 28px;
+    opacity: 0; transform: scale(.94); transition: opacity .4s, transform .4s; }
+  .sc.on { opacity: 1; transform: none; }
+  .sc.town { padding: 0; overflow: hidden; }
+  .sc.town img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; image-rendering: pixelated; transform-origin: 50% 52%; }
+  .sc.town.on img { animation: pan 2.8s ease-in both; }
+  @keyframes pan { 0%, 45% { transform: scale(1); } 100% { transform: scale(1.35); } }
   .scr .top { position: absolute; left: 0; right: 0; top: 0; padding: 9px 10px 6px; display: flex; justify-content: space-between; align-items: center;
     background: linear-gradient(rgba(42,36,32,.75), rgba(42,36,32,0)); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .08em; }
   .scr .top em { font-style: normal; background: #f37a48; color: #2a2420; border-radius: 99px; padding: 2px 7px; letter-spacing: 0; }
-  .note { position: absolute; left: 8px; right: 8px; bottom: 10px; display: flex; gap: 8px; align-items: center; background: #fff; border-radius: 14px; padding: 8px 10px;
-    box-shadow: 0 8px 18px rgba(42,36,32,.22); transition: transform .35s cubic-bezier(.3,1.5,.5,1), opacity .25s; }
-  .note.out { transform: translateY(16px) scale(.92); opacity: 0; }
-  .note i { font-style: normal; font-size: 20px; flex: none; }
-  .note b { display: block; font-size: 12.5px; font-weight: 800; line-height: 1.2; }
-  .note span { display: block; font-size: 11px; color: #6b5a50; line-height: 1.25; }
+  .tap { position: absolute; width: 26px; height: 26px; margin: -13px; border-radius: 50%; border: 3px solid #fff; opacity: 0; }
+  .sc.town.on .tap { animation: tap 1s 1s ease-out; }
+  @keyframes tap { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
+  .head { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 6px; padding: 12px 12px 8px; background: #fffaf6; border-bottom: 1px solid #f1e8e1;
+    font-size: 12px; font-weight: 800; transition: transform .35s; }
+  .head img { width: 24px; height: 24px; image-rendering: pixelated; }
+  .scr.intown .head { transform: translateY(-110%); }
+  .dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 4px; }
+  .dots i { width: 5px; height: 5px; border-radius: 50%; background: #e3d6cc; transition: width .3s, background .3s; }
+  .dots i.on { width: 13px; border-radius: 3px; background: #f37a48; }
+  .scr.intown .dots i { background: rgba(255,255,255,.7); } .scr.intown .dots i.on { background: #f37a48; }
+  .zh2 { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-weight: 700; }
+  .cap { font-size: 11.5px; font-weight: 700; color: #6b5a50; text-align: center; }
+  .card { position: relative; width: 100%; flex: 1; max-height: 150px; background: #fff; border: 1px solid #ecdcd2; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 5px 12px rgba(42,36,32,.08); }
+  .card .lv { position: absolute; left: 7px; top: 6px; background: #e6f1e1; color: #173f17; font-size: 9px; font-weight: 800; padding: 3px 6px; border-radius: 99px; }
+  .card .hz { font-size: 42px; line-height: 1.1; } .card .pyn { color: #1b6f1b; font-weight: 800; font-size: 14px; } .card .mn { font-size: 12.5px; color: #6b5a50; }
+  .grades { display: flex; gap: 5px; width: 100%; } .grades i { flex: 1; font-size: 10.5px; font-weight: 800; font-style: normal; color: #fff; text-align: center; padding: 8px 0; border-radius: 8px; }
+  .grades .a { background: #c9483b; } .grades .g { background: #1b6f1b; box-shadow: 0 0 0 2px #b9dcae; } .grades .e { background: #2f6fa3; }
+  .sc.on .grades .g { animation: press 2.8s ease-in-out; }
+  @keyframes press { 0%, 55% { transform: none; } 62% { transform: scale(.88); } 72%, 100% { transform: none; } }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: 100%; }
+  .tiles i { font-family: 'Noto Sans SC', sans-serif; font-style: normal; font-size: 17px; font-weight: 700; text-align: center; padding: 5px 0; border-radius: 7px; background: #f1e8e1; }
+  .sc.on .tiles i.k { animation: know .4s var(--d) both; }
+  @keyframes know { to { background: #1b6f1b; color: #fff; } }
+  .bar { width: 100%; height: 7px; background: #f1e8e1; border-radius: 99px; overflow: hidden; } .bar b { display: block; height: 100%; width: 0; background: #1b6f1b; transition: width 1s .3s; }
+  .sc.on .bar b { width: var(--w); }
+  .book { width: 92px; border-radius: 7px; box-shadow: 0 8px 16px rgba(42,36,32,.22); }
+  .xp { font-size: 11px; font-weight: 800; color: #fff; background: #f37a48; padding: 4px 8px; border-radius: 99px; opacity: 0; }
+  .sc.on .xp { animation: popin .5s .8s both; }
+  @keyframes popin { from { opacity: 0; transform: translateY(6px) scale(.8); } to { opacity: 1; transform: none; } }
+  .brush { width: 128px; height: 128px; } .grid { fill: #fff; stroke: #e3c9b9; stroke-width: 1; stroke-dasharray: 3 3; }
+  .char { font-family: 'Noto Sans SC', sans-serif; font-size: 66px; font-weight: 700; fill: transparent; stroke: #2a2420; stroke-width: 1.2; stroke-dasharray: 400; stroke-dashoffset: 400; }
+  .sc.on .char { animation: draw 2.3s ease-out forwards; }
+  @keyframes draw { 70% { stroke-dashoffset: 0; fill: transparent; } 100% { stroke-dashoffset: 0; fill: #2a2420; } }
+  .game { width: 100%; flex: 1; max-height: 160px; background: #2b2147; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .game .q { color: #fff; font-size: 44px; text-shadow: 0 3px 0 #f37a48; }
+  .opts { display: flex; gap: 5px; } .opts i { font-size: 11px; font-weight: 800; font-style: normal; background: #fff; padding: 6px 8px; border-radius: 7px; }
+  .sc.on .opts .ok { animation: right .4s 1s both; } @keyframes right { to { background: #1b6f1b; color: #fff; transform: scale(1.1); } }
+  .letter { position: relative; width: 100%; background: #fff; border: 1px solid #ecdcd2; border-radius: 12px; padding: 14px 11px 10px; font-size: 14px; line-height: 1.45; box-shadow: 0 5px 12px rgba(42,36,32,.08); }
+  .sc.on .letter { animation: popin .45s both; }
+  .stamp { position: absolute; right: 7px; top: -10px; font-size: 18px; } .from { display: block; margin-top: 5px; font-size: 10.5px; font-weight: 700; color: #6b5a50; }
 
   /* mascot */
   .mascot {
@@ -107,8 +149,17 @@
   <div class="tilt" id="tilt">
     <div class="blob" aria-hidden="true"></div>
 
-    <div class="phone" aria-hidden="true"><div class="scr"><img src="../app/zt/town8-phone.png" alt=""><div class="top"><span>ZEST TOWN</span><em>🔥 12</em></div>
-      <div class="note" id="note"><i id="nI">🃏</i><div><b id="nB">朋友 péngyou</b><span id="nS">friend · Good!</span></div></div></div></div>
+    <div class="phone" aria-hidden="true"><div class="scr">
+      <div class="sc town on"><img src="../app/zt/town-home-phone.png" alt=""><div class="top"><span>ZEST TOWN</span><em>🔥 12</em></div><span class="tap" style="left:50%;top:52%"></span></div>
+      <div class="sc" data-n="Flashcard Center" data-i="house"><span class="card"><span class="lv">HSK 1</span><span class="hz zh2">朋友</span><span class="pyn">péngyou</span><span class="mn">friend</span></span><span class="grades"><i class="a">Again</i><i class="g">Good</i><i class="e">Easy</i></span></div>
+      <div class="sc" data-n="HSK Temple" data-i="temple"><span class="tiles"><i class="k" style="--d:0ms">你</i><i class="k" style="--d:70ms">好</i><i class="k" style="--d:140ms">我</i><i class="k" style="--d:210ms">是</i><i class="k" style="--d:280ms">学</i><i class="k" style="--d:350ms">生</i><i class="k" style="--d:420ms">中</i><i class="k" style="--d:490ms">文</i><i class="k" style="--d:560ms">朋</i><i class="" style="--d:630ms">友</i><i class="" style="--d:700ms">老</i><i class="" style="--d:770ms">师</i><i class="" style="--d:840ms">谢</i><i class="" style="--d:910ms">谢</i><i class="" style="--d:980ms">再</i><i class="" style="--d:1050ms">见</i></span><span class="bar"><b style="--w:68%"></b></span><span class="cap">HSK 1 · 68% known</span></div>
+      <div class="sc" data-n="Library" data-i="library"><img class="book" src="../app/books/mz-school.jpg" alt=""><span class="cap">Chapter 3 read <b style="color:#1b6f1b">✓</b></span><span class="xp">+1 XP</span></div>
+      <div class="sc" data-n="Calligraphy School" data-i="callig"><svg class="brush" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="8" class="grid"/><path d="M50 4V96M4 50H96" class="grid"/><text x="50" y="73" text-anchor="middle" class="char">学</text></svg><span class="cap">Stroke by stroke</span></div>
+      <div class="sc" data-n="Arcade" data-i="arcade"><span class="game"><span class="q zh2">猫</span><span class="opts"><i>dog</i><i class="ok">cat</i><i>fish</i></span></span><span class="cap">Level 3 · ★★☆</span></div>
+      <div class="sc" data-n="Post Office" data-i="post"><span class="letter"><span class="stamp">🍊</span><span class="zh2">你好！今天你学了什么？</span><span class="from">From Mango</span></span><span class="cap">New letter</span></div>
+      <div class="head" id="head"><img id="hIco" src="../app/zt/house.png" alt=""><span id="hName">Flashcard Center</span></div>
+      <div class="dots" id="dots"></div>
+    </div></div>
     <div class="bubble" id="bubble" aria-live="polite">
       <span class="zh" id="zh">你好！</span><span class="py" id="py">nǐ hǎo</span><span class="en" id="en">Hello!</span>
     </div>
@@ -157,22 +208,21 @@
     document.getElementById("zh").textContent = PHRASES[0][0]; document.getElementById("py").textContent = PHRASES[0][1]; document.getElementById("en").textContent = PHRASES[0][2];
   }
 
-  // App moments sliding in on the phone screen: [icon, bold line, small line]
-  var MOMENTS = [
-    ["🃏", "朋友 péngyou", "friend · Good!"],
-    ["🔥", "12-day streak", "Your tree grew a little"],
-    ["📚", "Library", "Chapter 3 read · +1 XP"],
-    ["🖌️", "Calligraphy School", "学 written stroke by stroke"],
-    ["✉️", "New letter", "From Mango, in Chinese"],
-    ["🎥", "Live session", "Conversation · in 1 hour"]
-  ];
-  var m = 0;
-  setInterval(function () {
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var n = document.getElementById("note"); n.classList.add("out");
-    setTimeout(function () { m = (m + 1) % MOMENTS.length; document.getElementById("nI").textContent = MOMENTS[m][0];
-      document.getElementById("nB").textContent = MOMENTS[m][1]; document.getElementById("nS").textContent = MOMENTS[m][2]; n.classList.remove("out"); }, 280);
-  }, 2600);
+  // The phone tours the app: Zest Town (with a tap on a building), then one building after another, back to the town.
+  (function () {
+    var scr = document.querySelector(".scr"), sc = scr.querySelectorAll(".sc"), dots = document.getElementById("dots"), k = 0;
+    dots.innerHTML = Array.prototype.map.call(sc, function (_, j) { return "<i" + (j ? "" : ' class="on"') + "></i>"; }).join("");
+    function show(j) {
+      k = j % sc.length;
+      sc.forEach(function (x, n) { x.classList.toggle("on", n === k); });
+      dots.querySelectorAll("i").forEach(function (x, n) { x.classList.toggle("on", n === k); });
+      scr.classList.toggle("intown", k === 0);
+      if (k) { document.getElementById("hIco").src = "../app/zt/" + sc[k].dataset.i + ".png"; document.getElementById("hName").textContent = sc[k].dataset.n; }
+    }
+    show(0);
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { show(1); return; }
+    setInterval(function () { if (!document.hidden) show(k + 1); }, 2800);
+  })();
 
   var stage = document.getElementById("stage"), tilt = document.getElementById("tilt");
   var bubble = document.getElementById("bubble"), mascot = document.getElementById("mascot"), hint = document.getElementById("hint");
