@@ -1,7 +1,7 @@
 # Mandarin Zest brand kit
 
 Everything needed to make something that looks like Mandarin Zest: logos, mascots, colours, fonts and style rules.
-Taken from the website (mandarinzest.com), the PDFs and the widgets. Last updated 5 Nov 2026.
+Taken from the website (mandarinzest.com), the PDFs and the widgets. Last updated 4 Dec 2026.
 
 All files are online (public, no login), so any tool or conversation can load them:
 **https://antoinesjc.github.io/Mandarin-Zest-Class-Calendar/brand/** + file name.
@@ -32,6 +32,13 @@ Used on every tool and PDF. Transparent PNGs:
 | `mascot-head.png` | Head only | Pinyin and zhuyin practice |
 | `mascot-halloween-outlined.png` | Witch hat + black cat, white outline | Halloween 2026 campaign (seasonal) |
 | `mascot.svg` | Vector mandarin | Club app |
+| `mascot-christmas.png` | Santa hat and red Christmas robe, on a laptop | Christmas 2026 sale (XMAS26) |
+| `mascot-autumn.png` | Autumn scarf and pilgrim hat, on a laptop | Black Friday 2026 |
+| `mascot-halloween-cat.png` | Witch outfit with a black cat (original upload) | Halloween 2026 |
+| `mascot-abacus.png` | Sitting with a colourful abacus | Chinese number converter |
+| `mascot-writing-scroll.png` | Holding a 平安喜 scroll (original upload, larger) | Stroke order tool |
+
+Other screenshots: `zest-town-winter-screenshot.png` = the real Zest Town map in the app (winter, Dec 2026, phone screenshot).
 
 Rule used so far: on dark or busy backgrounds, use an **outlined** version (white sticker border).
 
