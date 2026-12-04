@@ -2,6 +2,8 @@
 // The first offer whose dates include today (Taiwan time, both days included) is shown; otherwise REGULAR.
 // For a new celebration: add a line at the top with its code, label, discount, dates and a picture in the shop/ folder.
 var OFFERS = [
+  { label:"Christmas sale · until 26 December", short:"Christmas · ends 26 Dec", off:"20% off", code:"XMAS26",
+    img:"shop/mascot-xmas.png", alt:"Mandarin Zest mascot in a Santa hat and Christmas robe, on a laptop", from:"2026-12-04", until:"2026-12-26" },
   { label:"Black Friday · until 30 November", short:"Black Friday · ends 30 Nov", off:"50% off", code:"BF2026",
     img:"shop/mascot-blackfriday.png", alt:"Mandarin Zest mascot in an autumn scarf and pilgrim hat, on a laptop", from:"2026-11-23", until:"2026-11-30" },
   { label:"Halloween sale · ends 31 October", short:"Halloween · ends 31 Oct", off:"30% off", code:"HALLOWEEN26",
