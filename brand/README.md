@@ -97,4 +97,5 @@ Ready-made files: `tokens.css` (CSS variables `--mz-…`) and `tokens.json`.
 ## Offers and codes (for reference; check before using)
 
 - Regular shop code **WELCOME01** (10% off). Seasonal codes live in `shop/offers.js`.
-- Club: US$25/month or US$250/year; trial session US$2.50 (one per person).
+- The app (since 1 Dec 2026): 7-day free trial, no card. Self-Study US$10/month or US$99/year; Club (app + live sessions) US$39/month or US$390/year; one trial session US$2.50.
+- Christmas 2026: **XMAS26**, 20% off the shop, until 26 Dec.
