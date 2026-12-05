@@ -84,13 +84,13 @@ function processBookings() {
         var refunded = refundRepeat(cs);
         if (refunded) row[7] = 'repeat trial (refunded)';
         sh.appendRow(row);
-        sendRepeatEmail(email, name, refunded);
+        sendRepeatEmail(email, name, refunded, cs.id);
         notify('Second trial booking', email + ' already had a trial session and booked "' + (ev.summary || '') + '" (' + start.toISOString() + ' UTC). They were not invited' + (refunded ? ' and were refunded automatically.' : '. Please refund them in Stripe (checkout ' + cs.id + ').'));
         return;
       }
       var taken = sh.getDataRange().getValues().slice(1).filter(function (r) { return r[0] === ref && String(r[7]).indexOf('invited') === 0; }).length;
       addGuest(ev, email);
-      sendConfirmation(email, name, ev, start);
+      sendConfirmation(email, name, ev, start, cs.id);
       row[7] = taken >= MAX_SEATS ? 'invited (over ' + MAX_SEATS + ' seats)' : 'invited';
       sh.appendRow(row);
       if (taken >= MAX_SEATS) notify('Trial session over ' + MAX_SEATS + ' seats', email + ' booked "' + (ev.summary || '') + '" (' + start.toISOString() + ' UTC) just as it filled up. They are invited; you may want to check the group size.');
@@ -141,10 +141,10 @@ function refundRepeat(cs) {
   if (res.getResponseCode() !== 200) { console.warn('Refund failed ' + res.getContentText().slice(0, 300)); return false; }
   return true;
 }
-function sendRepeatEmail(email, name, refunded) {
+function sendRepeatEmail(email, name, refunded, key) {
   var first = String(name || '').split(' ')[0];
   mzSend({
-    to: email, name: 'Mandarin Zest',
+    to: email, name: 'Mandarin Zest', key: key, kind: 'trial_repeat',
     subject: 'About your Mandarin Zest Club trial booking',
     htmlBody: '<div style="font-family:Arial,sans-serif;font-size:15px;color:#2a2420;line-height:1.5;max-width:520px">' +
       '<p>' + (first ? 'Hi ' + first + ',' : 'Hi,') + '</p>' +
@@ -185,7 +185,7 @@ function addGuest(ev, email) {
   Calendar.Events.patch({ attendees: attendees, guestsCanSeeOtherGuests: false }, calId(), ev.id, { sendUpdates: 'none' });
 }
 function fmt(d, tz) { return Utilities.formatDate(d, tz, "EEE d MMM, HH:mm"); }
-function sendConfirmation(email, name, ev, start) {
+function sendConfirmation(email, name, ev, start, key) {
   var meet = ev.hangoutLink || ((ev.conferenceData && ev.conferenceData.entryPoints || []).filter(function (x) { return x.entryPointType === 'video'; })[0] || {}).uri || '';
   var end = ev.end && ev.end.dateTime ? new Date(ev.end.dateTime) : new Date(start.getTime() + 45 * 60000);
   var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Mandarin Zest Club: ' + (ev.summary || 'trial session')) +
@@ -203,10 +203,17 @@ function sendConfirmation(email, name, ev, start) {
     '<p><a href="' + gcal + '" style="color:#a8431a">Add it to your calendar</a></p>' +
     '<p>Join a few minutes early with your camera and microphone on. Everyone is there to practise, so mistakes are welcome!</p>' +
     '<p>加油！<br>Mandarin Zest</p></div>';
-  mzSend({ to: email, subject: 'You\'re booked: ' + (ev.summary || 'Mandarin Zest Club trial') + ', ' + fmt(start, 'UTC') + ' UTC', htmlBody: html, name: 'Mandarin Zest' });
+  mzSend({ to: email, subject: 'You\'re booked: ' + (ev.summary || 'Mandarin Zest Club trial') + ', ' + fmt(start, 'UTC') + ' UTC', htmlBody: html, name: 'Mandarin Zest', key: key, kind: 'trial_confirmation' });
 }
-function notify(subject, body) {
+function notify(subject, body) {   // alerts to you (through Resend when RESEND_KEY is set, else Gmail)
   var to = PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL') || Session.getEffectiveUser().getEmail();
+  try {
+    if (PropertiesService.getScriptProperties().getProperty('RESEND_KEY')) {
+      mzSend({ to: to, subject: '[Mandarin Zest] ' + subject, htmlBody: '<pre style="font-family:Arial,sans-serif;white-space:pre-wrap">' + String(body).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</pre>',
+        from: 'Mandarin Zest alerts <contact@mandarinzest.com>', kind: 'trial_alert' });
+      return;
+    }
+  } catch (e) { console.warn('Resend alert failed, using Gmail: ' + e.message); }
   MailApp.sendEmail(to, '[Mandarin Zest] ' + subject, body);
 }
 var LAST_STRIPE_ERROR = '';
@@ -260,14 +267,35 @@ function diagnose() {
   catch (e) { console.log('Calendar: ERROR ' + e.message); }
 }
 
-/* ---------- sender: every email to customers goes out as Mandarin Zest <mandarinzest@polylocal.eu> ---------- */
-var FROM = 'mandarinzest@polylocal.eu';
+/* ---------- sender ----------
+ * With Resend (5 Dec 2026): put your Resend API key in Project Settings → Script properties as RESEND_KEY
+ * (you add it yourself; it never goes in this file). Booking emails then go out through Resend as RESEND_FROM,
+ * replies go to FROM, and every email shows in the Resend dashboard (delivered, bounced, opened).
+ * Without the key: Gmail, as before. */
+var FROM = 'mandarinzest@polylocal.eu';                       // reply-to, and the Gmail sender when Resend isn't set up
+var RESEND_FROM = 'Mandarin Zest <contact@mandarinzest.com>';   // sender through Resend
 function mzSend(o) {
+  var text = String(o.htmlBody || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div)>/gi, '\n\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim();
+  var key = PropertiesService.getScriptProperties().getProperty('RESEND_KEY');
+  if (key) {
+    var body = { from: o.from || RESEND_FROM, to: [o.to], reply_to: FROM, subject: o.subject, html: o.htmlBody, text: text, tags: [{ name: 'kind', value: o.kind || 'trial_booking' }] };
+    var res = UrlFetchApp.fetch('https://api.resend.com/emails', { method: 'post', contentType: 'application/json',
+      headers: { Authorization: 'Bearer ' + key, 'Idempotency-Key': (o.key || Utilities.getUuid()) + '-' + o.to }, payload: JSON.stringify(body), muteHttpExceptions: true });
+    if (res.getResponseCode() >= 300) throw new Error('Resend ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 200));
+    return;
+  }
   var opts = { htmlBody: o.htmlBody, name: o.name || 'Mandarin Zest', replyTo: FROM };
   if (o.attachments) opts.attachments = o.attachments;
   // Only use the alias when this Google account has it under Gmail → Settings → Accounts → "Send mail as";
   // otherwise the email still goes out (from the account itself) instead of failing.
   try { if (GmailApp.getAliases().indexOf(FROM) >= 0) opts.from = FROM; } catch (e) {}
-  var text = String(o.htmlBody || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
   GmailApp.sendEmail(o.to, o.subject, text, opts);
+}
+
+/* ---------- run from the editor after adding RESEND_KEY: sends a sample confirmation to you ---------- */
+function sendTestToMe() {
+  var me = PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL') || Session.getEffectiveUser().getEmail();
+  var start = new Date(Date.now() + 2 * 86400e3); start.setUTCMinutes(0, 0, 0);
+  sendConfirmation(me, 'Antoine', { summary: 'TEST · Mandarin Zest Club session', hangoutLink: 'https://meet.google.com/' }, start, null);
+  console.log('Test booking email sent to ' + me + (PropertiesService.getScriptProperties().getProperty('RESEND_KEY') ? ' through Resend.' : ' through Gmail (no RESEND_KEY).'));
 }
