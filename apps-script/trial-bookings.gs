@@ -2,7 +2,8 @@
  * Mandarin Zest · Club trial bookings
  *
  * Every 5 minutes: finds new paid US$2.50 trial bookings in Stripe, adds the buyer to that session in the
- * Club Google Calendar (so the Meet lets them in) and emails them the Meet link. Also tells the website how
+ * Club Google Calendar (so the Meet lets them in) and emails them the Meet link, in their own time zone when the
+ * booking button passed it. About an hour after the session, a thank-you email invites them to join the Club. Also tells the website how
  * many trial seats are left (max 6 per session), so the "Book my seat" button can switch to "Sold out".
  *
  * Set up (once):
@@ -21,7 +22,11 @@
 var MAX_SEATS = 6;
 var TAB = 'Trial bookings';
 var PAST = 'Past trials';           // emails of everyone who bought a trial before this script (filled by setup)
-var HEAD = ['Session', 'Start (UTC)', 'Session title', 'Email', 'Name', 'Stripe checkout', 'Paid at', 'Status', 'Done at'];
+var HEAD = ['Session', 'Start (UTC)', 'Session title', 'Email', 'Name', 'Stripe checkout', 'Paid at', 'Status', 'Done at', 'Thank-you sent'];
+var IMG = 'https://antoinesjc.github.io/Mandarin-Zest-Class-Calendar/';   // pictures in the emails
+var CLUB_MONTHLY = 'https://buy.stripe.com/5kQ8wPcgNf1H1ji19H6oo0A';   // same links as pricing.html
+var APP_URL = 'https://app.mandarinzest.com';
+var THANKS_AFTER_MIN = 60;   // thank-you email this many minutes after the session ends
 
 /* ---------- website: seats taken per session, and "has this email had a trial?" ---------- */
 function doGet(e) {
@@ -68,7 +73,7 @@ function processBookings() {
 
     list.data.slice().reverse().forEach(function (cs) {                 // oldest first
       if ((cs.payment_status !== 'paid' && cs.payment_status !== 'no_payment_required') || done[cs.id]) return;   // no_payment_required = 100% coupon
-      var ref = String(cs.client_reference_id || '');
+      var fullRef = String(cs.client_reference_id || ''), ref = fullRef.split('-tz-')[0], tz = refTz(fullRef);   // "trial-…-utc-tz-Europe--Berlin"
       var email = String((cs.customer_details && cs.customer_details.email) || cs.customer_email || '').toLowerCase();
       var name = (cs.customer_details && cs.customer_details.name) || '';
       var start = parseRef(ref);
@@ -90,11 +95,12 @@ function processBookings() {
       }
       var taken = sh.getDataRange().getValues().slice(1).filter(function (r) { return r[0] === ref && String(r[7]).indexOf('invited') === 0; }).length;
       addGuest(ev, email);
-      sendConfirmation(email, name, ev, start, cs.id);
+      sendConfirmation(email, name, ev, start, cs.id, tz);
       row[7] = taken >= MAX_SEATS ? 'invited (over ' + MAX_SEATS + ' seats)' : 'invited';
       sh.appendRow(row);
       if (taken >= MAX_SEATS) notify('Trial session over ' + MAX_SEATS + ' seats', email + ' booked "' + (ev.summary || '') + '" (' + start.toISOString() + ' UTC) just as it filled up. They are invited; you may want to check the group size.');
     });
+    sendThankYous();
   } finally { lock.releaseLock(); }
 }
 
@@ -161,7 +167,16 @@ function tab() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(TAB) || ss.insertSheet(TAB);
   if (sh.getLastRow() === 0) { sh.appendRow(HEAD); sh.setFrozenRows(1); }
+  else if (!sh.getRange(1, HEAD.length).getValue()) sh.getRange(1, HEAD.length).setValue(HEAD[HEAD.length - 1]);
   return sh;
+}
+// The booking buttons add the visitor's time zone: "-tz-Europe--Berlin" (Stripe references can't contain "/").
+function refTz(ref) {
+  var m = String(ref).split('-tz-')[1];
+  if (!m) return '';
+  var z = m.replace(/--/g, '/');
+  if (!/^[A-Za-z]+(\/[A-Za-z0-9_+\-]+)+$/.test(z) && z !== 'UTC') return '';
+  try { Utilities.formatDate(new Date(), z, 'HH'); return z; } catch (e) { return ''; }
 }
 function parseRef(ref) {
   var m = ref.match(/trial-(\d{4})-(\d\d)-(\d\d)T(\d\d)-(\d\d)-utc/);
@@ -185,32 +200,95 @@ function addGuest(ev, email) {
   Calendar.Events.patch({ attendees: attendees, guestsCanSeeOtherGuests: false }, calId(), ev.id, { sendUpdates: 'none' });
 }
 function fmt(d, tz) { return Utilities.formatDate(d, tz, "EEE d MMM, HH:mm"); }
-function sendConfirmation(email, name, ev, start, key) {
+function cityOf(tz) { return String(tz).split('/').pop().replace(/_/g, ' '); }
+function esc(t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+// shared email frame: cream background, white card, logo on top
+function frame(inner) {
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fdf1ea;padding:24px 0;font-family:Arial,Helvetica,sans-serif;color:#2a2420"><tr><td align="center">' +
+    '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;background:#ffffff;border-radius:18px;overflow:hidden">' +
+    '<tr><td style="padding:22px 28px 0"><img src="' + IMG + 'brand/logo-wordmark.png" width="170" alt="Mandarin Zest" style="display:block;width:170px;height:auto"></td></tr>' +
+    inner + '</table><div style="font-size:12px;color:#8a7d74;margin-top:14px">Mandarin Zest · <a href="https://www.mandarinzest.com" style="color:#8a7d74">mandarinzest.com</a></div></td></tr></table>';
+}
+function sendConfirmation(email, name, ev, start, key, tz) {
   var meet = ev.hangoutLink || ((ev.conferenceData && ev.conferenceData.entryPoints || []).filter(function (x) { return x.entryPointType === 'video'; })[0] || {}).uri || '';
-  var end = ev.end && ev.end.dateTime ? new Date(ev.end.dateTime) : new Date(start.getTime() + 45 * 60000);
-  var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Mandarin Zest Club: ' + (ev.summary || 'trial session')) +
-    '&dates=' + Utilities.formatDate(start, 'UTC', "yyyyMMdd'T'HHmmss'Z'") + '/' + Utilities.formatDate(end, 'UTC', "yyyyMMdd'T'HHmmss'Z'") +
-    '&details=' + encodeURIComponent('Google Meet: ' + meet);
-  var first = String(name || '').split(' ')[0];
-  var html = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#2a2420;line-height:1.5;max-width:520px">' +
-    '<p style="font-size:22px;font-weight:bold;margin:0 0 10px">You\'re booked! 🍊</p>' +
-    '<p>' + (first ? 'Hi ' + first + ', thanks' : 'Thanks') + ' for booking a trial session of the Mandarin Zest Club.</p>' +
-    '<div style="background:#fdf1ea;border-radius:12px;padding:14px 16px;margin:14px 0">' +
-    '<b style="font-size:17px">' + (ev.summary || 'Trial session') + '</b><br>' +
-    fmt(start, 'Europe/Brussels') + ' Central Europe<br>' + fmt(start, 'America/New_York') + ' New York<br>' + fmt(start, 'Asia/Taipei') + ' Taipei<br>' +
-    '<span style="color:#5c4f47">(45 minutes)</span></div>' +
-    (meet ? '<p><a href="' + meet + '" style="background:#f37a48;color:#2a2420;text-decoration:none;font-weight:bold;padding:11px 20px;border-radius:999px;display:inline-block">Join on Google Meet</a></p>' : '<p>Your Google Meet link will be sent before the session.</p>') +
-    '<p><a href="' + gcal + '" style="color:#a8431a">Add it to your calendar</a></p>' +
-    '<p>Join a few minutes early with your camera and microphone on. Everyone is there to practise, so mistakes are welcome!</p>' +
-    '<p>加油！<br>Mandarin Zest</p></div>';
-  mzSend({ to: email, subject: 'You\'re booked: ' + (ev.summary || 'Mandarin Zest Club trial') + ', ' + fmt(start, 'UTC') + ' UTC', htmlBody: html, name: 'Mandarin Zest', key: key, kind: 'trial_confirmation' });
+  var first = esc(String(name || '').split(' ')[0]), title = esc(ev.summary || 'Trial session');
+  var when;
+  if (tz) {
+    when = '<div style="font-size:24px;font-weight:bold;line-height:1.25">' + Utilities.formatDate(start, tz, "EEEE d MMMM, HH:mm") + '</div>' +
+      '<div style="font-size:13.5px;color:#cfe5c7;margin-top:4px">Your time (' + esc(cityOf(tz)) + ') · 45 minutes · on Google Meet · small group</div>' +
+      '<div style="font-size:12.5px;color:#9cc58e;margin-top:8px">Taipei ' + Utilities.formatDate(start, 'Asia/Taipei', 'HH:mm') + ' · New York ' + Utilities.formatDate(start, 'America/New_York', 'HH:mm') + ' · UTC ' + Utilities.formatDate(start, 'UTC', 'HH:mm') + '</div>';
+  } else {
+    var line = function (lab, z) { return '<tr><td style="color:#b9dcae;padding-right:14px">' + lab + '</td><td><b>' + fmt(start, z) + '</b></td></tr>'; };
+    when = '<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.7;color:#ffffff">' +
+      line('Central Europe', 'Europe/Brussels') + line('New York', 'America/New_York') + line('Taipei', 'Asia/Taipei') + line('UTC', 'UTC') + '</table>' +
+      '<div style="font-size:13px;color:#cfe5c7;margin-top:6px">45 minutes · on Google Meet · small group</div>';
+  }
+  var tip = function (icon, t) { return '<tr><td valign="top" style="padding:4px 10px 4px 0">' + icon + '</td><td style="padding:4px 0">' + t + '</td></tr>'; };
+  var html = frame(
+    '<tr><td style="padding:18px 28px 0"><div style="font-size:26px;font-weight:bold;line-height:1.2">You\'re booked' + (first ? ', ' + first : '') + '! 🍊</div>' +
+    '<p style="font-size:15px;line-height:1.55;margin:10px 0 0;color:#5c4f47">Thanks for booking a trial session of the Mandarin Zest Club. Here\'s everything you need.</p></td></tr>' +
+    '<tr><td style="padding:18px 28px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#173f17;border-radius:14px"><tr><td style="padding:18px 20px;color:#ffffff">' +
+    '<div style="font-size:11px;font-weight:bold;letter-spacing:1.5px;color:#b9dcae">YOUR TRIAL SESSION</div>' +
+    '<div style="font-size:20px;font-weight:bold;margin:6px 0 10px">' + title + '</div>' + when +
+    (meet ? '<div style="margin-top:16px"><a href="' + meet + '" style="background:#f37a48;color:#2a2420;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 22px;border-radius:999px;display:inline-block">Join on Google Meet</a></div>'
+          : '<div style="margin-top:12px;font-size:14px">Your Google Meet link will be sent before the session.</div>') +
+    '</td></tr></table></td></tr>' +
+    '<tr><td style="padding:20px 28px 0"><div style="font-size:16px;font-weight:bold;margin-bottom:8px">Before you join</div>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14.5px;line-height:1.5;color:#2a2420">' +
+    tip('📅', 'You are on the guest list, so the session also shows in your Google Calendar if you use one.') +
+    tip('⏰', 'Join 2–3 minutes early, with your camera and microphone on.') +
+    tip('💬', 'A host guides the conversation, so you don\'t need to prepare anything.') +
+    tip('🌱', 'Everyone is there to practise. Mistakes are welcome!') + '</table></td></tr>' +
+    '<tr><td style="padding:20px 28px 0"><img src="' + IMG + 'sessions/s02.jpg" width="504" alt="A Mandarin Zest Club session on Google Meet" style="display:block;width:100%;height:auto;border-radius:12px"></td></tr>' +
+    '<tr><td style="padding:18px 28px 24px"><p style="font-size:14.5px;line-height:1.55;margin:0">See you soon! 加油！<br><b>The Mandarin Zest team</b></p></td></tr>');
+  mzSend({ to: email, subject: 'You\'re booked: ' + (ev.summary || 'Mandarin Zest Club trial') + ', ' + (tz ? Utilities.formatDate(start, tz, "EEE d MMM, HH:mm") + ' (' + cityOf(tz) + ' time)' : fmt(start, 'UTC') + ' UTC'),
+    htmlBody: html, name: 'Mandarin Zest Club', key: key, kind: 'trial_confirmation' });
+}
+
+/* ---------- thank-you + Club invitation, about an hour after the session ---------- */
+function sendThankYous() {
+  var sh = tab(), rows = sh.getDataRange().getValues(), now = Date.now();
+  for (var i = 1; i < rows.length; i++) {
+    var r = rows[i];
+    if (String(r[7]).indexOf('invited') !== 0 || r[9] || !(r[1] instanceof Date)) continue;
+    var due = r[1].getTime() + (45 + THANKS_AFTER_MIN) * 60000;
+    if (now < due) continue;
+    if (now - due > 24 * 3600 * 1000) { sh.getRange(i + 1, 10).setValue('skipped (too old)'); continue; }   // never email old trials
+    try { sendThankYou(String(r[3]), String(r[4]), String(r[2]), String(r[5])); sh.getRange(i + 1, 10).setValue(new Date()); }
+    catch (e) { console.warn('Thank-you to ' + r[3] + ' failed: ' + e.message); }
+  }
+}
+function sendThankYou(email, name, title, key) {
+  var first = esc(String(name || '').split(' ')[0]);
+  var tick = function (b, t) { return '<tr><td valign="top" style="padding:4px 10px 4px 0;color:#1b6f1b;font-weight:bold">✓</td><td style="padding:4px 0"><b>' + b + '</b>' + t + '</td></tr>'; };
+  var join = CLUB_MONTHLY + '?prefilled_email=' + encodeURIComponent(email);
+  var html = frame(
+    '<tr><td style="padding:18px 28px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
+    '<td valign="middle"><div style="font-size:26px;font-weight:bold;line-height:1.2">谢谢' + (first ? ', ' + first : '') + '!</div><div style="font-size:14px;color:#1b6f1b;font-weight:bold;margin-top:2px">xièxie · thank you</div></td>' +
+    '<td width="96" align="right"><img src="' + IMG + 'promo/mascot-laptop.png" width="86" alt="" style="display:block;width:86px;height:auto"></td></tr></table>' +
+    '<p style="font-size:15px;line-height:1.55;margin:12px 0 0">Thanks for joining ' + (title ? '<b>' + esc(title) + '</b>' : 'our session') + ' today. We hope you enjoyed speaking Chinese with the group!</p>' +
+    '<p style="font-size:15px;line-height:1.55;margin:10px 0 0">If you\'d like to keep going, the Mandarin Zest Club is how our members practise every week.</p></td></tr>' +
+    '<tr><td style="padding:18px 28px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e6f1e1;border-radius:14px"><tr><td style="padding:18px 20px">' +
+    '<div style="font-size:11px;font-weight:bold;letter-spacing:1.5px;color:#1b6f1b">WITH THE CLUB YOU GET</div>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14.5px;line-height:1.5;margin-top:8px">' +
+    tick('Unlimited live sessions', ': 30+ a month on Google Meet, small groups by level') +
+    tick('Notes after every session', ', ready to turn into flashcards') +
+    tick('The Mandarin Zest app', ': flashcards, every HSK word, graded readers, character writing') +
+    tick('The members\' community', ' and member-only prices on bootcamps and materials') + '</table>' +
+    '<div style="font-size:15px;margin-top:12px"><b style="font-size:20px">US$39</b>/month <span style="color:#5c4f47">· or US$390/year · cancel anytime</span></div>' +
+    '<div style="margin-top:14px"><a href="' + join + '" style="background:#f37a48;color:#2a2420;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 24px;border-radius:999px;display:inline-block">Join the Club</a></div>' +
+    '</td></tr></table></td></tr>' +
+    '<tr><td style="padding:18px 28px 0"><p style="font-size:14.5px;line-height:1.55;margin:0;color:#5c4f47">Not ready for weekly sessions yet? <a href="' + APP_URL + '" style="color:#a8431a;font-weight:bold">Try the app free for 7 days</a>, no card needed.</p></td></tr>' +
+    '<tr><td style="padding:16px 28px 24px"><p style="font-size:14.5px;line-height:1.55;margin:0">And if you have a minute, just reply and tell us how it went. We read every message.</p>' +
+    '<p style="font-size:14.5px;line-height:1.55;margin:12px 0 0">加油！<br><b>The Mandarin Zest team</b></p></td></tr>');
+  mzSend({ to: email, subject: '谢谢 for joining us today' + (first ? ', ' + String(name).split(' ')[0] : '') + '!', htmlBody: html, name: 'Mandarin Zest Club', key: key ? key + '-thanks' : null, kind: 'trial_thanks' });
 }
 function notify(subject, body) {   // alerts to you (through Resend when RESEND_KEY is set, else Gmail)
   var to = PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL') || Session.getEffectiveUser().getEmail();
   try {
     if (PropertiesService.getScriptProperties().getProperty('RESEND_KEY')) {
       mzSend({ to: to, subject: '[Mandarin Zest] ' + subject, htmlBody: '<pre style="font-family:Arial,sans-serif;white-space:pre-wrap">' + String(body).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</pre>',
-        from: 'Mandarin Zest alerts <contact@mandarinzest.com>', kind: 'trial_alert' });
+        from: 'Mandarin Zest alerts <club@mandarinzest.com>', kind: 'trial_alert' });
       return;
     }
   } catch (e) { console.warn('Resend alert failed, using Gmail: ' + e.message); }
@@ -272,19 +350,20 @@ function diagnose() {
  * (you add it yourself; it never goes in this file). Booking emails then go out through Resend as RESEND_FROM,
  * replies go to FROM, and every email shows in the Resend dashboard (delivered, bounced, opened).
  * Without the key: Gmail, as before. */
-var FROM = 'mandarinzest@polylocal.eu';                       // reply-to, and the Gmail sender when Resend isn't set up
-var RESEND_FROM = 'Mandarin Zest <contact@mandarinzest.com>';   // sender through Resend
+var FROM = 'mandarinzest@polylocal.eu';                       // Gmail sender when Resend isn't set up
+var REPLY_TO = 'contact@mandarinzest.com';                     // where replies go
+var RESEND_FROM = 'Mandarin Zest Club <club@mandarinzest.com>'; // sender through Resend
 function mzSend(o) {
   var text = String(o.htmlBody || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div)>/gi, '\n\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim();
   var key = PropertiesService.getScriptProperties().getProperty('RESEND_KEY');
   if (key) {
-    var body = { from: o.from || RESEND_FROM, to: [o.to], reply_to: FROM, subject: o.subject, html: o.htmlBody, text: text, tags: [{ name: 'kind', value: o.kind || 'trial_booking' }] };
+    var body = { from: o.from || RESEND_FROM, to: [o.to], reply_to: REPLY_TO, subject: o.subject, html: o.htmlBody, text: text, tags: [{ name: 'kind', value: o.kind || 'trial_booking' }] };
     var res = UrlFetchApp.fetch('https://api.resend.com/emails', { method: 'post', contentType: 'application/json',
       headers: { Authorization: 'Bearer ' + key, 'Idempotency-Key': (o.key || Utilities.getUuid()) + '-' + o.to }, payload: JSON.stringify(body), muteHttpExceptions: true });
     if (res.getResponseCode() >= 300) throw new Error('Resend ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 200));
     return;
   }
-  var opts = { htmlBody: o.htmlBody, name: o.name || 'Mandarin Zest', replyTo: FROM };
+  var opts = { htmlBody: o.htmlBody, name: o.name || 'Mandarin Zest', replyTo: REPLY_TO };
   if (o.attachments) opts.attachments = o.attachments;
   // Only use the alias when this Google account has it under Gmail → Settings → Accounts → "Send mail as";
   // otherwise the email still goes out (from the account itself) instead of failing.
@@ -296,6 +375,8 @@ function mzSend(o) {
 function sendTestToMe() {
   var me = PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL') || Session.getEffectiveUser().getEmail();
   var start = new Date(Date.now() + 2 * 86400e3); start.setUTCMinutes(0, 0, 0);
-  sendConfirmation(me, 'Antoine', { summary: 'TEST · Mandarin Zest Club session', hangoutLink: 'https://meet.google.com/' }, start, null);
-  console.log('Test booking email sent to ' + me + (PropertiesService.getScriptProperties().getProperty('RESEND_KEY') ? ' through Resend.' : ' through Gmail (no RESEND_KEY).'));
+  var ev = { summary: 'TEST · Taiwanese Mandarin Conversation', hangoutLink: 'https://meet.google.com/' };
+  sendConfirmation(me, 'Antoine Test', ev, start, null, Session.getScriptTimeZone());
+  sendThankYou(me, 'Antoine Test', ev.summary, null);
+  console.log('2 test emails (booking confirmation + thank-you) sent to ' + me + (PropertiesService.getScriptProperties().getProperty('RESEND_KEY') ? ' through Resend.' : ' through Gmail (no RESEND_KEY).'));
 }

@@ -236,6 +236,9 @@
 <script src="categories.js"></script>
 <script src="seats.js?v=1"></script>
 <script>
+// visitor's time zone, added to the Stripe reference so the confirmation email shows their own time (5 Dec 2026)
+function tzTag() { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; return /^[A-Za-z0-9_\/-]+$/.test(z) ? "-tz-" + z.replace(/\//g, "--") : ""; } catch (e) { return ""; } }
+
 /* ============================================================
    LEVELS AND CATEGORIES: edit categories.js (labels and colours).
    Hosts choose them per session in the Google Calendar description:
@@ -270,7 +273,7 @@ function trialFull(ev) { return MZ_SEATS.left(trialRef(ev), TAKEN[trialRef(ev)])
 MZ_SEATS.ready.then(() => { if (typeof render === "function") render(); });
 function trialPayLink(ev) {
   const ref = "trial-" + (ev.start || ev.date).replace(/:\d\dZ$/, "").replace(/[^0-9A-Za-z]+/g, "-").replace(/-$/, "") + (ev.start ? "-utc" : "");
-  return TRIAL_PAY_URL + "?client_reference_id=" + encodeURIComponent(ref);
+  return TRIAL_PAY_URL + "?client_reference_id=" + encodeURIComponent(ref) + tzTag();
 }
 
 // Time zones offered in the menu (the visitor's own zone is always added on top).
@@ -584,7 +587,7 @@ function askTrialEmail(btn) {
       showOnceOnly(f);
       return;
     }
-    const url = TRIAL_PAY_URL + "?client_reference_id=" + encodeURIComponent(ref) + "&prefilled_email=" + encodeURIComponent(email) + "&locked_prefilled_email=true";
+    const url = TRIAL_PAY_URL + "?client_reference_id=" + encodeURIComponent(ref) + tzTag() + "&prefilled_email=" + encodeURIComponent(email) + "&locked_prefilled_email=true";
     mzGA("add_payment_info", { currency: "USD", value: 2.5, items: [{ item_id: "club-trial", item_name: "Club trial session", price: 2.5, quantity: 1 }], widget: "calendar" });
     const w = window.open(url, "_blank");
     if (w) { msg.className = "askmsg"; msg.textContent = "Payment opened in a new tab. Your Meet link arrives by email within 5 minutes."; return; }

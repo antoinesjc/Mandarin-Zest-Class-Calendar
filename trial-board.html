@@ -197,6 +197,9 @@
 <script src="categories.js"></script>
 <script src="seats.js?v=1"></script>
 <script>
+// visitor's time zone, added to the Stripe reference so the confirmation email shows their own time (5 Dec 2026)
+function tzTag() { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; return /^[A-Za-z0-9_\/-]+$/.test(z) ? "-tz-" + z.replace(/\//g, "--") : ""; } catch (e) { return ""; } }
+
 // Price and booking link for every trial session. Change them here.
 const PRICE = "US$2.50";
 // Shown under the email box in the booking step.
@@ -281,7 +284,7 @@ function card(ev) {
     bottom.appendChild(out);
   } else {
     const a = el("a", "btn", "Book my seat");
-    a.href = BOOK_URL + "?client_reference_id=" + encodeURIComponent(refOf(ev));
+    a.href = BOOK_URL + "?client_reference_id=" + encodeURIComponent(refOf(ev)) + tzTag();
     a.target = "_blank";
     a.rel = "noopener";
     // One trial per person: ask for the email first and check it, then go to Stripe with that email locked.
@@ -357,7 +360,7 @@ function askEmail(c, bottom, ev) {
       showOnceOnly(f);
       return;
     }
-    const url = BOOK_URL + "?client_reference_id=" + encodeURIComponent(refOf(ev)) + "&prefilled_email=" + encodeURIComponent(email) + "&locked_prefilled_email=true";
+    const url = BOOK_URL + "?client_reference_id=" + encodeURIComponent(refOf(ev)) + tzTag() + "&prefilled_email=" + encodeURIComponent(email) + "&locked_prefilled_email=true";
     mzTrack("AddPaymentInfo", { value: 2.50, currency: "USD", content_name: ev.title || "Trial session" }, { event: "add_payment_info", params: GA_TRIAL });
     const w = window.open(url, "_blank");
     if (w) { msg.className = "askmsg"; msg.textContent = "Payment opened in a new tab. Your Meet link arrives by email within 5 minutes."; return; }
