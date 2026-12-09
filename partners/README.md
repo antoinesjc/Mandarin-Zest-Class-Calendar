@@ -29,3 +29,13 @@ It is embedded in an unindexed page on mandarinzest.com.
 The page sends the partner's email and discount code to the Apps Script API, which checks them against the
 Partners tab and returns only that partner's numbers. No member names, emails or payment details are ever sent.
 After 8 wrong attempts, an email is blocked for 15 minutes.
+
+## In the Club app (since 9 Dec 2026)
+
+Each sync, `pushToApp_()` sends every active partner's board to the Club app (Supabase edge function
+`partner-sync`, table `partner_boards`). A partner sees their own board in the app when they log in with the
+same email as in the Partners tab (Me → Partner board, or "Partner" in the computer sidebar). Admins see all
+partners in Admin → Partners. Hosts see nothing unless they are partners themselves.
+
+Needs the Script property `APP_SYNC_SECRET` (= `partner_sync_secret` in the app's database). Without it the
+sync simply skips this step. Ending a partner (Status = Ended) removes their board from the app.
