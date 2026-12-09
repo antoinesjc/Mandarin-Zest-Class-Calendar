@@ -221,7 +221,7 @@
     var A, B;
     if (a === 3) A = b === 3 ? [[0, 3], [1, 5]] : [[0, 2], [0.6, 1], [1, 1]]; // 3+3 → 2+3; 3 before others: half 3rd
     else A = ({ 1: [[0, 5], [1, 5]], 2: [[0, 3], [0.3, 3.1], [1, 5]], 4: [[0, 5], [1, 1]] })[a];
-    if (b === 5) B = ({ 1: [[0, 2.6], [1, 2]], 2: [[0, 3.2], [1, 2.6]], 3: [[0, 4], [1, 3.6]], 4: [[0, 1.6], [1, 1]] })[a];
+    if (b === 5) B = ({ 1: [[0, 2.3], [1, 2.3]], 2: [[0, 3], [1, 3]], 3: [[0, 3.8], [1, 3.8]], 4: [[0, 1.3], [1, 1.3]] })[a];
     else B = ({ 1: [[0, 5], [1, 5]], 2: [[0, 3], [0.3, 3.1], [1, 5]], 3: [[0, 2], [0.45, 1], [1, 4]], 4: [[0, 5], [1, 1]] })[b];
     return [A, B];
   }
@@ -238,7 +238,7 @@
     for (var i = 1; i < p.length - 1; i++) { var mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; d += " Q" + p[i][0].toFixed(1) + " " + p[i][1].toFixed(1) + " " + mx.toFixed(1) + " " + my.toFixed(1); }
     return d + " L" + p[p.length - 1][0].toFixed(1) + " " + p[p.length - 1][1].toFixed(1); }
   function pairSvg(a, b, W, H, pad, sw, grid, cls) {
-    var segs = svgPath(shape(a, b), W, H, pad, [1, b === 5 ? 0.55 : 1]), cols = [a === 3 && b === 3 ? COL[2] : COL[a], COL[b]], s = ""; // 3+3: the first is said as a 2nd tone, drawn in its colour
+    var segs = svgPath(shape(a, b), W, H, pad, [1, b === 5 ? 0.16 : 1]), cols = [a === 3 && b === 3 ? COL[2] : COL[a], COL[b]], s = ""; // 3+3: the first is said as a 2nd tone, drawn in its colour
     if (grid) for (var l = 1; l <= 5; l++) { var y = pad + (5 - l) / 4 * (H - 2 * pad); s += '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + y + '" y2="' + y + '" stroke="#efe4dc" stroke-width="1"/><text x="2" y="' + (y + 4) + '" font-size="11" fill="#a09088">' + l + "</text>"; }
     segs.forEach(function (p, i) { s += '<path class="' + (cls || "") + '" d="' + smooth(p) + '" fill="none" stroke="' + cols[i] + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>'; });
     return s;
@@ -272,8 +272,8 @@
 
   // ---- tones chart ----
   $("tones").innerHTML = TONES.map(function (t) {
-    var segs = svgPath([solo(t.t)], 120, 58, 8, [t.t === 5 ? 0.5 : 1]);
-    return '<button type="button" class="tone" data-say="' + t.zh + '" data-tz="' + (t.tz || t.zh) + '"><b style="color:' + COL[t.t] + '">' + t.name + '</b><svg viewBox="0 0 120 58" aria-hidden="true"><path d="' + smooth(segs[0]) + '" fill="none" stroke="' + COL[t.t] + '" stroke-width="5" stroke-linecap="round"/></svg>' +
+    var d = t.t === 5 ? "M54 38 L66 38" : smooth(svgPath([solo(t.t)], 120, 58, 8, [1])[0]); // neutral: a very short grey line
+    return '<button type="button" class="tone" data-say="' + t.zh + '" data-tz="' + (t.tz || t.zh) + '"><b style="color:' + COL[t.t] + '">' + t.name + '</b><svg viewBox="0 0 120 58" aria-hidden="true"><path d="' + d + '" fill="none" stroke="' + COL[t.t] + '" stroke-width="5" stroke-linecap="round"/></svg>' +
       '<span class="zh">' + (cs === "t" && t.tz ? t.tz : t.zh) + '</span><span class="py">' + t.py + "</span> · " + t.en + "<small>" + t.shape + "</small></button>";
   }).join("");
 
@@ -314,7 +314,7 @@
     if (animate) animatePitch(1);
   }
   function animatePitch(k) {
-    var ps = $("tSvg").querySelectorAll(".draw"), b = +pair[2], d1 = 0.42 * k, d2 = (b === 5 ? 0.25 : 0.42) * k;
+    var ps = $("tSvg").querySelectorAll(".draw"), b = +pair[2], d1 = 0.42 * k, d2 = (b === 5 ? 0.12 : 0.42) * k;
     [].forEach.call(ps, function (p, i) { p.classList.remove("go"); void p.getBBox(); p.style.setProperty("--dur", (i ? d2 : d1) + "s"); p.style.animationDelay = (i ? d1 : 0) + "s"; p.classList.add("go"); });
   }
   function play(slow) { var k = slow ? 1.6 : 1; say(zh(cur()), slow ? 0.55 : 0.85, function () { animatePitch(k); }); }
