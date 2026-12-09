@@ -261,10 +261,12 @@
   if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; setTimeout(loadVoices, 700); }
   else loadVoices();
   $("voice").onchange = function () { var v = voices[+this.value]; vName = v ? v.name : ""; save(); say(zh(cur())); };
+  // words some device voices read with the wrong reading of a character: spoken as a homophone with the same tones
+  var SAYAS = { "音乐": "音月", "音樂": "音月", "银行": "银杭", "銀行": "銀杭" };
   function say(text, rate, onstart, onend) {
     if (!synth || !voices.length) { $("novoice").hidden = false; report(); return; }
     synth.cancel();
-    var u = new SpeechSynthesisUtterance(text), v = voices[+$("voice").value] || voices[0];
+    var u = new SpeechSynthesisUtterance(SAYAS[text] || text), v = voices[+$("voice").value] || voices[0];
     u.voice = v; u.lang = v.lang; u.rate = rate || 0.85;
     if (onstart) u.onstart = onstart; if (onend) u.onend = onend;
     synth.speak(u);
