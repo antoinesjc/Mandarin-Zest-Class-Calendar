@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HSK Level Checker · Mandarin Zest</title>
-<meta name="description" content="Paste any Chinese text and see its HSK level: every word coloured by HSK 3.0 or HSK 2.0 level, how much of the text each level covers, and the words above your level.">
+<meta name="description" content="Paste any Chinese text and see its HSK level: every word coloured by its HSK 3.0 level, how much of the text each level covers, and the words above your level.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   /* HSK Level Checker (9 Dec 2026). Paste a Chinese text (simplified or traditional): it is cut into words (longest match
      against our HSK word list, hskmap/words.json, the same list as the HSK 2.0 → 3.0 Bridge and the app's HSK Temple),
-     every word gets its HSK 3.0 or HSK 2.0 level, and the text gets an overall level: the lowest level whose words cover
+     every word gets its HSK 3.0 level (HSK 2.0 is retiring: 3.0 only, 9 Dec 2026), and the text gets an overall level: the lowest level whose words cover
      at least 90% of the text. Words: tap for pinyin, meaning, both levels and a link to the Mandarin Zest Dictionary.
      Everything runs in the browser; the last text is kept in localStorage ("mz-hskcheck").
      Embed: one iframe, resizes itself ({mz:"height"}). App buttons send {mz:"track"} to the page (generate_lead). */
@@ -123,7 +123,7 @@
   <section class="card" aria-label="Your text">
     <div class="inrow">
       <label for="txt" style="font-weight:800;font-size:17px">Your Chinese text</label>
-      <div class="seg" role="group" aria-label="HSK version"><button type="button" data-v="3" aria-pressed="true">HSK 3.0</button><button type="button" data-v="2" aria-pressed="false">HSK 2.0</button></div>
+      <span class="small">Levels: new HSK 3.0</span>
     </div>
     <textarea id="txt" class="zh" placeholder="粘贴一段中文… Paste Chinese text here (simplified or traditional)"></textarea>
     <div class="ex"><span class="small">Try an example:</span>
@@ -193,7 +193,7 @@
     "我週末常常去台北的夜市逛逛。那裡的小吃又便宜又好吃，我最喜歡臭豆腐和珍珠奶茶。雖然人很多，但是氣氛特別熱鬧，每次去都覺得很開心。"
   ];
   var ver = 3, W = null, MAPS = null, MAP = null, MAXL = 1, last = null, CH = { 2: {}, 3: {} }, CHW = { 2: {}, 3: {} };
-  try { var sv = JSON.parse(localStorage.getItem("mz-hskcheck") || "{}"); if (sv.v === 2) ver = 2; if (sv.t) $("txt").value = sv.t; } catch (e) {}
+  try { var sv = JSON.parse(localStorage.getItem("mz-hskcheck") || "{}"); if (sv.t) $("txt").value = sv.t; } catch (e) {}
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
   var CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
@@ -205,7 +205,7 @@
   // one map per HSK version, holding only that version's words, so a word outside the list is split into its characters
   function build(d) {
     W = d.w; MAPS = { 2: Object.create(null), 3: Object.create(null) };
-    [3, 2].forEach(function (v) {
+    [3].forEach(function (v) {
       var col = v === 3 ? 4 : 5, M = MAPS[v];
       W.forEach(function (e) { if (!e[col]) return;
         [e[0], e[6]].forEach(function (k) { if (!k) return; if (!M[k] || e[col] < M[k][col]) M[k] = e; if (k.length > MAXL) MAXL = k.length;
@@ -238,7 +238,7 @@
 
   function check() {
     var t = $("txt").value.trim();
-    try { localStorage.setItem("mz-hskcheck", JSON.stringify({ t: t.slice(0, 20000), v: ver })); } catch (e) {}
+    try { localStorage.setItem("mz-hskcheck", JSON.stringify({ t: t.slice(0, 20000) })); } catch (e) {}
     if (!W) return;
     MAP = MAPS[ver];
     if (t.length > 20000) t = t.slice(0, 20000);
@@ -260,7 +260,7 @@
     $("lv").style.color = COL[text || 99];
     var k90 = 0; LV.forEach(function (l) { if (l !== 99 && (!text || l <= text)) k90 += cnt[l]; });
     $("lvTxt").innerHTML = text ? "A learner who knows every word up to " + lvName(text) + " knows <b>" + Math.round(k90 / n * 100) + "%</b> of the words in this text." :
-      "Even with every " + (ver === 3 ? "HSK 3.0" : "HSK 2.0") + " word, a learner knows only <b>" + Math.round(k90 / n * 100) + "%</b> of the words here (names, specialist words, or words outside the lists).";
+      "Even with every HSK word, a learner knows only <b>" + Math.round(k90 / n * 100) + "%</b> of the words here (names, specialist words, or words outside the lists).";
     var nu = Object.keys(uniq).length;
     $("stats").innerHTML = "<div><b>" + chars + "</b><span>characters</span></div><div><b>" + n + "</b><span>words</span></div><div><b>" + nu + "</b><span>different words</span></div><div><b>" + cnt[99] + "</b><span>beyond HSK</span></div>";
     $("bar").innerHTML = LV.map(function (l) { return cnt[l] ? '<i style="width:' + (cnt[l] / n * 100) + "%;background:" + COL[l] + '" title="' + lvName(l) + '"></i>' : ""; }).join("");
@@ -303,11 +303,11 @@
   // pop-up
   var pop = $("pop");
   function openPop(shown, e, at, c) {
-    var l3 = e && e[4] ? (e[4] === 7 ? "HSK 3.0 · 7–9" : "HSK 3.0 · " + e[4]) : "Not in HSK 3.0", l2 = e && e[5] ? "HSK 2.0 · " + e[5] : "Not in HSK 2.0";
+    var l3 = e && e[4] ? (e[4] === 7 ? "HSK 7–9" : "HSK " + e[4]) : "Not in HSK";
     var key = e ? e[0] : shown, url = DICT + (key.length > 1 ? "/word/" + encodeURIComponent(key) + "/" : "/" + encodeURIComponent(key) + "/");
     pop.innerHTML = '<button type="button" class="x" aria-label="Close">×</button><div class="h">' + esc(shown) + "</div>" +
-      (e ? '<div class="p">' + esc(e[1]) + '</div><div class="m">' + esc(e[2]) + "</div>" + '<div class="tags"><span class="tag" style="background:' + BG[e[4] || 99] + '">' + l3 + '</span><span class="tag">' + l2 + "</span></div>"
-        : c ? '<div class="m">Not a word on its own in the ' + (ver === 3 ? "HSK 3.0" : "HSK 2.0") + " list. You meet this character at " + lvName(c) + ", in <b>" + esc(CHW[ver][shown] || "") + "</b>.</div>"
+      (e ? '<div class="p">' + esc(e[1]) + '</div><div class="m">' + esc(e[2]) + "</div>" + '<div class="tags"><span class="tag" style="background:' + BG[e[4] || 99] + '">' + l3 + "</span></div>"
+        : c ? '<div class="m">Not a word on its own in the HSK list. You meet this character at ' + lvName(c) + ", in <b>" + esc(CHW[ver][shown] || "") + "</b>.</div>"
         : '<div class="m">This isn’t on the HSK lists (often a name or a specialist word).</div>') +
       '<a class="btn ghost" style="min-height:36px;font-size:14px" href="' + url + '" target="_blank" rel="noopener">Open in the dictionary ↗</a>';
     pop.hidden = false;
@@ -329,8 +329,6 @@
   var tm; $("txt").addEventListener("input", function () { clearTimeout(tm); tm = setTimeout(check, 350); });
   [].forEach.call(document.querySelectorAll("[data-ex]"), function (b) { b.onclick = function () { $("txt").value = EX[+b.dataset.ex]; check(); }; });
   $("clear").onclick = function () { $("txt").value = ""; check(); $("txt").focus(); };
-  function setVer(v) { ver = v; [].forEach.call(document.querySelectorAll(".seg button"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.v === v)); }); check(); }
-  [].forEach.call(document.querySelectorAll(".seg button"), function (b) { b.onclick = function () { setVer(+b.dataset.v); }; });
   $("hl").onchange = drawText; $("py").onchange = drawText;
   $("copy").onclick = function () {
     var rows = []; last.LV.slice().reverse().forEach(function (l) { Object.keys(last.uniq).forEach(function (k) { var u = last.uniq[k]; if (u.l === l) rows.push([u.t, u.e ? u.e[1] : "", u.e ? u.e[2] : "", lvName(l)].join("\t")); }); });
@@ -346,7 +344,6 @@
   function report() { try { parent.postMessage({ mz:"height", h:Math.ceil(document.documentElement.scrollHeight + 4) }, "*"); } catch (e) {} }
   if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
 
-  [].forEach.call(document.querySelectorAll(".seg button"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.v === ver)); });
   fetch("hskmap/words.json?v=3").then(function (r) { return r.json(); }).then(function (d) { build(d); check(); });
 })();
 </script>
