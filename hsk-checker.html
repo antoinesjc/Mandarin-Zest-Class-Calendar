@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSK Level Checker · Mandarin Zest</title>
+<meta name="description" content="Paste any Chinese text and see its HSK level: every word coloured by HSK 3.0 or HSK 2.0 level, how much of the text each level covers, and the words above your level.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* HSK Level Checker (9 Dec 2026). Paste a Chinese text (simplified or traditional): it is cut into words (longest match
+     against our HSK word list, hskmap/words.json, the same list as the HSK 2.0 → 3.0 Bridge and the app's HSK Temple),
+     every word gets its HSK 3.0 or HSK 2.0 level, and the text gets an overall level: the lowest level whose words cover
+     at least 90% of the text. Words: tap for pinyin, meaning, both levels and a link to the Mandarin Zest Dictionary.
+     Everything runs in the browser; the last text is kept in localStorage ("mz-hskcheck").
+     Embed: one iframe, resizes itself ({mz:"height"}). App buttons send {mz:"track"} to the page (generate_lead). */
+  :root { --ink:#2a2420; --mu:#5c4f47; --line:#ecdcd2; --bg:#fffaf6; --peach:#fdf1ea; --o:#f37a48; --od:#e2632f; --g:#1b6f1b; --gd:#173f17; --mint:#e6f1e1; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); }
+  body { font-family:'Outfit',system-ui,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; padding:14px 12px 24px; }
+  .zh { font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif; }
+  .trad .zh { font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  a { color:inherit; }
+  .wrap { max-width:1060px; margin:0 auto; display:flex; flex-direction:column; gap:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px; }
+  h1 { margin:0 0 8px; font-size:clamp(28px,4vw,42px); line-height:1.08; font-weight:800; }
+  h2 { margin:0 0 6px; font-size:22px; font-weight:800; }
+  .lead { margin:0; color:var(--mu); font-size:16.5px; line-height:1.5; max-width:700px; }
+  .small { font-size:13.5px; color:var(--mu); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:42px; padding:0 18px; border-radius:999px; border:0; background:var(--o); color:var(--ink); font-weight:800; font-size:15px; text-decoration:none; cursor:pointer; white-space:nowrap; }
+  .btn:hover { background:var(--od); } .btn.ghost { background:#fff; box-shadow:inset 0 0 0 1.5px #e0d2c7; } .btn.ghost:hover { background:var(--peach); }
+  .btn:focus-visible, select:focus-visible, textarea:focus-visible, .seg button:focus-visible, .w:focus-visible { outline:3px solid #f8b48f; outline-offset:2px; }
+
+  /* app banner (top) and app block (bottom) */
+  .appbar { display:flex; align-items:center; gap:14px; background:var(--gd); color:#fff; border-radius:18px; padding:12px 14px 12px 12px; }
+  .appbar img { width:52px; image-rendering:pixelated; flex-shrink:0; } .appbar div { flex:1; min-width:0; } .appbar b { font-size:16.5px; } .appbar p { margin:2px 0 0; color:#cfe5c7; font-size:14px; line-height:1.4; }
+  .cta { display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:center; background:var(--gd); color:#fff; border-radius:22px; padding:22px; }
+  .cta img { width:92px; image-rendering:pixelated; } .cta p { margin:4px 0 0; color:#cfe5c7; font-size:15px; line-height:1.45; }
+  .cta .btns { display:flex; flex-direction:column; gap:8px; }
+  .cta .btn.ghost { background:transparent; color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4); }
+
+  /* input */
+  .inrow { display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  textarea { width:100%; min-height:170px; resize:vertical; border:1.5px solid #e0d2c7; border-radius:16px; padding:14px; font-size:18px; line-height:1.7; background:#fff; }
+  .seg { display:inline-flex; background:#f4ece6; border-radius:999px; padding:3px; gap:2px; }
+  .seg button { border:0; background:transparent; border-radius:999px; padding:7px 14px; font-weight:700; font-size:14px; cursor:pointer; min-height:36px; }
+  .seg button[aria-pressed="true"] { background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .ex { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  .ex button { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:6px 13px; font-weight:700; font-size:14px; cursor:pointer; min-height:36px; }
+  .ex button:hover { background:var(--peach); }
+
+  /* result */
+  .res { display:grid; grid-template-columns:minmax(0,280px) minmax(0,1fr); gap:22px; align-items:start; }
+  .badge { background:var(--peach); border-radius:18px; padding:18px; text-align:center; }
+  .badge .k { font-size:14px; font-weight:700; color:var(--mu); }
+  .badge .lv { font-size:46px; font-weight:800; line-height:1.05; margin:4px 0; }
+  .badge p { margin:6px 0 0; font-size:14px; color:var(--mu); line-height:1.45; }
+  .stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+  .stats div { background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 10px; text-align:left; }
+  .stats b { display:block; font-size:20px; } .stats span { font-size:12.5px; color:var(--mu); }
+  .bar { display:flex; height:22px; border-radius:999px; overflow:hidden; background:#f4ece6; margin:6px 0 14px; }
+  .bar i { display:block; height:100%; }
+  .cov { width:100%; border-collapse:collapse; font-size:14.5px; }
+  .cov td { padding:5px 0; vertical-align:middle; } .cov td:first-child { width:96px; font-weight:700; white-space:nowrap; }
+  .cov td:last-child { width:120px; text-align:right; color:var(--mu); white-space:nowrap; }
+  .cov .track { height:12px; background:#f4ece6; border-radius:999px; overflow:hidden; margin:0 10px; }
+  .cov .track i { display:block; height:100%; border-radius:999px; }
+  .cov tr.hit td:first-child { color:var(--g); }
+  .dot { display:inline-block; width:11px; height:11px; border-radius:4px; margin-right:7px; vertical-align:-1px; }
+
+  /* coloured text */
+  .tools { display:flex; gap:10px 14px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  .tools label { display:inline-flex; gap:7px; align-items:center; font-weight:600; font-size:14.5px; cursor:pointer; }
+  .tools select { min-height:38px; border-radius:10px; border:1.5px solid #e0d2c7; padding:0 8px; background:#fff; font-weight:700; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13.5px; color:var(--mu); margin-bottom:12px; }
+  .text { font-size:22px; line-height:2.1; word-break:break-all; }
+  .text.py { line-height:2.6; }
+  .w { border-radius:6px; padding:1px 1px; cursor:pointer; border:0; background:transparent; font:inherit; line-height:inherit; }
+  .w.c { background:var(--bgc); box-shadow:inset 0 -3px 0 var(--fgc); }
+  .w:hover { outline:2px solid var(--fgc); }
+  ruby rt { font-family:'Outfit',sans-serif; font-size:11.5px; color:var(--mu); }
+
+  /* word pop-up */
+  .pop { position:fixed; z-index:40; background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:0 12px 32px rgba(42,36,32,.18); padding:14px 16px; width:min(300px,calc(100vw - 24px)); }
+  .pop .h { font-size:34px; font-weight:700; line-height:1.1; }
+  .pop .p { color:#c2551f; font-weight:700; font-size:17px; margin-top:2px; }
+  .pop .m { margin:4px 0 8px; font-size:15px; line-height:1.4; }
+  .pop .tags { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  .tag { font-size:12.5px; font-weight:800; border-radius:999px; padding:3px 9px; background:#f4ece6; }
+  .pop .x { position:absolute; top:8px; right:8px; border:0; background:#f4ece6; border-radius:50%; width:32px; height:32px; cursor:pointer; font-size:17px; }
+
+  /* word list */
+  .lvl { margin-top:14px; } .lvl h3 { margin:0 0 6px; font-size:16px; display:flex; align-items:center; }
+  .wl { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:6px; }
+  .wl button { display:flex; gap:8px; align-items:baseline; text-align:left; border:1px solid var(--line); background:#fff; border-radius:12px; padding:7px 10px; cursor:pointer; min-width:0; }
+  .wl button:hover { background:var(--peach); }
+  .wl b { font-size:18px; flex-shrink:0; } .wl span { font-size:13px; color:var(--mu); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; } .wl em { font-style:normal; font-size:12px; color:var(--mu); margin-left:auto; flex-shrink:0; }
+  .empty { text-align:center; color:var(--mu); padding:20px 0 4px; }
+  .note { margin:0; font-size:13.5px; color:var(--mu); line-height:1.5; }
+
+  @media (max-width:760px) {
+    .res { grid-template-columns:1fr; } .cta { grid-template-columns:1fr; text-align:center; } .cta img { margin:0 auto; }
+    .appbar { flex-wrap:wrap; } .appbar img { width:42px; } .appbar div { flex:1 1 60%; } .appbar .btn { flex:1 1 100%; }
+    .text { font-size:20px; } .card { padding:18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="appbar" aria-label="Mandarin Zest app">
+    <img src="app/zt/temple.png" alt="">
+    <div><b>Learn the words above your level</b><p>Every HSK word in the Mandarin Zest app, with flashcards, graded readers and games.</p></div>
+    <a class="btn" id="appTop" href="https://app.mandarinzest.com/" target="_blank" rel="noopener">Try the app free ↗</a>
+  </section>
+
+  <section class="card">
+    <h1>HSK Level Checker</h1>
+    <p class="lead">Paste any Chinese text, from a news article to a message from a friend. See its HSK level, every word coloured by level, and the words you still need to learn.</p>
+  </section>
+
+  <section class="card" aria-label="Your text">
+    <div class="inrow">
+      <label for="txt" style="font-weight:800;font-size:17px">Your Chinese text</label>
+      <div class="seg" role="group" aria-label="HSK version"><button type="button" data-v="3" aria-pressed="true">HSK 3.0</button><button type="button" data-v="2" aria-pressed="false">HSK 2.0</button></div>
+    </div>
+    <textarea id="txt" class="zh" placeholder="粘贴一段中文… Paste Chinese text here (simplified or traditional)"></textarea>
+    <div class="ex"><span class="small">Try an example:</span>
+      <button type="button" data-ex="0">Daily life</button><button type="button" data-ex="1">Learning Chinese</button><button type="button" data-ex="2">City news</button><button type="button" data-ex="3">繁體 text</button>
+      <button type="button" id="clear" class="small" style="margin-left:auto">Clear</button></div>
+  </section>
+
+  <section class="card" id="out" aria-live="polite">
+    <p class="empty" id="empty">Paste a Chinese text above to see its level.</p>
+    <div id="result" hidden>
+      <div class="res">
+        <div>
+          <div class="badge"><div class="k">Level of this text</div><div class="lv" id="lv"></div><p id="lvTxt"></p></div>
+          <div class="stats" id="stats"></div>
+        </div>
+        <div>
+          <h2>How much each level covers</h2>
+          <p class="small" style="margin:0">Share of the words in the text (counting repeats) that a learner at each level already knows.</p>
+          <div class="bar" id="bar" aria-hidden="true"></div>
+          <table class="cov" id="cov"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="textS" hidden>
+    <h2>The text, word by word</h2>
+    <div class="tools">
+      <label>Colour <select id="hl"><option value="0">every word by level</option></select></label>
+      <label><input type="checkbox" id="py"> Show pinyin</label>
+      <span class="small">Tap a word for its meaning.</span>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="text zh" id="text"></div>
+  </section>
+
+  <section class="card" id="wordsS" hidden>
+    <div class="inrow" style="margin:0"><h2 style="margin:0">Words in this text</h2><button type="button" class="btn ghost" id="copy">Copy the word list</button></div>
+    <p class="small" style="margin:4px 0 0">Each word once, from the hardest level down, with how many times it appears.</p>
+    <div id="wl"></div>
+  </section>
+
+  <section class="cta">
+    <img src="app/zt/temple.png" alt="">
+    <div><b style="font-size:20px">Turn these words into words you know</b>
+      <p>The Mandarin Zest app has every HSK word in the HSK Temple, with flashcards that bring each one back at the right time, graded readers where you tap any word, and games. Then use your new words out loud in our live speaking club.</p></div>
+    <div class="btns">
+      <a class="btn" id="appBottom" href="https://app.mandarinzest.com/" target="_blank" rel="noopener">Try the app free ↗</a>
+      <a class="btn ghost" href="https://www.mandarinzest.com/mandarin-zest-app" target="_blank" rel="noopener">See the app ↗</a>
+    </div>
+  </section>
+  <p class="note" style="text-align:center">How it works: the text is cut into words from our HSK word list, keeping words as long as possible, and each word gets its level. A character that isn’t a word on its own takes the level where you first meet it in an HSK word; anything else (often a name) shows as “Beyond HSK”. The level of the text is the lowest HSK level whose words cover at least 90% of it. Words open in the <a href="https://dictionary.mandarinzest.com" target="_blank" rel="noopener">Mandarin Zest Dictionary</a>.</p>
+</div>
+
+<div class="pop zh" id="pop" role="dialog" aria-label="Word" hidden></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var DICT = "https://dictionary.mandarinzest.com";
+  var COL = { 1:"#1b6f1b", 2:"#4f9a3a", 3:"#8fae2c", 4:"#d99a1e", 5:"#f37a48", 6:"#d4502a", 7:"#a8322a", 99:"#8a7f78" };
+  var BG  = { 1:"#e2f0dc", 2:"#e8f3dc", 3:"#f0f4d8", 4:"#fdf0d4", 5:"#fde3d4", 6:"#f9d9cc", 7:"#f3d3cf", 99:"#ece6e1" };
+  var EX = [
+    "我每天早上七点起床，先喝一杯咖啡，然后坐地铁去公司。中午我常常和同事一起去附近的饭馆吃饭。下班以后，如果天气好，我会去公园跑步。周末我喜欢在家看电影，有时候也去朋友家玩。",
+    "我学中文已经三年了。刚开始的时候，我觉得汉字特别难，声调也总是说错。后来我每天坚持读一点儿简单的故事，遇到不认识的词就查词典，再把它们写进自己的生词本。现在我不但能看懂大部分的短文，而且可以用中文和朋友聊天了。",
+    "近年来，随着城市人口不断增加，交通拥堵已经成为许多大城市面临的共同难题。为了缓解这一状况，市政府一方面加快地铁建设，另一方面鼓励市民选择公共交通和共享单车出行。专家指出，只有从城市规划入手，合理分配居住区和商业区，才能从根本上解决问题。",
+    "我週末常常去台北的夜市逛逛。那裡的小吃又便宜又好吃，我最喜歡臭豆腐和珍珠奶茶。雖然人很多，但是氣氛特別熱鬧，每次去都覺得很開心。"
+  ];
+  var ver = 3, W = null, MAPS = null, MAP = null, MAXL = 1, last = null, CH = { 2: {}, 3: {} }, CHW = { 2: {}, 3: {} };
+  try { var sv = JSON.parse(localStorage.getItem("mz-hskcheck") || "{}"); if (sv.v === 2) ver = 2; if (sv.t) $("txt").value = sv.t; } catch (e) {}
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
+  var CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
+  function lvOf(e) { var l = e ? e[ver === 3 ? 4 : 5] : 0; return l > 0 ? l : 99; }
+  function lvName(l) { return l === 99 ? "Beyond HSK" : l === 7 ? "HSK 7–9" : "HSK " + l; }
+  function levels() { return ver === 3 ? [1, 2, 3, 4, 5, 6, 7, 99] : [1, 2, 3, 4, 5, 6, 99]; }
+
+  // the word list: simplified and traditional forms → entry (the easiest HSK 3.0 entry when a word has several senses)
+  // one map per HSK version, holding only that version's words, so a word outside the list is split into its characters
+  function build(d) {
+    W = d.w; MAPS = { 2: Object.create(null), 3: Object.create(null) };
+    [3, 2].forEach(function (v) {
+      var col = v === 3 ? 4 : 5, M = MAPS[v];
+      W.forEach(function (e) { if (!e[col]) return;
+        [e[0], e[6]].forEach(function (k) { if (!k) return; if (!M[k] || e[col] < M[k][col]) M[k] = e; if (k.length > MAXL) MAXL = k.length;
+          Array.from(k).forEach(function (ch) { if (!CH[v][ch] || e[col] < CH[v][ch]) { CH[v][ch] = e[col]; CHW[v][ch] = e[0]; } }); }); });
+    });
+  }
+  // the fewest pieces: a word from the list counts 1, a character that isn't a word counts 2 (so 有时候 → 有 + 时候)
+  function tokenize(t) {
+    var out = [], chars = Array.from(t), i = 0, plain = "";
+    function run(c) {
+      var n = c.length, cost = [0], back = [0];
+      for (var k = 1; k <= n; k++) {
+        cost[k] = cost[k - 1] + (MAP[c[k - 1]] ? 1 : 2); back[k] = 1;
+        for (var L = 2; L <= Math.min(MAXL, k); L++) { var w = c.slice(k - L, k).join(""); if (MAP[w] && cost[k - L] + 1 <= cost[k]) { cost[k] = cost[k - L] + 1; back[k] = L; } }
+      }
+      var parts = []; for (var k2 = n; k2 > 0; k2 -= back[k2]) parts.unshift(c.slice(k2 - back[k2], k2).join(""));
+      parts.forEach(function (w) { var e = MAP[w] || null; out.push({ t: w, e: e, z: true, c: e ? 0 : (CH[ver][w] || 0) }); });
+    }
+    while (i < chars.length) {
+      if (!CJK.test(chars[i])) { plain += chars[i++]; continue; }
+      if (plain) { out.push({ t: plain }); plain = ""; }
+      var j = i; while (j < chars.length && CJK.test(chars[j])) j++;
+      run(chars.slice(i, j)); i = j;
+    }
+    if (plain) out.push({ t: plain });
+    return out;
+  }
+  // a token's level: the word's level; a lone character that isn't a word takes the easiest word it appears in
+  function lvT(x) { return x.e ? lvOf(x.e) : x.c || 99; }
+
+  function check() {
+    var t = $("txt").value.trim();
+    try { localStorage.setItem("mz-hskcheck", JSON.stringify({ t: t.slice(0, 20000), v: ver })); } catch (e) {}
+    if (!W) return;
+    MAP = MAPS[ver];
+    if (t.length > 20000) t = t.slice(0, 20000);
+    var toks = tokenize(t), ws = toks.filter(function (x) { return x.z; });
+    var show = ws.length > 0;
+    $("empty").hidden = show; $("result").hidden = !show; $("textS").hidden = !show; $("wordsS").hidden = !show;
+    if (!show) { $("empty").textContent = t ? "No Chinese characters found in this text." : "Paste a Chinese text above to see its level."; report(); return; }
+    var trad = /[們個這說來時對國學會長開關麼還點樣種過]/.test(t) && !/[们个这说来时对国学会长开关么还点样种过]/.test(t);
+    document.body.classList.toggle("trad", trad);
+    var LV = levels(), n = ws.length, cnt = {}, uniq = {}, chars = 0;
+    LV.forEach(function (l) { cnt[l] = 0; });
+    ws.forEach(function (x) { var l = lvT(x); cnt[l]++; chars += Array.from(x.t).length;
+      var k = x.e ? x.e[0] : x.t; if (!uniq[k]) uniq[k] = { e: x.e, t: x.t, n: 0, l: l, c: x.c }; uniq[k].n++; });
+    // level of the text: lowest level that covers 90%
+    var cum = 0, text = null;
+    LV.forEach(function (l) { if (l === 99) return; cum += cnt[l]; if (text === null && cum / n >= 0.9) text = l; });
+    var top = ver === 3 ? 7 : 6;
+    $("lv").textContent = text ? lvName(text) : (ver === 3 ? "Beyond HSK 9" : "Beyond HSK 6");
+    $("lv").style.color = COL[text || 99];
+    var k90 = 0; LV.forEach(function (l) { if (l !== 99 && (!text || l <= text)) k90 += cnt[l]; });
+    $("lvTxt").innerHTML = text ? "A learner who knows every word up to " + lvName(text) + " knows <b>" + Math.round(k90 / n * 100) + "%</b> of the words in this text." :
+      "Even with every " + (ver === 3 ? "HSK 3.0" : "HSK 2.0") + " word, a learner knows only <b>" + Math.round(k90 / n * 100) + "%</b> of the words here (names, specialist words, or words outside the lists).";
+    var nu = Object.keys(uniq).length;
+    $("stats").innerHTML = "<div><b>" + chars + "</b><span>characters</span></div><div><b>" + n + "</b><span>words</span></div><div><b>" + nu + "</b><span>different words</span></div><div><b>" + cnt[99] + "</b><span>beyond HSK</span></div>";
+    $("bar").innerHTML = LV.map(function (l) { return cnt[l] ? '<i style="width:' + (cnt[l] / n * 100) + "%;background:" + COL[l] + '" title="' + lvName(l) + '"></i>' : ""; }).join("");
+    cum = 0;
+    $("cov").innerHTML = LV.filter(function (l) { return l !== 99; }).map(function (l) { cum += cnt[l]; var p = cum / n * 100;
+      return '<tr class="' + (l === text ? "hit" : "") + '"><td><span class="dot" style="background:' + COL[l] + '"></span>' + lvName(l) + '</td><td><div class="track"><i style="width:' + p + "%;background:" + COL[l] + '"></i></div></td><td>' + Math.round(p) + "% · " + cnt[l] + " new</td></tr>"; }).join("") +
+      (cnt[99] ? '<tr><td><span class="dot" style="background:' + COL[99] + '"></span>Beyond HSK</td><td><div class="track"><i style="width:' + (cnt[99] / n * 100) + "%;background:" + COL[99] + '"></i></div></td><td>' + Math.round(cnt[99] / n * 100) + "% · " + cnt[99] + "</td></tr>" : "");
+    // highlight options
+    var hs = $("hl"), keep = +hs.value || 0;
+    hs.innerHTML = '<option value="0">every word by level</option>' + LV.filter(function (l) { return l !== 99 && l < top; }).map(function (l) { return '<option value="' + l + '">only words above ' + lvName(l) + "</option>"; }).join("");
+    hs.value = String(keep < top ? keep : 0);
+    $("legend").innerHTML = LV.map(function (l) { return '<span><span class="dot" style="background:' + COL[l] + '"></span>' + lvName(l) + "</span>"; }).join("");
+    last = { toks: toks, uniq: uniq, LV: LV };
+    drawText(); drawList(); report();
+  }
+
+  function drawText() {
+    if (!last) return;
+    var above = +$("hl").value || 0, py = $("py").checked;
+    $("text").classList.toggle("py", py);
+    $("text").innerHTML = last.toks.map(function (x, i) {
+      if (!x.z) return esc(x.t).replace(/\n/g, "<br>");
+      var l = lvT(x), on = !above || l > above;
+      var face = py && x.e ? "<ruby>" + esc(x.t) + "<rt>" + esc(x.e[1]) + "</rt></ruby>" : esc(x.t);
+      return '<button type="button" class="w' + (on ? " c" : "") + '" data-i="' + i + '" style="--bgc:' + BG[l] + ";--fgc:" + COL[l] + '">' + face + "</button>";
+    }).join("");
+    report();
+  }
+  function drawList() {
+    var by = {}; last.LV.forEach(function (l) { by[l] = []; });
+    Object.keys(last.uniq).forEach(function (k) { var u = last.uniq[k]; by[u.l].push(u); });
+    $("wl").innerHTML = last.LV.slice().reverse().filter(function (l) { return by[l].length; }).map(function (l) {
+      return '<div class="lvl"><h3><span class="dot" style="background:' + COL[l] + '"></span>' + lvName(l) + ' <span class="small" style="font-weight:600;margin-left:6px">· ' + by[l].length + " word" + (by[l].length > 1 ? "s" : "") + '</span></h3><div class="wl">' +
+        by[l].sort(function (a, b) { return b.n - a.n; }).map(function (u) {
+          return '<button type="button" data-k="' + esc(u.e ? u.e[0] : u.t) + '"><b class="zh">' + esc(u.t) + "</b><span>" + esc(u.e ? u.e[1] + " · " + u.e[2] : u.c ? "character, as in " + CHW[ver][u.t] : "not in the HSK lists") + "</span>" + (u.n > 1 ? "<em>×" + u.n + "</em>" : "") + "</button>";
+        }).join("") + "</div></div>";
+    }).join("");
+  }
+
+  // pop-up
+  var pop = $("pop");
+  function openPop(shown, e, at, c) {
+    var l3 = e && e[4] ? (e[4] === 7 ? "HSK 3.0 · 7–9" : "HSK 3.0 · " + e[4]) : "Not in HSK 3.0", l2 = e && e[5] ? "HSK 2.0 · " + e[5] : "Not in HSK 2.0";
+    var key = e ? e[0] : shown, url = DICT + (key.length > 1 ? "/word/" + encodeURIComponent(key) + "/" : "/" + encodeURIComponent(key) + "/");
+    pop.innerHTML = '<button type="button" class="x" aria-label="Close">×</button><div class="h">' + esc(shown) + "</div>" +
+      (e ? '<div class="p">' + esc(e[1]) + '</div><div class="m">' + esc(e[2]) + "</div>" + '<div class="tags"><span class="tag" style="background:' + BG[e[4] || 99] + '">' + l3 + '</span><span class="tag">' + l2 + "</span></div>"
+        : c ? '<div class="m">Not a word on its own in the ' + (ver === 3 ? "HSK 3.0" : "HSK 2.0") + " list. You meet this character at " + lvName(c) + ", in <b>" + esc(CHW[ver][shown] || "") + "</b>.</div>"
+        : '<div class="m">This isn’t on the HSK lists (often a name or a specialist word).</div>') +
+      '<a class="btn ghost" style="min-height:36px;font-size:14px" href="' + url + '" target="_blank" rel="noopener">Open in the dictionary ↗</a>';
+    pop.hidden = false;
+    var r = at.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var x = Math.max(12, Math.min(innerWidth - pw - 12, r.left + r.width / 2 - pw / 2)), y = r.bottom + 8;
+    if (y + ph > innerHeight - 8) y = Math.max(8, r.top - ph - 8);
+    pop.style.left = x + "px"; pop.style.top = y + "px";
+    pop.querySelector(".x").focus({ preventScroll: true });
+  }
+  function closePop() { pop.hidden = true; }
+  $("text").addEventListener("click", function (ev) { var b = ev.target.closest(".w"); if (!b) return; var x = last.toks[+b.dataset.i]; openPop(x.t, x.e, b, x.c); });
+  $("wl").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-k]"); if (!b) return; var u = last.uniq[b.dataset.k]; openPop(u.t, u.e, b, u.c); });
+  pop.addEventListener("click", function (ev) { if (ev.target.closest(".x")) closePop(); });
+  document.addEventListener("click", function (ev) { if (!pop.hidden && !pop.contains(ev.target) && !ev.target.closest(".w, .wl button")) closePop(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closePop(); });
+  addEventListener("scroll", closePop, { passive: true });
+
+  // controls
+  var tm; $("txt").addEventListener("input", function () { clearTimeout(tm); tm = setTimeout(check, 350); });
+  [].forEach.call(document.querySelectorAll("[data-ex]"), function (b) { b.onclick = function () { $("txt").value = EX[+b.dataset.ex]; check(); }; });
+  $("clear").onclick = function () { $("txt").value = ""; check(); $("txt").focus(); };
+  function setVer(v) { ver = v; [].forEach.call(document.querySelectorAll(".seg button"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.v === v)); }); check(); }
+  [].forEach.call(document.querySelectorAll(".seg button"), function (b) { b.onclick = function () { setVer(+b.dataset.v); }; });
+  $("hl").onchange = drawText; $("py").onchange = drawText;
+  $("copy").onclick = function () {
+    var rows = []; last.LV.slice().reverse().forEach(function (l) { Object.keys(last.uniq).forEach(function (k) { var u = last.uniq[k]; if (u.l === l) rows.push([u.t, u.e ? u.e[1] : "", u.e ? u.e[2] : "", lvName(l)].join("\t")); }); });
+    var b = this, txt = rows.join("\n");
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { b.textContent = "Copied ✓"; }, function () { b.textContent = "Couldn't copy"; });
+    setTimeout(function () { b.textContent = "Copy the word list"; }, 1800);
+  };
+  function lead(src) { try { window.top.postMessage({ mz:"track", event:"Lead", ga:{ event:"generate_lead", params:{ lead_source:src } } }, "*"); } catch (e) {} }
+  $("appTop").addEventListener("click", function () { lead("hsk-checker app top"); });
+  $("appBottom").addEventListener("click", function () { lead("hsk-checker app"); });
+
+  // height for the website frame
+  function report() { try { parent.postMessage({ mz:"height", h:Math.ceil(document.documentElement.scrollHeight + 4) }, "*"); } catch (e) {} }
+  if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
+
+  [].forEach.call(document.querySelectorAll(".seg button"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.v === ver)); });
+  fetch("hskmap/words.json?v=3").then(function (r) { return r.json(); }).then(function (d) { build(d); check(); });
+})();
+</script>
+</body>
+</html>

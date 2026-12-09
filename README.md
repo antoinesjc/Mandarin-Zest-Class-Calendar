@@ -532,3 +532,18 @@ a year (二〇二六年; in 繁 also the Minguo year, 民國115年) or phone / r
 digit-by-digit reading, Taiwan note), then the app free trial.
 Embed: `height:max(2320px, min(3150px, calc((821px - 100vw) * 10000)), min(4000px, calc((601px - 100vw) * 10000)))`,
 `scrolling="no"` (it also reports its height).
+
+## HSK Level Checker (`hsk-checker.html`, 9 Dec 2026)
+
+A free tool page: paste any Chinese text (simplified or traditional) and see its HSK level.
+- Words: `hskmap/words.json` (the same list as the HSK 2.0 → 3.0 Bridge and the app's HSK Temple). HSK 3.0 or HSK 2.0, switchable.
+- The text is cut into the fewest pieces from that list (a listed word counts 1, a character that isn't a word counts 2).
+  A lone character takes the level of the easiest word it appears in; anything else (often a name) is "Beyond HSK".
+- Level of the text: the lowest HSK level whose words cover at least 90% of the words in it (counting repeats).
+- Shows: the level, characters / words / different words / beyond HSK, coverage per level, the text coloured by level
+  (or only words above a chosen level), optional pinyin, a pop-up per word (pinyin, meaning, both levels, link to
+  dictionary.mandarinzest.com), and the word list by level with a "Copy the word list" button (tab-separated).
+- App banner on top and app block at the bottom (https://app.mandarinzest.com/, new tab); clicks send
+  `{mz:"track", event:"Lead"}` with lead_source "hsk-checker app top" / "hsk-checker app".
+- Runs entirely in the browser; the last text is kept in localStorage `mz-hskcheck`.
+- Embed: one iframe, resizes itself (`{mz:"height"}`), like the other widgets.
