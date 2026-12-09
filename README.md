@@ -548,3 +548,18 @@ A free tool page: paste any Chinese text (simplified or traditional) and see its
   `{mz:"track", event:"Lead"}` with lead_source "hsk-checker app top" / "hsk-checker app".
 - Runs entirely in the browser; the last text is kept in localStorage `mz-hskcheck`.
 - Embed: one iframe, resizes itself (`{mz:"height"}`), like the other widgets.
+
+## Mandarin Tone Pairs (`tone-pairs.html`, 9 Dec 2026)
+
+A free tool page: the four tones + neutral tone (pitch on a 1–5 scale), the 20 tone pairs (first syllable 1–4 × second
+syllable 1–4 + neutral) with 6 common words each (120 words, `WORDS` in the page, traditional forms via OpenCC cn → tw),
+a trainer per pair (pitch line drawn as the word plays, Listen / Slowly / Next word, a tip per pair), a 10-word ear test
+(pick the pair you hear; mix-ups are listed and marked in the table; best score in localStorage `mz-tonepairs`) and the
+tone change rules (3rd tone, 不, 一, neutral tone).
+- Pitch lines include the real changes: 3+3 is drawn as 2+3, a 3rd tone before another tone stays low, the neutral tone's
+  height depends on the tone before.
+- Audio: the device's own Chinese voice (speechSynthesis; Antoine's choice, 9 Dec 2026), with a voice picker
+  (Mainland / Taiwan voices on the device) and a note when the device has none. Swap in recordings later if we make them.
+- 简/繁 switch. Deep link: `?pair=3-3` (0 or 5 = neutral).
+- App banner on top and app block at the bottom; clicks send `{mz:"track", event:"Lead"}` with lead_source
+  "tone-pairs app top" / "tone-pairs app". Embed: one iframe, resizes itself (`{mz:"height"}`).

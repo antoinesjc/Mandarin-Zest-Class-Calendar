@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandarin Tone Pairs · Mandarin Zest</title>
+<meta name="description" content="Practise the 20 Mandarin tone pairs: hear real two-syllable words, see their pitch, copy them out loud, and test your ear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* Mandarin Tone Pairs (9 Dec 2026). A free tool page:
+     1. The tones: the four tones + neutral tone, pitch drawn on a 1–5 scale.
+     2. The 20 tone pairs (first syllable 1–4 × second syllable 1–4 + neutral), 6 common words each (120 words, in WORDS below).
+        Tap a pair: its words, the pitch line of the pair (with the real changes: 3+3 is said 2+3, a 3rd tone before another
+        tone stays low, the neutral tone takes its height from the tone before), play, slow, next word.
+     3. Ear test: 10 words, pick the tone pair you hear; the results show which pairs you mix up (best score in localStorage).
+     4. Tone changes: 3rd tone, 不, 一, neutral tone.
+     Audio: the device's own Chinese voice (speechSynthesis), chosen by Antoine on 9 Dec 2026 (no word recordings yet).
+     The voice picker lists the Chinese voices on the device (Mainland / Taiwan). No voice → a note explains how to add one.
+     简/繁 switch (traditional forms made with OpenCC cn → tw). Embed: one iframe, resizes itself ({mz:"height"}).
+     App buttons send {mz:"track"} (generate_lead, lead_source "tone-pairs app top" / "tone-pairs app"). */
+  :root { --ink:#2a2420; --mu:#5c4f47; --line:#ecdcd2; --bg:#fffaf6; --peach:#fdf1ea; --o:#f37a48; --od:#e2632f; --g:#1b6f1b; --gd:#173f17; --mint:#e6f1e1;
+    --t1:#2f6fa3; --t2:#1b6f1b; --t3:#c2551f; --t4:#a8322a; --t5:#8a7f78; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); }
+  body { font-family:'Outfit',system-ui,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; padding:14px 12px 24px; }
+  .zh { font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif; } .trad .zh { font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif; }
+  button, select { font:inherit; color:inherit; }
+  a { color:inherit; }
+  .wrap { max-width:1060px; margin:0 auto; display:flex; flex-direction:column; gap:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px; }
+  h1 { margin:0 0 8px; font-size:clamp(28px,4vw,42px); line-height:1.08; font-weight:800; }
+  h2 { margin:0 0 6px; font-size:24px; font-weight:800; }
+  .lead { margin:0; color:var(--mu); font-size:16.5px; line-height:1.5; max-width:700px; }
+  .small { font-size:13.5px; color:var(--mu); } p { line-height:1.5; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 18px; border-radius:999px; border:0; background:var(--o); color:var(--ink); font-weight:800; font-size:15px; text-decoration:none; cursor:pointer; white-space:nowrap; }
+  .btn:hover { background:var(--od); } .btn.ghost { background:#fff; box-shadow:inset 0 0 0 1.5px #e0d2c7; } .btn.ghost:hover { background:var(--peach); }
+  .btn.dark { background:var(--gd); color:#fff; } .btn.dark:hover { background:#0f2d0f; }
+  .btn:focus-visible, button:focus-visible, select:focus-visible { outline:3px solid #f8b48f; outline-offset:2px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .seg { display:inline-flex; background:#f4ece6; border-radius:999px; padding:3px; gap:2px; }
+  .seg button { border:0; background:transparent; border-radius:999px; padding:7px 14px; font-weight:700; font-size:14px; cursor:pointer; min-height:36px; }
+  .seg button[aria-pressed="true"] { background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  select { min-height:38px; border-radius:10px; border:1.5px solid #e0d2c7; padding:0 8px; background:#fff; font-weight:600; max-width:100%; }
+
+  .appbar { display:flex; align-items:center; gap:14px; background:var(--gd); color:#fff; border-radius:18px; padding:12px 14px 12px 12px; }
+  .appbar img { width:52px; image-rendering:pixelated; flex-shrink:0; } .appbar div { flex:1; min-width:0; } .appbar b { font-size:16.5px; } .appbar p { margin:2px 0 0; color:#cfe5c7; font-size:14px; line-height:1.4; }
+  .cta { display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:center; background:var(--gd); color:#fff; border-radius:22px; padding:22px; }
+  .cta img { width:92px; image-rendering:pixelated; } .cta p { margin:4px 0 0; color:#cfe5c7; font-size:15px; line-height:1.45; }
+  .cta .btns { display:flex; flex-direction:column; gap:8px; }
+  .cta .btn.ghost { background:transparent; color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4); }
+
+  .hero { display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; align-items:flex-end; }
+  .voice { background:var(--peach); border-radius:16px; padding:12px 14px; display:flex; flex-direction:column; gap:6px; min-width:min(100%,300px); }
+  .voice b { font-size:14px; } .warn { background:#fff7e0; border:1px solid #f3d98b; border-radius:12px; padding:10px 12px; font-size:14px; line-height:1.45; }
+
+  /* tones */
+  .tones { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:12px; }
+  .tone { border:1px solid var(--line); border-radius:16px; padding:12px; text-align:center; background:#fff; cursor:pointer; }
+  .tone:hover { background:var(--peach); }
+  .tone b { display:block; font-size:15px; } .tone .zh { font-size:30px; font-weight:700; margin:2px 0; display:block; }
+  .tone .py { font-weight:700; } .tone small { display:block; color:var(--mu); font-size:12.5px; margin-top:2px; }
+  .tone svg { width:100%; height:58px; display:block; }
+
+  /* grid */
+  .gridwrap { overflow-x:auto; margin-top:12px; }
+  table.pairs { border-collapse:separate; border-spacing:6px; width:100%; min-width:640px; }
+  .pairs th { font-size:13px; color:var(--mu); font-weight:700; padding:2px; }
+  .pairs th.rh { text-align:right; white-space:nowrap; width:70px; }
+  .pairs td { padding:0; }
+  .cell { width:100%; border:1.5px solid var(--line); background:#fff; border-radius:14px; padding:8px 6px 7px; cursor:pointer; text-align:center; display:flex; flex-direction:column; align-items:center; gap:1px; min-height:104px; }
+  .cell:hover { background:var(--peach); } .cell[aria-pressed="true"] { border-color:var(--o); background:var(--peach); box-shadow:0 0 0 2px var(--o) inset; }
+  .cell .k { font-size:12px; font-weight:800; color:var(--mu); } .cell .zh { font-size:20px; font-weight:700; } .cell .py { font-size:12.5px; color:#c2551f; font-weight:700; }
+  .cell svg { width:64px; height:26px; }
+  .cell.miss { box-shadow:inset 0 -4px 0 #f3b9a0; }
+
+  /* trainer */
+  .trainer { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:20px; align-items:start; margin-top:14px; }
+  .stage { background:var(--peach); border-radius:20px; padding:18px; text-align:center; }
+  .stage .pat { font-weight:800; color:var(--mu); font-size:14px; }
+  .stage .zh { font-size:56px; font-weight:700; line-height:1.15; margin-top:4px; }
+  .stage .py { font-size:24px; font-weight:800; color:#c2551f; } .stage .en { color:var(--mu); font-size:16px; margin-top:2px; }
+  .stage svg { width:100%; max-width:420px; height:150px; display:block; margin:6px auto 0; }
+  .draw { stroke-dasharray:var(--len); stroke-dashoffset:0; }
+  .draw.go { animation:draw var(--dur,1s) linear; }
+  @keyframes draw { from { stroke-dashoffset:var(--len); } to { stroke-dashoffset:0; } }
+  .stage .row { justify-content:center; margin-top:10px; }
+  .wlist { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  .wlist button { display:flex; gap:8px; align-items:baseline; border:1px solid var(--line); background:#fff; border-radius:12px; padding:8px 10px; cursor:pointer; text-align:left; min-width:0; }
+  .wlist button:hover { background:var(--peach); } .wlist button[aria-current="true"] { border-color:var(--o); background:var(--peach); }
+  .wlist b { font-size:19px; flex-shrink:0; } .wlist span { font-size:13px; color:var(--mu); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tip { background:var(--mint); border-radius:14px; padding:10px 12px; font-size:14.5px; line-height:1.5; margin-top:10px; }
+
+  /* quiz */
+  .quiz { text-align:center; }
+  .qbig { font-size:15px; color:var(--mu); margin:8px 0; }
+  .opts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; max-width:520px; margin:12px auto 0; }
+  .opt { border:1.5px solid var(--line); background:#fff; border-radius:16px; padding:10px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; font-weight:800; font-size:16px; }
+  .opt:hover { background:var(--peach); } .opt svg { width:90px; height:34px; }
+  .opt.ok { border-color:var(--g); background:var(--mint); } .opt.bad { border-color:#c2551f; background:#fde3d4; }
+  .qres { margin-top:12px; font-size:16px; } .qres .zh { font-size:26px; font-weight:700; }
+  .prog { height:8px; background:#f4ece6; border-radius:999px; overflow:hidden; max-width:520px; margin:10px auto 0; } .prog i { display:block; height:100%; background:var(--o); }
+  .mix { text-align:left; max-width:560px; margin:12px auto 0; } .mix li { margin:4px 0; }
+
+  .rules { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:10px; }
+  .rule { border:1px solid var(--line); border-radius:16px; padding:14px; } .rule h3 { margin:0 0 6px; font-size:17px; }
+  .rule p { margin:0 0 6px; font-size:14.5px; } .rule .ex { font-size:15px; } .rule button { border:0; background:none; padding:0; cursor:pointer; color:#c2551f; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+
+  @media (max-width:760px) {
+    .tones { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .trainer, .rules { grid-template-columns:1fr; } .cta { grid-template-columns:1fr; text-align:center; } .cta img { margin:0 auto; }
+    .appbar { flex-wrap:wrap; } .appbar img { width:42px; } .appbar div { flex:1 1 60%; } .appbar .btn { flex:1 1 100%; }
+    .card { padding:18px; } .stage .zh { font-size:48px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="appbar" aria-label="Mandarin Zest app">
+    <img src="app/zt/temple.png" alt="">
+    <div><b>Practise tones every day</b><p>The Mandarin Zest app has pinyin and tone lessons, flashcards with audio, graded readers and a speaking club.</p></div>
+    <a class="btn" id="appTop" href="https://app.mandarinzest.com/" target="_blank" rel="noopener">Try the app free ↗</a>
+  </section>
+
+  <section class="card hero">
+    <div style="flex:1 1 420px">
+      <h1>Mandarin Tone Pairs</h1>
+      <p class="lead">Most Chinese words have two syllables, so tones come in pairs. Learn the 20 pairs with real words: listen, watch the pitch, copy it out loud, then test your ear.</p>
+    </div>
+    <div class="voice">
+      <div class="row" style="justify-content:space-between"><b>Voice</b><div class="seg" role="group" aria-label="Characters"><button type="button" data-cs="s" aria-pressed="true">简体</button><button type="button" data-cs="t" aria-pressed="false">繁體</button></div></div>
+      <select id="voice" aria-label="Chinese voice"></select>
+      <span class="small" id="vnote">Uses your device's own Chinese voice.</span>
+    </div>
+  </section>
+  <div class="warn" id="novoice" hidden>Your device has no Chinese voice, so the words can't play here. Phones (iPhone, Android) usually have one. On a computer, add Chinese in your system's language or speech settings, or open this page in Chrome or Edge.</div>
+
+  <section class="card">
+    <h2>The four tones and the neutral tone</h2>
+    <p class="small" style="margin:0">Pitch from 1 (low) to 5 (high). Tap a tone to hear it.</p>
+    <div class="tones" id="tones"></div>
+  </section>
+
+  <section class="card" id="pairsS">
+    <h2>The 20 tone pairs</h2>
+    <p class="small" style="margin:0">Rows: the first syllable's tone. Columns: the second syllable's tone. Tap a pair to practise it.</p>
+    <div class="gridwrap"><table class="pairs" id="grid"></table></div>
+    <div class="trainer" id="trainer">
+      <div class="stage">
+        <div class="pat" id="tPat"></div>
+        <div class="zh" id="tZh"></div>
+        <div class="py" id="tPy"></div>
+        <div class="en" id="tEn"></div>
+        <svg id="tSvg" viewBox="0 0 420 150" aria-hidden="true"></svg>
+        <div class="row">
+          <button type="button" class="btn" id="play">▶ Listen</button>
+          <button type="button" class="btn ghost" id="slow">Slowly</button>
+          <button type="button" class="btn ghost" id="next">Next word →</button>
+        </div>
+        <p class="small" style="margin:10px 0 0">Copy the whole word out loud, in one breath, without a pause between the syllables.</p>
+      </div>
+      <div>
+        <b style="font-size:16px">Words with this pair</b>
+        <div class="wlist" id="wlist" style="margin-top:8px"></div>
+        <div class="tip" id="tTip"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card quiz" id="quizS">
+    <h2>Test your ear</h2>
+    <p class="small" style="margin:0 auto;max-width:560px">10 words from the table. Listen, then pick the tone pair you hear. At the end you'll see which pairs you mix up.</p>
+    <div id="quiz"></div>
+  </section>
+
+  <section class="card">
+    <h2>When tones change</h2>
+    <p class="small" style="margin:0">Pinyin always shows the original tone. These changes happen when you speak. The pitch lines above already include them.</p>
+    <div class="rules">
+      <div class="rule"><h3>Two 3rd tones in a row</h3><p>The first one is said as a 2nd tone.</p><p class="ex"><button type="button" data-say="你好">你好</button> nǐhǎo is said <b>ní</b>hǎo · <button type="button" data-say="水果">水果</button> shuǐguǒ is said <b>shuí</b>guǒ</p></div>
+      <div class="rule"><h3>A 3rd tone before other tones</h3><p>It only goes down and stays low (a “half 3rd tone”). It rises again only at the end of a sentence or when said alone.</p><p class="ex"><button type="button" data-say="老师">老师</button> lǎoshī · <button type="button" data-say="可是">可是</button> kěshì</p></div>
+      <div class="rule"><h3>不 bù</h3><p>Before a 4th tone, 不 becomes 2nd tone.</p><p class="ex"><button type="button" data-say="不是">不是</button> bù shì is said <b>bú</b> shì · <button type="button" data-say="不要">不要</button> <b>bú</b> yào</p></div>
+      <div class="rule"><h3>一 yī</h3><p>Before a 4th tone it becomes 2nd tone; before tones 1, 2 and 3 it becomes 4th tone. Counting and dates keep yī.</p><p class="ex"><button type="button" data-say="一个">一个</button> <b>yí</b> ge · <button type="button" data-say="一天">一天</button> <b>yì</b> tiān · <button type="button" data-say="第一">第一</button> dì yī</p></div>
+      <div class="rule" style="grid-column:1/-1"><h3>The neutral tone</h3><p>A short, light syllable with no tone of its own. Its height depends on the tone before it: lower after tones 1 and 2, higher after a 3rd tone, lowest after a 4th tone. In Taiwan, many of these words keep a full tone (péngyǒu, dōngxī), so a Taiwan voice may say them differently.</p></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <img src="app/zt/temple.png" alt="">
+    <div><b style="font-size:20px">Tones stick when you use them</b>
+      <p>In the Mandarin Zest app you learn pinyin and tones step by step, review words with audio flashcards, read stories where you tap any word, and then speak with real people in our live speaking club.</p></div>
+    <div class="btns">
+      <a class="btn" id="appBottom" href="https://app.mandarinzest.com/" target="_blank" rel="noopener">Try the app free ↗</a>
+      <a class="btn ghost" href="https://www.mandarinzest.com/mandarin-zest-app" target="_blank" rel="noopener">See the app ↗</a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var WORDS = {"1-1":[["咖啡","kāfēi","coffee"],["飞机","fēijī","plane","飛機"],["今天","jīntiān","today"],["星期","xīngqī","week"],["公司","gōngsī","company"],["医生","yīshēng","doctor","醫生"]],"1-2":[["中国","Zhōngguó","China","中國"],["欢迎","huānyíng","welcome","歡迎"],["新年","xīnnián","New Year"],["帮忙","bāngmáng","to help","幫忙"],["今年","jīnnián","this year"],["家庭","jiātíng","family"]],"1-3":[["机场","jīchǎng","airport","機場"],["铅笔","qiānbǐ","pencil","鉛筆"],["开始","kāishǐ","to start","開始"],["身体","shēntǐ","body","身體"],["喝水","hē shuǐ","to drink water"],["黑板","hēibǎn","blackboard"]],"1-4":[["音乐","yīnyuè","music","音樂"],["工作","gōngzuò","work"],["商店","shāngdiàn","shop"],["生日","shēngrì","birthday"],["高兴","gāoxìng","happy","高興"],["车站","chēzhàn","station","車站"]],"1-5":[["妈妈","māma","mum","媽媽"],["桌子","zhuōzi","table"],["东西","dōngxi","thing","東西"],["哥哥","gēge","older brother"],["衣服","yīfu","clothes"],["先生","xiānsheng","Mr; husband"]],"2-1":[["明天","míngtiān","tomorrow"],["房间","fángjiān","room","房間"],["昨天","zuótiān","yesterday"],["南方","nánfāng","the south"],["时间","shíjiān","time","時間"],["毛巾","máojīn","towel"]],"2-2":[["学习","xuéxí","to study","學習"],["银行","yínháng","bank","銀行"],["同学","tóngxué","classmate","同學"],["回来","huílái","to come back","回來"],["人民","rénmín","the people"],["食堂","shítáng","canteen"]],"2-3":[["苹果","píngguǒ","apple","蘋果"],["词典","cídiǎn","dictionary","詞典"],["牛奶","niúnǎi","milk"],["游泳","yóuyǒng","to swim"],["没有","méiyǒu","not have","沒有"],["啤酒","píjiǔ","beer"]],"2-4":[["学校","xuéxiào","school","學校"],["同事","tóngshì","colleague"],["城市","chéngshì","city"],["白菜","báicài","Chinese cabbage"],["文化","wénhuà","culture"],["节目","jiémù","programme","節目"]],"2-5":[["朋友","péngyou","friend"],["时候","shíhou","time; moment","時候"],["名字","míngzi","name"],["孩子","háizi","child"],["便宜","piányi","cheap"],["前面","qiánmian","in front"]],"3-1":[["老师","lǎoshī","teacher","老師"],["北京","Běijīng","Beijing"],["小心","xiǎoxīn","careful"],["每天","měitiān","every day"],["好吃","hǎochī","tasty"],["手机","shǒujī","mobile phone","手機"]],"3-2":[["美国","Měiguó","the US","美國"],["旅行","lǚxíng","to travel"],["祖国","zǔguó","homeland","祖國"],["法国","Fǎguó","France","法國"],["有名","yǒumíng","famous"],["起床","qǐchuáng","to get up"]],"3-3":[["你好","nǐhǎo","hello"],["水果","shuǐguǒ","fruit"],["洗澡","xǐzǎo","to shower"],["可以","kěyǐ","can; may"],["手表","shǒubiǎo","watch","手錶"],["雨伞","yǔsǎn","umbrella","雨傘"]],"3-4":[["可是","kěshì","but"],["考试","kǎoshì","exam","考試"],["礼物","lǐwù","gift","禮物"],["感谢","gǎnxiè","to thank","感謝"],["米饭","mǐfàn","cooked rice","米飯"],["晚饭","wǎnfàn","dinner","晚飯"]],"3-5":[["姐姐","jiějie","older sister"],["奶奶","nǎinai","grandma"],["耳朵","ěrduo","ear"],["椅子","yǐzi","chair"],["喜欢","xǐhuan","to like","喜歡"],["我们","wǒmen","we","我們"]],"4-1":[["汽车","qìchē","car","汽車"],["面包","miànbāo","bread","麵包"],["上班","shàngbān","to go to work"],["大家","dàjiā","everyone"],["唱歌","chànggē","to sing"],["后天","hòutiān","day after tomorrow","後天"]],"4-2":[["问题","wèntí","question","問題"],["练习","liànxí","exercise","練習"],["大学","dàxué","university","大學"],["去年","qùnián","last year"],["上学","shàngxué","to go to school","上學"],["复习","fùxí","to review","複習"]],"4-3":[["电脑","diànnǎo","computer","電腦"],["汉语","Hànyǔ","Chinese","漢語"],["地铁","dìtiě","subway","地鐵"],["下雨","xiàyǔ","to rain"],["跳舞","tiàowǔ","to dance"],["历史","lìshǐ","history","歷史"]],"4-4":[["再见","zàijiàn","goodbye","再見"],["电视","diànshì","TV","電視"],["现在","xiànzài","now","現在"],["饭店","fàndiàn","restaurant; hotel","飯店"],["看见","kànjiàn","to see","看見"],["照片","zhàopiàn","photo"]],"4-5":[["爸爸","bàba","dad"],["谢谢","xièxie","thank you","謝謝"],["弟弟","dìdi","younger brother"],["意思","yìsi","meaning"],["认识","rènshi","to know (sb)","認識"],["豆腐","dòufu","tofu"]]};
+  var TONES = [
+    { t:1, name:"1st tone", shape:"high and level · 55", zh:"妈", py:"mā", en:"mum" },
+    { t:2, name:"2nd tone", shape:"rising · 35", zh:"麻", py:"má", en:"hemp", tz:"麻" },
+    { t:3, name:"3rd tone", shape:"low, dips · 214", zh:"马", py:"mǎ", en:"horse", tz:"馬" },
+    { t:4, name:"4th tone", shape:"falling · 51", zh:"骂", py:"mà", en:"to scold", tz:"罵" },
+    { t:5, name:"Neutral", shape:"short and light", zh:"吗", py:"ma", en:"question word", tz:"嗎" }
+  ];
+  var COL = { 1:"var(--t1)", 2:"var(--t2)", 3:"var(--t3)", 4:"var(--t4)", 5:"var(--t5)" };
+  var NAME = { 1:"1st", 2:"2nd", 3:"3rd", 4:"4th", 5:"neutral" };
+  var cs = "s", pair = "1-1", wi = 0;
+  try { var sv = JSON.parse(localStorage.getItem("mz-tonepairs") || "{}"); if (sv.cs === "t") cs = "t"; } catch (e) {}
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
+  function zh(w) { return cs === "t" && w[3] ? w[3] : w[0]; }
+  function save() { try { localStorage.setItem("mz-tonepairs", JSON.stringify({ cs: cs, best: best, voice: vName })); } catch (e) {} }
+
+  // ---- pitch: points [x 0..1 within the syllable, level 1..5] as actually said in a pair ----
+  function shape(a, b) {
+    var A, B;
+    if (a === 3) A = b === 3 ? [[0, 3], [1, 5]] : [[0, 2], [0.6, 1], [1, 1]]; // 3+3 → 2+3; 3 before others: half 3rd
+    else A = ({ 1: [[0, 5], [1, 5]], 2: [[0, 3], [0.3, 3.1], [1, 5]], 4: [[0, 5], [1, 1]] })[a];
+    if (b === 5) B = ({ 1: [[0, 2.6], [1, 2]], 2: [[0, 3.2], [1, 2.6]], 3: [[0, 4], [1, 3.6]], 4: [[0, 1.6], [1, 1]] })[a];
+    else B = ({ 1: [[0, 5], [1, 5]], 2: [[0, 3], [0.3, 3.1], [1, 5]], 3: [[0, 2], [0.45, 1], [1, 4]], 4: [[0, 5], [1, 1]] })[b];
+    return [A, B];
+  }
+  function solo(t) { return ({ 1: [[0, 5], [1, 5]], 2: [[0, 3], [0.3, 3.1], [1, 5]], 3: [[0, 2], [0.45, 1], [1, 4]], 4: [[0, 5], [1, 1]], 5: [[0, 3], [1, 2.6]] })[t]; }
+  // draw one or two syllables in a W×H box; the 2nd syllable is shorter when neutral
+  function svgPath(segs, W, H, pad, weights) {
+    var tot = weights.reduce(function (s, x) { return s + x; }, 0), gap = segs.length > 1 ? W * 0.04 : 0, x0 = pad, inner = W - 2 * pad - gap * (segs.length - 1), out = [];
+    segs.forEach(function (pts, i) { var w = inner * weights[i] / tot;
+      out.push(pts.map(function (p) { return [x0 + p[0] * w, pad + (5 - p[1]) / 4 * (H - 2 * pad)]; })); x0 += w + gap; });
+    return out;
+  }
+  function smooth(p) { if (p.length < 3) return "M" + p.map(function (q) { return q[0].toFixed(1) + " " + q[1].toFixed(1); }).join(" L");
+    var d = "M" + p[0][0].toFixed(1) + " " + p[0][1].toFixed(1);
+    for (var i = 1; i < p.length - 1; i++) { var mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; d += " Q" + p[i][0].toFixed(1) + " " + p[i][1].toFixed(1) + " " + mx.toFixed(1) + " " + my.toFixed(1); }
+    return d + " L" + p[p.length - 1][0].toFixed(1) + " " + p[p.length - 1][1].toFixed(1); }
+  function pairSvg(a, b, W, H, pad, sw, grid, cls) {
+    var segs = svgPath(shape(a, b), W, H, pad, [1, b === 5 ? 0.55 : 1]), cols = [a === 3 && b === 3 ? COL[2] : COL[a], COL[b]], s = ""; // 3+3: the first is said as a 2nd tone, drawn in its colour
+    if (grid) for (var l = 1; l <= 5; l++) { var y = pad + (5 - l) / 4 * (H - 2 * pad); s += '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + y + '" y2="' + y + '" stroke="#efe4dc" stroke-width="1"/><text x="2" y="' + (y + 4) + '" font-size="11" fill="#a09088">' + l + "</text>"; }
+    segs.forEach(function (p, i) { s += '<path class="' + (cls || "") + '" d="' + smooth(p) + '" fill="none" stroke="' + cols[i] + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>'; });
+    return s;
+  }
+
+  // ---- voice ----
+  var synth = window.speechSynthesis, voices = [], vName = "";
+  try { vName = JSON.parse(localStorage.getItem("mz-tonepairs") || "{}").voice || ""; } catch (e) {}
+  function loadVoices() {
+    if (!synth) { $("novoice").hidden = false; $("voice").hidden = true; return; }
+    voices = synth.getVoices().filter(function (v) { return /^(zh|cmn)/i.test(v.lang) && !/HK|yue|Cantonese/i.test(v.lang + v.name); });
+    var lab = function (v) { var r = /TW|Hant/i.test(v.lang) ? "Taiwan" : /CN|Hans/i.test(v.lang) ? "Mainland" : v.lang; return v.name.replace(/\s*\(.*\)/, "") + " · " + r; };
+    $("voice").innerHTML = voices.map(function (v, i) { return '<option value="' + i + '">' + esc(lab(v)) + "</option>"; }).join("");
+    var pick = voices.findIndex(function (v) { return v.name === vName; });
+    if (pick < 0) pick = voices.findIndex(function (v) { return /zh[-_]CN/i.test(v.lang); });
+    if (pick >= 0) $("voice").value = String(pick);
+    $("novoice").hidden = voices.length > 0; $("voice").hidden = !voices.length;
+    report();
+  }
+  if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; setTimeout(loadVoices, 700); }
+  else loadVoices();
+  $("voice").onchange = function () { var v = voices[+this.value]; vName = v ? v.name : ""; save(); say(zh(cur())); };
+  function say(text, rate, onstart, onend) {
+    if (!synth || !voices.length) { $("novoice").hidden = false; report(); return; }
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(text), v = voices[+$("voice").value] || voices[0];
+    u.voice = v; u.lang = v.lang; u.rate = rate || 0.85;
+    if (onstart) u.onstart = onstart; if (onend) u.onend = onend;
+    synth.speak(u);
+  }
+
+  // ---- tones chart ----
+  $("tones").innerHTML = TONES.map(function (t) {
+    var segs = svgPath([solo(t.t)], 120, 58, 8, [t.t === 5 ? 0.5 : 1]);
+    return '<button type="button" class="tone" data-say="' + t.zh + '" data-tz="' + (t.tz || t.zh) + '"><b style="color:' + COL[t.t] + '">' + t.name + '</b><svg viewBox="0 0 120 58" aria-hidden="true"><path d="' + smooth(segs[0]) + '" fill="none" stroke="' + COL[t.t] + '" stroke-width="5" stroke-linecap="round"/></svg>' +
+      '<span class="zh">' + (cs === "t" && t.tz ? t.tz : t.zh) + '</span><span class="py">' + t.py + "</span> · " + t.en + "<small>" + t.shape + "</small></button>";
+  }).join("");
+
+  // ---- grid ----
+  function drawGrid() {
+    var h = '<thead><tr><th></th>' + [1, 2, 3, 4, 5].map(function (b) { return '<th scope="col">+ ' + NAME[b] + "</th>"; }).join("") + "</tr></thead><tbody>";
+    [1, 2, 3, 4].forEach(function (a) {
+      h += '<tr><th scope="row" class="rh">' + NAME[a] + "</th>";
+      [1, 2, 3, 4, 5].forEach(function (b) { var k = a + "-" + b, w = WORDS[k][0];
+        h += '<td><button type="button" class="cell' + (mixed[k] ? " miss" : "") + '" data-k="' + k + '" aria-pressed="' + (k === pair) + '" aria-label="Tone pair ' + a + " plus " + (b === 5 ? "neutral" : b) + '"><span class="k">' + a + "+" + (b === 5 ? "0" : b) + '</span><svg viewBox="0 0 64 26" aria-hidden="true">' + pairSvg(a, b, 64, 26, 4, 3) + '</svg><span class="zh">' + esc(zh(w)) + '</span><span class="py">' + esc(w[1]) + "</span></button></td>"; });
+      h += "</tr>";
+    });
+    $("grid").innerHTML = h + "</tbody>";
+  }
+
+  // ---- trainer ----
+  function cur() { return WORDS[pair][wi]; }
+  function tips(a, b) {
+    if (a === 3 && b === 3) return "Two 3rd tones: the first one is said as a <b>2nd tone</b>. 你好 nǐhǎo sounds like <b>ní</b>hǎo.";
+    if (a === 3 && b === 5) return "The 3rd tone stays low, then the neutral syllable jumps up a little. Don't let the first syllable rise.";
+    if (a === 3) return "Before another tone, the 3rd tone only dips and stays low. No rise at the end: that's where most learners slip.";
+    if (b === 5) return "The second syllable is short and light, with no tone of its own" + (a === 4 ? ": after a 4th tone it's at the very bottom." : a === 1 || a === 2 ? ": after a " + NAME[a] + " tone it's a little lower." : ".") + " In Taiwan, some of these words keep a full tone.";
+    if (a === 2 && b === 3) return "2+3 is the pair most often confused with 3+3, because both start by rising. Let the second syllable go really low.";
+    if (a === 2 && b === 2) return "Two rises in a row: start the second one low again, don't keep climbing.";
+    if (a === 4 && b === 4) return "Two falls: the first one is a bit shorter and doesn't fall all the way down.";
+    if (a === 1) return "Keep the first syllable high and flat, as if you were singing one note.";
+    if (a === 4) return "Drop the first syllable firmly, then start the second one fresh.";
+    return "Rise through the first syllable, then go straight into the second.";
+  }
+  function drawTrainer(animate) {
+    var a = +pair[0], b = +pair[2], w = cur();
+    $("tPat").textContent = NAME[a] + " tone + " + NAME[b] + (b === 5 ? " tone" : " tone") + (a === 3 && b === 3 ? " (said 2nd + 3rd)" : "");
+    $("tZh").textContent = zh(w); $("tPy").textContent = w[1]; $("tEn").textContent = w[2];
+    $("tSvg").innerHTML = pairSvg(a, b, 420, 150, 16, 9, true, "draw");
+    [].forEach.call($("tSvg").querySelectorAll(".draw"), function (p) { var L = Math.ceil(p.getTotalLength()); p.style.setProperty("--len", L); });
+    $("wlist").innerHTML = WORDS[pair].map(function (x, i) { return '<button type="button" data-w="' + i + '" aria-current="' + (i === wi) + '"><b class="zh">' + esc(zh(x)) + "</b><span>" + esc(x[1]) + " · " + esc(x[2]) + "</span></button>"; }).join("");
+    $("tTip").innerHTML = tips(a, b);
+    if (animate) animatePitch(1);
+  }
+  function animatePitch(k) {
+    var ps = $("tSvg").querySelectorAll(".draw"), b = +pair[2], d1 = 0.42 * k, d2 = (b === 5 ? 0.25 : 0.42) * k;
+    [].forEach.call(ps, function (p, i) { p.classList.remove("go"); void p.getBBox(); p.style.setProperty("--dur", (i ? d2 : d1) + "s"); p.style.animationDelay = (i ? d1 : 0) + "s"; p.classList.add("go"); });
+  }
+  function play(slow) { var k = slow ? 1.6 : 1; say(zh(cur()), slow ? 0.55 : 0.85, function () { animatePitch(k); }); }
+  function setPair(k, go) { pair = k; wi = 0; [].forEach.call(document.querySelectorAll(".cell"), function (c) { c.setAttribute("aria-pressed", String(c.dataset.k === k)); }); drawTrainer(false); if (go) play(); }
+  $("grid").addEventListener("click", function (e) { var c = e.target.closest(".cell"); if (c) setPair(c.dataset.k, true); });
+  $("wlist").addEventListener("click", function (e) { var b = e.target.closest("button[data-w]"); if (!b) return; wi = +b.dataset.w; drawTrainer(false); play(); });
+  $("play").onclick = function () { play(false); }; $("slow").onclick = function () { play(true); };
+  $("next").onclick = function () { wi = (wi + 1) % WORDS[pair].length; drawTrainer(false); play(); };
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-say]"); if (b) say(cs === "t" && b.dataset.tz ? b.dataset.tz : b.dataset.say, 0.8); });
+
+  // ---- ear test ----
+  var Q = null, best = 0, mixed = {};
+  try { best = +(JSON.parse(localStorage.getItem("mz-tonepairs") || "{}").best || 0); } catch (e) {}
+  var KEYS = Object.keys(WORDS);
+  function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function quizStart() {
+    var seq = KEYS.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 10);
+    Q = { i: 0, score: 0, items: seq.map(function (k) { return { k: k, w: rnd(WORDS[k]) }; }), mix: [], answered: false };
+    quizDraw(); quizPlay();
+  }
+  function options(k) {
+    var a = +k[0], b = +k[2], near = KEYS.filter(function (x) { return x !== k && (x[0] === k[0] || x[2] === k[2]); });
+    if (a === 3 && b === 3) near.unshift("2-3"); if (a === 2 && b === 3) near.unshift("3-3"); if (a === 3 && b !== 3) near.unshift("2-" + b);
+    var o = [k]; near.sort(function () { return Math.random() - 0.5; });
+    near.forEach(function (x) { if (o.length < 4 && o.indexOf(x) < 0) o.push(x); });
+    return o.sort(function () { return Math.random() - 0.5; });
+  }
+  function lbl(k) { return k[0] + " + " + (k[2] === "5" ? "neutral" : k[2]); }
+  function quizDraw() {
+    var el = $("quiz");
+    if (!Q) { el.innerHTML = '<p class="qbig">' + (best ? "Your best score: " + best + " / 10" : "Ready when you are.") + '</p><button type="button" class="btn" id="qgo">Start the test</button>'; $("qgo").onclick = quizStart; report(); return; }
+    if (Q.i >= Q.items.length) {
+      if (Q.score > best) { best = Q.score; save(); }
+      mixed = {}; Q.mix.forEach(function (m) { mixed[m.k] = true; }); drawGrid();
+      el.innerHTML = '<p class="qres"><b style="font-size:32px">' + Q.score + " / 10</b><br>" + (Q.score >= 9 ? "Great ear!" : Q.score >= 6 ? "Good. A few pairs to work on." : "Keep listening: start with the pairs below.") + "</p>" +
+        (Q.mix.length ? '<div class="mix"><b>You mixed up:</b><ul>' + Q.mix.map(function (m) { return "<li><span class=\"zh\">" + esc(zh(m.w)) + "</span> " + esc(m.w[1]) + " is <b>" + lbl(m.k) + "</b>, you picked " + lbl(m.got) + ' · <button type="button" class="btn ghost" style="min-height:32px;padding:0 10px;font-size:13px" data-go="' + m.k + '">Practise ' + lbl(m.k) + "</button></li>"; }).join("") + '</ul><p class="small">These pairs are marked in the table above.</p></div>' : "") +
+        '<button type="button" class="btn" id="qgo">Try again</button>';
+      $("qgo").onclick = quizStart; report(); return;
+    }
+    var it = Q.items[Q.i];
+    el.innerHTML = '<div class="prog"><i style="width:' + (Q.i / 10 * 100) + '%"></i></div><p class="qbig">Word ' + (Q.i + 1) + ' of 10 · score ' + Q.score + '</p><button type="button" class="btn dark" id="qplay">▶ Play the word</button>' +
+      '<div class="opts">' + options(it.k).map(function (k) { return '<button type="button" class="opt" data-k="' + k + '"><svg viewBox="0 0 90 34" aria-hidden="true">' + pairSvg(+k[0], +k[2], 90, 34, 5, 4) + "</svg>" + lbl(k) + "</button>"; }).join("") + '</div><div class="qres" id="qres"></div>';
+    $("qplay").onclick = quizPlay; Q.answered = false; report();
+  }
+  function quizPlay() { var it = Q.items[Q.i]; if (it) say(zh(it.w), 0.85); }
+  $("quiz").addEventListener("click", function (e) {
+    var g = e.target.closest("[data-go]"); if (g) { setPair(g.dataset.go, true); try { $("pairsS").scrollIntoView({ behavior: "smooth" }); } catch (x) {} return; }
+    var o = e.target.closest(".opt"); if (!o || !Q || Q.answered) return;
+    var it = Q.items[Q.i], ok = o.dataset.k === it.k; Q.answered = true;
+    if (ok) Q.score++; else Q.mix.push({ k: it.k, got: o.dataset.k, w: it.w });
+    [].forEach.call($("quiz").querySelectorAll(".opt"), function (b) { if (b.dataset.k === it.k) b.classList.add("ok"); else if (b === o) b.classList.add("bad"); });
+    $("qres").innerHTML = (ok ? "✓ Right: " : "Not quite: ") + '<span class="zh">' + esc(zh(it.w)) + "</span> " + esc(it.w[1]) + " · " + esc(it.w[2]) + ' <br><button type="button" class="btn" id="qnext" style="margin-top:10px">' + (Q.i === 9 ? "See my results" : "Next word →") + "</button>";
+    $("qnext").onclick = function () { Q.i++; quizDraw(); if (Q.i < 10) quizPlay(); };
+    report();
+  });
+
+  // ---- 简/繁 ----
+  function setCs(v) { cs = v; document.body.classList.toggle("trad", v === "t"); [].forEach.call(document.querySelectorAll("[data-cs]"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.cs === v)); });
+    [].forEach.call(document.querySelectorAll(".tone"), function (b) { b.querySelector(".zh").textContent = v === "t" ? b.dataset.tz : b.dataset.say; });
+    drawGrid(); drawTrainer(false); if (Q && Q.i < 10) { /* keep the round */ } save(); }
+  [].forEach.call(document.querySelectorAll("[data-cs]"), function (b) { b.onclick = function () { setCs(b.dataset.cs); }; });
+
+  function lead(src) { try { window.top.postMessage({ mz:"track", event:"Lead", ga:{ event:"generate_lead", params:{ lead_source:src } } }, "*"); } catch (e) {} }
+  $("appTop").addEventListener("click", function () { lead("tone-pairs app top"); });
+  $("appBottom").addEventListener("click", function () { lead("tone-pairs app"); });
+
+  function report() { try { parent.postMessage({ mz:"height", h:Math.ceil(document.documentElement.scrollHeight + 4) }, "*"); } catch (e) {} }
+  if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
+
+  var m = /[?&]pair=([1-4])-?([0-5])/.exec(location.search); if (m) pair = m[1] + "-" + (m[2] === "0" ? "5" : m[2]);
+  setCs(cs); quizDraw();
+})();
+</script>
+</body>
+</html>
