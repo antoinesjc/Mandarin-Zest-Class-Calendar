@@ -200,14 +200,14 @@
         <div class="label">Your free Club access</div>
         <div class="access-tag" id="accessText"></div>
         <div class="note" id="accessNote" style="margin-top:10px"></div>
-        <div class="note">Rule: bring at least one new member every 3 months to keep your free access.</div>
+        <div class="note">Rule: bring at least 1 Club member or 3 Self-Study members every 3 months to keep your free access.</div>
       </div>
     </div>
 
     <div class="grid">
       <div class="card share">
         <div class="label" style="color:#a8431a">Share your code</div>
-        <div class="note" style="color:var(--ink)">Your audience gets <b>20% off their first 3 months</b> of the Club. You earn <b>US$5 a month</b> for each member's first 3 months.</div>
+        <div class="note" style="color:var(--ink)">Your audience gets <b>20% off</b> the Club or Self-Study: the first 3 months, or the whole first year. You earn <b>US$5, 10 and 15</b> for a Club member's first 3 months (US$50 for a yearly Club member), and <b>US$2 a month</b> for 3 months for Self-Study (US$10 for yearly).</div>
         <div class="share-row">
           <div class="codechip" id="codeChip"></div>
           <button class="copy" type="button" id="copyCode">Copy code</button>
@@ -248,11 +248,11 @@
   // Open the page with ?demo=1 to preview the design with sample data (no login needed).
   var SAMPLE = {
     name: 'Lina Wu', code: 'LINA', link: 'https://buy.stripe.com/your-club-link?prefilled_promo_code=LINA',
-    access: { active: true, until: '1 Apr 2027', periodEnd: '1 Jan 2027', newThisPeriod: 4 },
+    access: { active: true, until: '1 Apr 2027', clubRecent: 2, selfRecent: 1 },
     contactEmail: 'contact@mandarinzest.com',
     totals: { earned: 25, pending: 10, payable: 15, paid: 0, balance: 15 }, payoutMin: 50,
     activeMembers: 3, totalMembers: 4,
-    bonus: { awarded: false, active: 3, needed: 5, amount: 25, deadline: '1 Jan 2027', open: true },
+    bonus: { awarded: 0, progress: 3, needed: 5, amount: 25 },
     members: [
       { member: 'Member 4', date: '11 Nov 2026', status: 'Active', months: '1 of 3' },
       { member: 'Member 3', date: '24 Oct 2026', status: 'Active', months: '1 of 3' },
@@ -333,22 +333,20 @@
 
     if (d.bonus) {
       var b = d.bonus, dots = $('dots'); dots.innerHTML = '';
-      for (var i = 0; i < b.needed; i++) dots.appendChild(el('i', null, (b.awarded || i < b.active) ? 'on' : ''));
-      if (b.awarded) { $('bonusText').textContent = 'Bonus earned!'; $('bonusNote').textContent = usd(b.amount) + ' added to your commissions.'; }
-      else if (b.open) { $('bonusText').textContent = b.active + ' of ' + b.needed + ' active members';
-        $('bonusNote').textContent = 'Reach ' + b.needed + ' active members by ' + b.deadline + ' to earn ' + usd(b.amount) + '. Members who cancel no longer count.'; }
-      else { $('bonusText').textContent = 'Bonus window closed'; $('bonusNote').textContent = 'The bonus window ended on ' + b.deadline + '.'; }
+      for (var i = 0; i < b.needed; i++) dots.appendChild(el('i', null, i < b.progress ? 'on' : ''));
+      $('bonusText').textContent = b.progress + ' of ' + b.needed + ' Club members';
+      $('bonusNote').textContent = 'Every ' + b.needed + ' Club members who join within 3 months earn you ' + usd(b.amount) + ', again and again.' +
+        (b.awarded ? ' Bonuses earned so far: ' + b.awarded + '.' : '');
     } else { $('bonusCard').classList.add('hidden'); }
     var a = d.access;
     if (!a) { $('accessText').textContent = '\u2014'; $('accessNote').textContent = ''; }
     else if (a.active) {
       $('accessText').textContent = 'Free until ' + a.until;
-      $('accessNote').textContent = a.newThisPeriod > 0
-        ? 'You brought ' + a.newThisPeriod + ' new member' + (a.newThisPeriod > 1 ? 's' : '') + ' this period, so your access is renewed until ' + a.until + '.'
-        : 'Bring at least one new member by ' + a.periodEnd + ' to keep your access for another 3 months.';
+      $('accessNote').textContent = 'It continues while you bring 1 Club member or 3 Self-Study members every 3 months. In the last 3 months: ' +
+        a.clubRecent + ' Club, ' + a.selfRecent + ' Self-Study.';
     } else {
       $('accessText').textContent = 'Ended on ' + a.endedOn;
-      $('accessNote').textContent = 'No new member joined in that 3-month period. Your code and commissions still work as usual.';
+      $('accessNote').textContent = 'No Club member (or 3 Self-Study members) joined in 3 months. Your code and commissions still work as usual.';
     }
     var mail = d.contactEmail;
     $('mailText').textContent = mail; $('mailLink').href = 'mailto:' + mail; $('mailFoot').textContent = mail;
@@ -363,13 +361,14 @@
     table($('membersTable'), [
       { label: 'Member', get: function (r) { return r.member; } },
       { label: 'Joined', get: function (r) { return r.date; } },
-      { label: 'Paid months', get: function (r) { return r.months; }, sm: true },
+      { label: 'Plan', get: function (r) { return r.plan || 'Club monthly'; }, sm: true },
+      { label: 'Paid', get: function (r) { return r.months; }, sm: true },
       { label: 'Status', get: function (r) { return r.status; }, pill: true },
     ], d.members, 'No members yet. Share your code to get started!');
 
     table($('commTable'), [
       { label: 'Date', get: function (r) { return r.date; } },
-      { label: 'For', get: function (r) { return r.type === 'Bonus' ? '5-member bonus' : r.member + ', month ' + r.month; } },
+      { label: 'For', get: function (r) { return r.type === 'Bonus' ? '5-Club-member bonus' : r.member + ' · ' + r.type + (r.month ? ', month ' + r.month : ''); } },
       { label: 'Amount', get: function (r) { return usd(r.amount); }, r: true },
       { label: 'Status', get: function (r) { return r.status; }, pill: true },
     ], d.commissions, 'No commissions yet.');
