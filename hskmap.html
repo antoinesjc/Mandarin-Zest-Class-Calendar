@@ -141,6 +141,9 @@
   }
   @media (max-width:420px) { .list { grid-template-columns:1fr; } .rung { grid-template-columns:54px 1fr 80px; font-size:13px; } }
   @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  .appbar { display:flex; align-items:center; gap:14px; background:var(--gd); color:#fff; border-radius:18px; padding:12px 14px 12px 12px; }
+  .appbar img { width:52px; image-rendering:pixelated; flex-shrink:0; } .appbar div { flex:1; min-width:0; } .appbar b { font-size:16.5px; } .appbar p { margin:2px 0 0; color:#cfe5c7; font-size:14px; line-height:1.4; }
+  @media (max-width:640px) { .appbar { flex-wrap:wrap; } .appbar img { width:42px; } .appbar div { flex:1 1 60%; } .appbar .btn { flex:1 1 100%; } }
 </style>
 </head>
 <body>
@@ -162,6 +165,12 @@
       <span class="small">Ticks every word up to that level. You can untick single words below.</span>
       <button class="btn ghost" type="button" id="sClear" style="background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)">Start over</button>
     </div>
+  </section>
+
+  <section class="appbar" aria-label="Mandarin Zest app">
+    <img src="app/zt/temple.png" alt="">
+    <div><b>Learn the words you're missing</b><p>Every HSK 3.0 word in the HSK Temple, with flashcards for the gaps.</p></div>
+    <a class="btn" id="appBtnTop" href="https://app.mandarinzest.com/" target="_blank" rel="noopener">Try the app free for 7 days ↗</a>
   </section>
 
   <section class="card" id="mapS">
@@ -229,7 +238,7 @@
     <div><b style="font-size:20px">Learn the words you're missing</b>
       <p>The HSK Temple in the Mandarin Zest app has every HSK 3.0 word and shows how well you know each one, with flashcards to fill the gaps. Then use them out loud in the Club's live sessions.</p></div>
     <div class="btns">
-      <a class="btn" id="appBtn" href="https://app.mandarinzest.com" target="_blank" rel="noopener">Try the app free for 7 days ↗</a>
+      <a class="btn" id="appBtn" href="https://app.mandarinzest.com/" target="_blank" rel="noopener">Try the app free for 7 days ↗</a>
       <a class="btn ghost" href="https://www.mandarinzest.com/mandarin-zest-app" target="_blank" rel="noopener">See the app ↗</a>
     </div>
   </section>
@@ -483,6 +492,7 @@
   }
   function savedLabel() { if (S.email) { $("sbS").textContent = "Saved to " + S.email + ". Changes sync by themselves."; $("saveBtn").textContent = "Save now"; } }
   savedLabel();
+  $("appBtnTop").addEventListener("click", function () { try { window.top.postMessage({ mz:"track", event:"Lead", ga:{ event:"generate_lead", params:{ lead_source:"hsk-bridge app top" } } }, "*"); } catch (e) {} });
   $("appBtn").addEventListener("click", function () { try { window.top.postMessage({ mz:"track", event:"Lead", ga:{ event:"generate_lead", params:{ lead_source:"hsk-bridge app" } } }, "*"); } catch (e) {} });
 
 
