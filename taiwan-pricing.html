@@ -108,6 +108,7 @@
     earlyEnds: "2026-12-15T23:59:59+08:00",            // early bird switches off after this (Taiwan time)
     earlyEndsLabel: "15 December",
     registrationClosesLabel: "9 January",
+    seatsLeft: 3,                                      // shown on the ticket ("Only 3 seats left"); 0 or "" hides it
     earlyLink: "https://buy.stripe.com/9B63cvdkR3iZbXW5pX6oo0l",
     standardLink: "https://buy.stripe.com/4gMdR93KhdXD0fedWt6oo0m",
     clubLink: "https://www.mandarinzest.com/mandarin-zest-club"
@@ -136,7 +137,7 @@
     $("standard").className = "ticket best";
     $("stdBadge").hidden = false;
     $("stdBadge").textContent = "Registration closes " + CONFIG.registrationClosesLabel;
-    $("stdNote").textContent = "Book by " + CONFIG.registrationClosesLabel + ". Only 6 seats.";
+    $("stdNote").innerHTML = "Book by " + CONFIG.registrationClosesLabel + "." + (CONFIG.seatsLeft ? " <b>Only " + CONFIG.seatsLeft + " seat" + (CONFIG.seatsLeft == 1 ? "" : "s") + " left.</b>" : "");
     $("stdBtn").className = "btn primary";
   }
 
