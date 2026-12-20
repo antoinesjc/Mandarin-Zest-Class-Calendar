@@ -563,3 +563,11 @@ tone change rules (3rd tone, 不, 一, neutral tone).
 - 简/繁 switch. Deep link: `?pair=3-3` (0 or 5 = neutral).
 - App banner on top and app block at the bottom; clicks send `{mz:"track", event:"Lead"}` with lead_source
   "tone-pairs app top" / "tone-pairs app". Embed: one iframe, resizes itself (`{mz:"height"}`).
+
+## China Travel Checklist (`china-checklist/`, 20 Dec 2026)
+Checklist page (`china-checklist/index.html`) plus 9 step-by-step guides (`china-checklist/guides/*.html`), built from
+`china-checklist/build_guides.py` (edit the content there, then `python3 build_guides.py`). Ticks are saved in the browser.
+The email box sends `free-pdf | china-checklist` to the Start Here sheet, then shows
+`downloads/guides/China-Travel-Checklist-Mandarin-Zest.pdf` (printed from the checklist page with Playwright, print styles).
+Embed: `<iframe src="https://antoinesjc.github.io/Mandarin-Zest-Class-Calendar/china-checklist/" title="China Travel Checklist" scrolling="no" style="width:100%;height:5200px;border:0;display:block"></iframe>` (resizes itself).
+Content last checked 20 Dec 2026: re-check visa lists, payment fees, DiDi and 12306 steps every few months.

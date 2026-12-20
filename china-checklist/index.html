@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China Travel Checklist · Mandarin Zest</title>
+<meta name="description" content="Everything to sort out before a trip to China: visa, Alipay and WeChat Pay, eSIM, the apps to install, what to pack and what to do in your first 24 hours. Tick it off as you go.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* China Travel Checklist (live 20 Dec 2026). Folder china-checklist/: this page + guides/ (built by build_guides.py) + img/.
+     Embed: one iframe, resizes itself ({mz:"height"}). Email box → Start Here sheet (source "free-pdf | china-checklist"),
+     then shows the PDF (downloads/guides/China-Travel-Checklist-Mandarin-Zest.pdf). App buttons send {mz:"track"}. Ticks are kept in this browser (localStorage "mz-chinacheck").
+     Content checked 20 Dec 2026: 30-day visa-free list (49 countries, to 31 Dec 2028), 240-hour transit (57 countries),
+     Alipay / WeChat Pay with foreign cards, online arrival card (NIA 12367). */
+  :root { --ink:#2a2420; --mu:#5c4f47; --line:#ecdcd2; --bg:#fffaf6; --peach:#fdf1ea; --o:#f37a48; --od:#e2632f; --g:#1b6f1b; --gd:#173f17; --mint:#e6f1e1; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); }
+  body { font-family:'Outfit',system-ui,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; padding:14px 12px 24px; }
+  .zh { font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif; }
+  button, input, select { font:inherit; color:inherit; }
+  a { color:inherit; }
+  .wrap { max-width:960px; margin:0 auto; display:flex; flex-direction:column; gap:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px; }
+  h1 { margin:0 0 8px; font-size:clamp(28px,4vw,42px); line-height:1.08; font-weight:800; }
+  h2 { margin:0; font-size:21px; font-weight:800; }
+  .lead { margin:0; color:var(--mu); font-size:16.5px; line-height:1.5; max-width:680px; }
+  .small { font-size:13.5px; color:var(--mu); line-height:1.45; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:42px; padding:0 18px; border-radius:999px; border:0; background:var(--o); color:var(--ink); font-weight:800; font-size:15px; text-decoration:none; cursor:pointer; white-space:nowrap; }
+  .btn:hover { background:var(--od); } .btn.ghost { background:#fff; box-shadow:inset 0 0 0 1.5px #e0d2c7; } .btn.ghost:hover { background:var(--peach); }
+  .btn:focus-visible, select:focus-visible, input:focus-visible, .item input:focus-visible + span, .say:focus-visible { outline:3px solid #f8b48f; outline-offset:2px; }
+
+  .appbar { display:flex; align-items:center; gap:14px; background:var(--gd); color:#fff; border-radius:18px; padding:12px 14px 12px 12px; }
+  .appbar img { width:52px; image-rendering:pixelated; flex-shrink:0; } .appbar div { flex:1; min-width:0; } .appbar b { font-size:16.5px; } .appbar p { margin:2px 0 0; color:#cfe5c7; font-size:14px; line-height:1.4; }
+
+  /* progress */
+  .top { display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:22px; align-items:center; }
+  .prog { background:var(--peach); border-radius:18px; padding:16px; text-align:center; }
+  .prog .n { font-size:40px; font-weight:800; line-height:1; } .prog .n small { font-size:18px; color:var(--mu); }
+  .prog .bar { height:12px; background:#fff; border-radius:999px; overflow:hidden; margin:10px 0 8px; } .prog .bar i { display:block; height:100%; width:0; background:var(--g); border-radius:999px; transition:width .25s; }
+  .prog .tools { display:flex; gap:6px; justify-content:center; margin-top:10px; flex-wrap:wrap; }
+  .prog .tools .btn { min-height:36px; padding:0 13px; font-size:13.5px; }
+
+  /* visa checker */
+  .visa { display:grid; grid-template-columns:minmax(0,260px) minmax(0,1fr); gap:18px; align-items:start; }
+  .visa label { font-weight:700; font-size:14.5px; display:block; margin-bottom:6px; }
+  .visa select { width:100%; min-height:44px; border-radius:12px; border:1.5px solid #e0d2c7; padding:0 10px; background:#fff; font-weight:700; }
+  .verdict { border-radius:16px; padding:14px 16px; background:var(--mint); }
+  .verdict b { font-size:17px; display:block; margin-bottom:3px; } .verdict p { margin:0; font-size:14.5px; line-height:1.5; color:#2f3d2a; }
+  .verdict.warn { background:var(--peach); } .verdict.warn p { color:var(--mu); }
+
+  /* phases */
+  .phase-h { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+  .phase-h .ic { width:42px; height:42px; border-radius:12px; background:var(--mint); display:grid; place-items:center; font-weight:800; color:var(--g); font-size:18px; flex-shrink:0; }
+  .phase-h .when { font-size:13.5px; color:var(--mu); font-weight:600; }
+  .phase-h .cnt { margin-left:auto; font-size:13.5px; font-weight:700; color:var(--mu); white-space:nowrap; }
+  .item { display:grid; grid-template-columns:28px minmax(0,1fr); gap:10px; padding:12px 0; border-top:1px solid var(--line); }
+  .item input { position:absolute; opacity:0; width:1px; height:1px; }
+  .box { width:24px; height:24px; border-radius:8px; border:2px solid #d9c6b9; display:grid; place-items:center; cursor:pointer; margin-top:1px; background:#fff; }
+  .item input:checked + .box { background:var(--g); border-color:var(--g); }
+  .item input:checked + .box::after { content:""; width:6px; height:11px; border:solid #fff; border-width:0 3px 3px 0; transform:rotate(45deg) translate(-1px,-1px); }
+  .item .t { font-weight:700; font-size:16px; cursor:pointer; }
+  .item.done .t { color:var(--mu); text-decoration:line-through; text-decoration-color:#c9b6a9; }
+  .item .d { margin:3px 0 0; font-size:14.5px; color:var(--mu); line-height:1.5; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
+  .tag { font-size:12.5px; font-weight:700; background:#f4ece6; border-radius:999px; padding:3px 10px; }
+  .say { display:inline-flex; align-items:center; gap:7px; border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:4px 12px 4px 6px; font-size:14px; cursor:pointer; }
+  .say:hover { background:var(--peach); }
+  .say .pl { width:22px; height:22px; border-radius:50%; background:var(--o); display:grid; place-items:center; flex-shrink:0; }
+  .say .pl::after { content:""; border-left:7px solid var(--ink); border-top:5px solid transparent; border-bottom:5px solid transparent; margin-left:2px; }
+  .say .zh { font-weight:700; font-size:15px; } .say .py { color:var(--mu); }
+
+  /* guides */
+  .glink { display:inline-block; margin-top:8px; font-weight:800; font-size:14px; color:var(--g); text-decoration:none; }
+  .glink:hover { text-decoration:underline; }
+  .ggrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; }
+  .ggrid a { display:grid; grid-template-columns:34px 1fr; column-gap:10px; text-decoration:none; border:1.5px solid var(--line); border-radius:16px; padding:12px; }
+  .ggrid a:hover { background:var(--peach); }
+  .ggrid .gn { grid-row:span 2; width:34px; height:34px; border-radius:11px; background:var(--peach); color:var(--od); display:grid; place-items:center; font-weight:800; }
+  .ggrid b { font-size:15.5px; } .ggrid a > span:last-child { font-size:13.5px; color:var(--mu); line-height:1.4; }
+  /* step-by-step guides (old drawer) */
+  .guide { margin-top:8px; border:1.5px solid var(--line); border-radius:14px; background:#fffcf9; }
+  .guide summary { cursor:pointer; padding:8px 12px; font-weight:800; font-size:14px; color:var(--g); list-style:none; }
+  .guide summary::-webkit-details-marker { display:none; } .guide summary::before { content:"▸ "; } .guide[open] summary::before { content:"▾ "; }
+  .guide ol { margin:0; padding:0 14px 4px 34px; font-size:14.5px; line-height:1.55; } .guide li { margin:4px 0; }
+  .guide p.d { padding:0 14px 12px; }
+  /* apps grid */
+  .apps { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; }
+  .app { border:1px solid var(--line); border-radius:16px; padding:12px; display:grid; grid-template-columns:28px minmax(0,1fr); gap:10px; position:relative; }
+  .app.done { background:#f7fbf5; }
+  .app .t { font-weight:800; font-size:15.5px; cursor:pointer; } .app .t .zh { font-weight:600; color:var(--mu); font-size:13.5px; margin-left:4px; }
+  .app .d { margin:2px 0 0; font-size:13.5px; color:var(--mu); line-height:1.45; }
+  .app input { position:absolute; opacity:0; width:1px; height:1px; }
+  .app input:checked + .box { background:var(--g); border-color:var(--g); }
+  .app input:checked + .box::after { content:""; width:6px; height:11px; border:solid #fff; border-width:0 3px 3px 0; transform:rotate(45deg) translate(-1px,-1px); }
+  .app.mz { border-color:#f6c3a8; background:var(--peach); }
+
+  /* phrases */
+  .phr { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:8px; }
+  .phr .say { border-radius:14px; padding:10px 12px 10px 10px; justify-content:flex-start; text-align:left; }
+  .phr .say span.txt { display:flex; flex-direction:column; } .phr .en { font-size:13px; color:var(--mu); }
+
+  /* pdf */
+  .pdf { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,360px); gap:18px; align-items:center; background:var(--mint); border-color:#cfe3c6; }
+  .pdf form { display:flex; gap:8px; } .pdf input { flex:1; min-width:0; min-height:44px; border-radius:999px; border:1.5px solid #cfe3c6; padding:0 16px; background:#fff; }
+
+  .cta { display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:center; background:var(--gd); color:#fff; border-radius:22px; padding:22px; }
+  .cta img { width:92px; image-rendering:pixelated; } .cta p { margin:4px 0 0; color:#cfe5c7; font-size:15px; line-height:1.45; }
+  .cta .btns { display:flex; flex-direction:column; gap:8px; }
+  .cta .btn.ghost { background:transparent; color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4); }
+  .note { font-size:13px; color:var(--mu); line-height:1.5; margin:0; text-align:center; }
+
+  @media (max-width:720px) {
+    .top, .visa, .pdf { grid-template-columns:1fr; }
+    .cta { grid-template-columns:1fr; text-align:center; } .cta img { margin:0 auto; }
+    .appbar { flex-wrap:wrap; } .appbar .btn { width:100%; }
+    .pdf form { flex-direction:column; }
+  }
+  .phead { display:none; }
+  @media print {
+    @page { size:A4; margin:14mm 12mm; }
+    .appbar, .cta, .pdf, .prog, .say .pl, #visacard, #guidecard, .glink, #reset { display:none !important; }
+    html, body { background:#fff !important; padding:0; } .noprint { display:none; } .card { border:0; padding:4px 0; } .top { display:block; }
+    .phead { display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid var(--line); padding-bottom:8px; }
+    .phead img { height:34px; } .phead span { font-size:12px; color:var(--mu); font-weight:600; }
+    .item, .app { break-inside:avoid; } .phase-h { break-after:avoid; } .say { border:0; padding:0; }
+    .apps { grid-template-columns:repeat(3,minmax(0,1fr)); } .phr { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .note::after { content:" Full step-by-step guides: mandarinzest.com"; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="phead"><img src="../brand/logo-wordmark.png" alt="Mandarin Zest"><span>China Travel Checklist · mandarinzest.com</span></div>
+
+  <section class="appbar" aria-label="Mandarin Zest app">
+    <img src="img/post.png" alt="">
+    <div><b>Land in China ready to talk</b><p>Learn the phrases for taxis, hotels and restaurants in the Mandarin Zest app, with flashcards and audio.</p></div>
+    <a class="btn" href="https://app.mandarinzest.com/" target="_blank" rel="noopener">Try the app free ↗</a>
+  </section>
+
+  <section class="card top">
+    <div>
+      <h1>China Travel Checklist</h1>
+      <p class="lead">What to book, which apps to install, and what to do in your first 24 hours in China. <span class="noprint">Tick things off as you go: your list is saved in this browser.</span></p>
+      <p class="small" style="margin-top:10px">Last checked: 20 December 2026</p>
+    </div>
+    <div class="prog" aria-live="polite">
+      <div class="n"><span id="done">0</span> <small>/ <span id="total">0</span></small></div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="small" id="msg">Let's get you ready.</div>
+      <div class="tools"><button class="btn ghost" type="button" onclick="window.print()">Print</button><button class="btn ghost" type="button" id="reset">Reset</button></div>
+    </div>
+  </section>
+
+  <section class="card" id="visacard">
+    <h2 style="margin-bottom:12px">Do I need a visa?</h2>
+    <div class="visa">
+      <div>
+        <label for="pp">My passport is from</label>
+        <select id="pp">
+          <option value="">Choose a country…</option>
+          <option value="free">Australia</option><option value="free">Austria</option><option value="free">Belgium</option>
+          <option value="free">Canada</option><option value="free">France</option><option value="free">Germany</option>
+          <option value="free">Ireland</option><option value="free">Italy</option><option value="free">Japan</option>
+          <option value="free">Netherlands</option><option value="free">New Zealand</option><option value="mutual">Singapore</option>
+          <option value="free">South Korea</option><option value="free">Spain</option><option value="free">Switzerland</option>
+          <option value="free">United Kingdom</option><option value="transit">United States</option><option value="other">Another country</option>
+        </select>
+      </div>
+      <div class="verdict warn" id="verdict"><b>Choose your passport</b><p>We'll tell you whether you can enter mainland China without a visa, and for how long.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="guidecard">
+    <h2>Step-by-step guides</h2>
+    <p class="small" style="margin:4px 0 12px">The parts most visitors find tricky, explained one step at a time.</p>
+    <div class="ggrid" id="ggrid"></div>
+  </section>
+
+  <section class="card" id="phases"></section>
+
+  <section class="card">
+    <h2>Phrases for your first day</h2>
+    <p class="small noprint" style="margin:4px 0 12px">Tap to hear each one.</p>
+    <div class="phr" id="phr"></div>
+  </section>
+
+  <section class="card pdf">
+    <div><h2>Take the checklist with you</h2><p class="small" style="margin-top:4px">A printable PDF of this checklist and the phrases. Enter your email and download it right away. We'll also send you the occasional Mandarin Zest email: you can unsubscribe anytime.</p></div>
+    <form id="pdfform" novalidate><input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><input type="email" id="pdfemail" required placeholder="Your email" aria-label="Your email"><button class="btn" type="submit">Get the PDF</button></form>
+    <p class="small" id="pdferr" style="margin:6px 0 0;color:#b4401a" aria-live="polite"></p>
+  </section>
+
+  <section class="cta">
+    <img src="img/post.png" alt="">
+    <div><b style="font-size:20px">Don't just survive China. Talk to people.</b>
+      <p>The Mandarin Zest app has travel phrases, flashcards and graded readers about real life in China. Then practise out loud with a teacher in our live speaking club.</p></div>
+    <div class="btns">
+      <a class="btn" href="https://app.mandarinzest.com/" target="_blank" rel="noopener">Try the app free ↗</a>
+      <a class="btn ghost" href="https://www.mandarinzest.com/mandarin-zest-app" target="_blank" rel="noopener">See the app ↗</a>
+    </div>
+  </section>
+  <p class="note">Rules for visas, payments and the internet in China change often. We check this page regularly, but always confirm with the <a href="https://en.nia.gov.cn/" target="_blank" rel="noopener">National Immigration Administration</a> or your nearest Chinese embassy before you travel.</p>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function say(zh, py) { return '<button type="button" class="say" data-say="' + zh + '"><span class="pl"></span><span class="zh">' + zh + '</span><span class="py">' + py + '</span></button>'; }
+
+  var PHASES = [
+    { ic: "1", t: "Before you book", when: "4 to 6 weeks before", items: [
+      ["visa", "Check if you need a visa", "Most of Europe, the UK, Canada, Australia, New Zealand, Japan and South Korea can visit for up to 30 days without a visa. If you do need one, apply early: it can take a few weeks."],
+      ["passport", "Check your passport's expiry date", "It should be valid for at least six months after you arrive, with a blank page."],
+      ["hotel", "Book hotels that take foreign guests", "Most hotels in big cities do, but small guesthouses sometimes can't register foreigners. Check before you pay.", say("我有预订", "wǒ yǒu yùdìng")],
+      ["train", "Plan your high-speed trains", "Tickets go on sale 15 days before departure on the 12306 app or Trip.com. Popular routes sell out on holidays.", say("我要去北京", "wǒ yào qù Běijīng"), "trains"],
+      ["sights", "Book popular sights in advance", "Many museums and famous sights only sell tickets online, in your name, and some sell out days ahead. The Forbidden City releases tickets seven days before, at 8 pm Beijing time.", "", "attractions"],
+      ["insurance", "Get travel insurance", "Make sure it covers medical care in mainland China."]
+    ]},
+    { ic: "2", t: "Set up your phone", when: "1 to 2 weeks before", items: [
+      ["alipay", "Set up Alipay with your bank card", "Register with your foreign phone number and passport, then add a Visa or Mastercard. It's the main way to pay, from street food to the metro.", say("可以用支付宝吗？", "kěyǐ yòng Zhīfùbǎo ma?"), "pay"],
+      ["wechat", "Set up WeChat Pay as a backup", "Some shops only show a WeChat QR code. WeChat is also how everyone will message you.", "", "pay"],
+      ["esim", "Buy a travel eSIM", "Install it before you fly. A roaming eSIM keeps your usual apps, like WhatsApp and Google, working while you're in China.", "", "internet"],
+      ["vpn", "Install a VPN before you leave", "On Chinese networks, like hotel Wi-Fi or a Chinese SIM card, Google, WhatsApp, Instagram and many other foreign apps are blocked. A VPN gets around this, but install it at home: VPN websites and app store pages are blocked once you're in China. Officially only approved VPNs are allowed, but travellers commonly use them. Free VPNs rarely work, so pick a paid one and keep a roaming eSIM as a backup.", "", "internet"],
+      ["bank", "Tell your bank you're travelling", "So your card isn't blocked the first time you pay in China."],
+      ["arrival", "Fill in your arrival card online", "Do it for free on the National Immigration Administration's site or its 12367 app, or fill in the paper form when you land.", "", "arrival"]
+    ]},
+    { ic: "4", t: "Pack", when: "The week before", items: [
+      ["cash", "A little cash in small notes", "About ¥200 to ¥500 for places that don't take foreign cards. Almost everything else is paid by phone."],
+      ["plug", "A plug adapter", "Chinese sockets take Type A, C and I plugs."],
+      ["powerbank", "A power bank (with the 3C mark if you fly inside China)", "You'll use your phone for everything. On domestic flights in China, power banks without the oval 3C (CCC) mark are banned, and models sold abroad usually don't have it. Never put one in checked luggage."],
+      ["copy", "A photo of your passport", "Keep it on your phone. Hotels, trains and attractions all ask for your passport."],
+      ["address", "Your hotel's address in Chinese", "Save it as a screenshot to show taxi drivers.", say("请到这个地址", "qǐng dào zhège dìzhǐ")]
+    ]},
+    { ic: "5", t: "Your first 24 hours", when: "After you land", items: [
+      ["data", "Turn on your eSIM and check your data", "Do it at the airport, before you need maps or a taxi."],
+      ["test", "Make a small test payment", "Buy a drink at the airport with Alipay to check your card works.", say("扫码", "sǎo mǎ")],
+      ["metro", "Get the metro QR code", "In Alipay, search for the transit code (乘车码) of your city and scan it at the gates.", "", "metro"],
+      ["didi", "Take your first DiDi", "Order a ride in the DiDi app or inside Alipay. Drivers often call, so a translation app helps.", "", "didi"],
+      ["register", "Staying with friends? Register within 24 hours", "Hotels register you automatically. In a private home, you or your host must register at the local police station within 24 hours.", "", "registration"],
+      ["eat", "Order your first meal by scanning", "Many restaurants have you scan a QR code on the table to see the menu and order.", say("我不吃辣", "wǒ bù chī là"), "food"]
+    ]}
+  ];
+  var APPS = [
+    ["a-alipay", "Alipay", "支付宝", "Pay for almost anything, plus taxis and metro codes."],
+    ["a-wechat", "WeChat", "微信", "Messages, WeChat Pay and mini-programs."],
+    ["a-amap", "Amap", "高德地图", "The best maps in China, with an English mode. Google Maps is unreliable there."],
+    ["a-didi", "DiDi", "滴滴出行", "China's Uber, in English."],
+    ["a-trip", "Trip.com", "携程", "Hotels, flights and train tickets in English."],
+    ["a-12306", "Railway 12306", "铁路12306", "The official app for train tickets."],
+    ["a-dianping", "Dianping", "大众点评", "Restaurant reviews and photos of the dishes."],
+    ["a-translate", "A translation app", "翻译", "One that works offline and translates photos of menus."],
+    ["a-mz", "Mandarin Zest", "中文皮", "Learn the phrases before you go, with flashcards and audio.", true]
+  ];
+  var PHRASES = [
+    ["你好", "nǐ hǎo", "Hello"], ["谢谢", "xièxie", "Thank you"], ["多少钱？", "duōshao qián?", "How much is it?"],
+    ["可以用支付宝吗？", "kěyǐ yòng Zhīfùbǎo ma?", "Can I pay with Alipay?"], ["请到这个地址", "qǐng dào zhège dìzhǐ", "Please take me to this address"],
+    ["我不吃辣", "wǒ bù chī là", "I don't eat spicy food"], ["洗手间在哪里？", "xǐshǒujiān zài nǎlǐ?", "Where's the toilet?"],
+    ["我听不懂", "wǒ tīng bu dǒng", "I don't understand"], ["请慢一点说", "qǐng màn yìdiǎn shuō", "Please speak more slowly"]
+  ];
+
+  var GLIST = [["pay","Alipay and WeChat Pay","Pay by phone with your own bank card"],["internet","eSIM and VPN","Keep WhatsApp, Google and Instagram working"],["arrival","Online arrival card","Skip the paper form at the airport"],["trains","High-speed trains","Book on 12306 and board with your passport"],["didi","DiDi rides","China's Uber, without speaking Chinese"],["metro","Metro QR code","Scan your phone at the gates"],["attractions","Booking attractions","Real-name tickets, passports and sell-outs"],["food","Ordering by QR code","Scan, pick and pay at the table"],["registration","Registering your stay","The 24-hour rule for private homes"]];
+  $("ggrid").innerHTML = GLIST.map(function (g, i) { return '<a href="guides/' + g[0] + '.html" target="_blank" rel="noopener"><span class="gn">' + (i + 1) + '</span><b>' + g[1] + '</b><span>' + g[2] + '</span></a>'; }).join("");
+  var KEY = "mz-chinacheck", done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+
+  function check(id, cls) { return '<input type="checkbox" id="c-' + id + '"' + (done[id] ? " checked" : "") + '><label class="box" for="c-' + id + '" aria-hidden="true"></label>'; }
+  var html = "";
+  PHASES.forEach(function (p, i) {
+    html += '<div' + (i ? ' style="margin-top:24px"' : "") + '><div class="phase-h"><div class="ic">' + p.ic + '</div><div><h2>' + p.t + '</h2><div class="when">' + p.when + '</div></div><div class="cnt" data-phase="' + i + '"></div></div>';
+    p.items.forEach(function (it) {
+      html += '<div class="item' + (done[it[0]] ? " done" : "") + '" data-id="' + it[0] + '" data-phase="' + i + '">' + check(it[0]) +
+        '<div><label class="t" for="c-' + it[0] + '">' + it[1] + '</label><p class="d">' + it[2] + '</p>' + (it[3] ? '<div class="tags">' + it[3] + '</div>' : "") + (it[4] ? '<a class="glink" href="guides/' + it[4] + '.html" target="_blank" rel="noopener">Step-by-step guide →</a>' : "") + '</div></div>';
+    });
+    html += "</div>";
+    if (i === 1) {
+      html += '<div style="margin-top:24px"><div class="phase-h"><div class="ic">3</div><div><h2>Apps to install</h2><div class="when">Before you fly: some need a text message to your home number</div></div><div class="cnt" data-phase="apps"></div></div><div class="apps">';
+      APPS.forEach(function (a) {
+        html += '<div class="app' + (a[4] ? " mz" : "") + (done[a[0]] ? " done" : "") + '" data-id="' + a[0] + '" data-phase="apps">' + check(a[0]) +
+          '<div><label class="t" for="c-' + a[0] + '">' + a[1] + '<span class="zh">' + a[2] + '</span></label><p class="d">' + a[3] + (a[4] ? ' <a href="https://app.mandarinzest.com/" target="_blank" rel="noopener"><b>Try it free ↗</b></a>' : "") + '</p></div></div>';
+      });
+      html += "</div></div>";
+    }
+  });
+  $("phases").innerHTML = html;
+  $("phr").innerHTML = PHRASES.map(function (p) { return '<button type="button" class="say" data-say="' + p[0] + '"><span class="pl"></span><span class="txt"><span><span class="zh">' + p[0] + '</span> <span class="py">' + p[1] + '</span></span><span class="en">' + p[2] + '</span></span></button>'; }).join("");
+
+  function update() {
+    var rows = document.querySelectorAll("[data-id]"), n = 0, by = {};
+    rows.forEach(function (r) { var ok = !!done[r.dataset.id]; r.classList.toggle("done", ok); n += ok; var ph = r.dataset.phase; by[ph] = by[ph] || [0, 0]; by[ph][1]++; by[ph][0] += ok; });
+    document.querySelectorAll(".cnt").forEach(function (c) { var b = by[c.dataset.phase] || [0, 0]; c.textContent = b[0] + " / " + b[1]; });
+    $("done").textContent = n; $("total").textContent = rows.length; $("bar").style.width = (rows.length ? n / rows.length * 100 : 0) + "%";
+    $("msg").textContent = n === rows.length ? "一路平安！ Have a great trip." : n > rows.length / 2 ? "Nearly there." : n ? "Good start." : "Let's get you ready.";
+  }
+  document.addEventListener("change", function (e) { if (e.target.matches('input[type="checkbox"]')) { done[e.target.id.slice(2)] = e.target.checked; if (!e.target.checked) delete done[e.target.id.slice(2)]; save(); update(); } });
+  $("reset").addEventListener("click", function () { done = {}; save(); document.querySelectorAll('input[type="checkbox"]').forEach(function (c) { c.checked = false; }); update(); });
+
+  // audio: the device's Chinese voice
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-say]"); if (!b || !window.speechSynthesis) return;
+    var u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = "zh-CN"; u.rate = 0.85;
+    var v = speechSynthesis.getVoices().filter(function (x) { return /^zh[-_]CN/i.test(x.lang); })[0]; if (v) u.voice = v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  });
+
+  var V = {
+    free: ["No visa needed for up to 30 days", "Your passport is on China's visa-free list until 31 December 2028. You can stay up to 30 days per trip for tourism, business or family visits.", ""],
+    mutual: ["No visa needed for up to 30 days", "Singapore and China have a mutual visa exemption: up to 30 days per trip.", ""],
+    transit: ["You need a visa, unless you're in transit", "US citizens need a visa for a normal trip. If you fly on to a third country, you can use the 240-hour (10-day) visa-free transit with a confirmed onward ticket.", "warn"],
+    other: ["Check with the Chinese embassy", "Rules depend on your passport. China has a 30-day visa-free list, a 240-hour transit policy for 57 countries, and a separate visa-free policy for Hainan.", "warn"]
+  };
+  $("pp").addEventListener("change", function () {
+    var v = V[this.value]; if (!v) return;
+    $("verdict").className = "verdict " + v[2];
+    $("verdict").innerHTML = "<b>" + v[0] + "</b><p>" + v[1] + "</p>";
+    if (this.value === "free" || this.value === "mutual") { done.visa = true; save(); $("c-visa").checked = true; update(); }
+  });
+
+  // PDF for an email (same Start Here sheet as the free PDFs)
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbwPWbx4dg8r7HWMa_uMV-2ZH6Xis7VnzEWvUgVc8G3AUzY4lnrtaooCZGgsDrwHZ9VMYg/exec";
+  var PDF = "../downloads/guides/China-Travel-Checklist-Mandarin-Zest.pdf";
+  function pdfDone() { $("pdfform").outerHTML = '<a class="btn" href="' + PDF + '" target="_blank" rel="noopener">Download the PDF ↓</a>'; $("pdferr").textContent = ""; }
+  try { if (localStorage.getItem("mz-free-pdf-china-checklist") === "1") pdfDone(); } catch (e) {}
+  if ($("pdfform")) $("pdfform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("pdfemail").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("pdferr").textContent = "Please enter a valid email."; return; }
+    if (!$("website").value) {
+      fetch(SHEET_URL, { method:"POST", mode:"no-cors", keepalive:true, headers:{ "Content-Type":"text/plain;charset=utf-8" },
+        body: JSON.stringify({ email: email, source: "free-pdf | china-checklist", timestamp: new Date().toISOString() }) }).catch(function () {});
+      lead("china-checklist pdf");
+    }
+    try { localStorage.setItem("mz-free-pdf-china-checklist", "1"); } catch (e2) {}
+    pdfDone();
+  });
+  document.querySelectorAll('a[href^="https://app.mandarinzest.com"]').forEach(function (a) { a.addEventListener("click", function () { lead("china-checklist app"); }); });
+  function lead(src) { try { window.top.postMessage({ mz:"track", event:"Lead", ga:{ event:"generate_lead", params:{ lead_source:src } } }, "*"); } catch (e) {} }
+
+  update();
+  function report() { try { parent.postMessage({ mz:"height", h:Math.ceil(document.documentElement.scrollHeight + 4) }, "*"); } catch (e) {} }
+  if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
+})();
+</script>
+</body>
+</html>
