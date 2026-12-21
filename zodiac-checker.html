@@ -6,7 +6,7 @@
 <title>What's your Chinese zodiac animal? · Mandarin Zest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&family=Noto+Sans+SC:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&family=Noto+Sans+SC:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Yuji+Syuku&family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
 <style>
 /* ═══ Chinese zodiac checker page (mandarinzest.com/your-zodiac-sign) ═══
    Birthday → animal (exact Chinese New Year dates 1900–2099), birth chart card in two looks
@@ -104,7 +104,7 @@ h2 { font-size: clamp(30px, 4vw, 40px); }
       font-family: 'EB Garamond', serif; color: #1a1a1a; }
 .ci .paper { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .35; pointer-events: none; }
 .ci > *:not(.paper) { position: relative; }
-.ci .brush { font-family: 'Yuji Syuku', serif; font-weight: 400; }
+.ci .brush { font-family: 'Yuji Syuku', 'LXGW WenKai TC', serif; font-weight: 400; }
 .ci-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .ci-head img { height: 28px; width: auto; filter: brightness(0); }
 .ci-head span { white-space: nowrap; font-size: 15px; font-weight: 700; letter-spacing: .22em; }
@@ -369,7 +369,7 @@ var A = [
  {k:"horse",en:"Horse",zh:"马",tc:"馬",py:"mǎ",traits:["Energetic","Independent","Outgoing"],nums:"2 · 3 · 7",col:[["Yellow","#f2c230"],["Green","#3d9a3d"]],best:["goat","tiger","dog"],clash:"rat",fixed:1,hours:"11 am – 1 pm",post:"year-of-the-horse-%E9%A9%AC-119"},
  {k:"goat",en:"Goat",zh:"羊",tc:"羊",py:"yáng",traits:["Gentle","Creative","Kind"],nums:"2 · 7",col:[["Brown","#8a5a2b"],["Red","#d43a2f"],["Purple","#8a4fbf"]],best:["horse","rabbit","pig"],clash:"ox",fixed:2,hours:"1 pm – 3 pm",post:"year-of-the-goat-%E7%BE%8A-120"},
  {k:"monkey",en:"Monkey",zh:"猴",tc:"猴",py:"hóu",traits:["Witty","Curious","Inventive"],nums:"4 · 9",col:[["White","#ffffff"],["Blue","#3d6fd1"],["Gold","#d4a017"]],best:["snake","rat","dragon"],clash:"tiger",fixed:3,hours:"3 pm – 5 pm",post:"year-of-the-monkey-%E7%8C%B4-121"},
- {k:"rooster",en:"Rooster",zh:"鸡",tc:"鷄",py:"jī",traits:["Confident","Honest","Organised"],nums:"5 · 7 · 8",col:[["Gold","#d4a017"],["Brown","#8a5a2b"],["Yellow","#f2c230"]],best:["dragon","ox","snake"],clash:"rabbit",fixed:3,hours:"5 pm – 7 pm",post:"year-of-the-rooster-%E9%B8%A1-122"},
+ {k:"rooster",en:"Rooster",zh:"鸡",tc:"雞",py:"jī",traits:["Confident","Honest","Organised"],nums:"5 · 7 · 8",col:[["Gold","#d4a017"],["Brown","#8a5a2b"],["Yellow","#f2c230"]],best:["dragon","ox","snake"],clash:"rabbit",fixed:3,hours:"5 pm – 7 pm",post:"year-of-the-rooster-%E9%B8%A1-122"},
  {k:"dog",en:"Dog",zh:"狗",tc:"狗",py:"gǒu",traits:["Loyal","Fair","Protective"],nums:"3 · 4 · 9",col:[["Red","#d43a2f"],["Green","#3d9a3d"],["Purple","#8a4fbf"]],best:["rabbit","tiger","horse"],clash:"dragon",fixed:2,hours:"7 pm – 9 pm",post:"year-of-the-dog-%E7%8B%97-123"},
  {k:"pig",en:"Pig",zh:"猪",tc:"豬",py:"zhū",traits:["Generous","Sincere","Easygoing"],nums:"2 · 5 · 8",col:[["Yellow","#f2c230"],["Grey","#9a9a9a"],["Brown","#8a5a2b"]],best:["tiger","rabbit","goat"],clash:"snake",fixed:4,hours:"9 pm – 11 pm",post:"year-of-the-pig-%E7%8C%AA-124"}
 ];
@@ -418,7 +418,7 @@ function cardZest(r) {
     '<div class="cz-top"><div class="cz-head"><img src="zodiac/logo-color.png" alt="Mandarin Zest"><span>MY CHINESE ZODIAC</span></div>' +
     '<div class="cz-hero"><img src="' + imgLg(a.k) + '" alt="' + a.en + ' illustration"><div class="cz-id">' +
     '<p class="born">Born ' + r.born + '</p><p class="name">' + a.en + '</p>' +
-    '<p class="chars"><span class="zh">' + a.zh + '</span> <strong>' + a.py + '</strong>' + (a.tc !== a.zh ? ' <span class="muted">· <span class="zh" style="font-size:20px;vertical-align:0">' + a.tc.replace("鷄", "雞") + '</span></span>' : '') + '</p>' +
+    '<p class="chars"><span class="zh">' + a.zh + '</span> <strong>' + a.py + '</strong>' + (a.tc !== a.zh ? ' <span class="muted">· <span class="zh" style="font-size:20px;vertical-align:0">' + a.tc + '</span></span>' : '') + '</p>' +
     '<span class="pill">' + r.el[0] + ' ' + a.en + ' · <span class="zh">' + r.pillar + '</span> ' + r.pillarPy + '</span></div></div></div>' +
     '<div class="cz-body"><div class="cz-grid">' +
     '<div class="cell"><p class="k">Zodiac year</p><p class="v">' + r.start + ' – ' + r.end + '</p></div>' +
@@ -584,7 +584,7 @@ function fontsFor(r) {
     document.fonts.load('800 40px "Baloo 2"'), document.fonts.load('800 20px "Nunito Sans"'), document.fonts.load('700 20px "Nunito Sans"'),
     document.fonts.load('400 20px "Nunito Sans"'), document.fonts.load('700 30px "Noto Sans SC"', chars),
     document.fonts.load('700 30px "EB Garamond"'), document.fonts.load('600 30px "EB Garamond"'), document.fonts.load('500 30px "EB Garamond"'), document.fonts.load('italic 400 30px "EB Garamond"'),
-    document.fonts.load('400 60px "Yuji Syuku"', chars)
+    document.fonts.load('400 60px "Yuji Syuku", "LXGW WenKai TC"', chars)
   ]).catch(function () {});
 }
 function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
@@ -623,7 +623,7 @@ function drawZest(c, r, I) {
   var tx = L + 360;
   txt(c, "Born " + r.born, tx, Y + 196, "400 24px " + NS, G2);
   txt(c, a.en, tx, Y + 292, "800 104px " + BA, G);
-  runs(c, [[a.zh + " ", "700 62px " + SC, G], [a.py, "800 34px " + NS, G], [a.tc !== a.zh ? "  · " + a.tc.replace("鷄", "雞") : "", "700 30px " + SC, G3]], tx, Y + 364);
+  runs(c, [[a.zh + " ", "700 62px " + SC, G], [a.py, "800 34px " + NS, G], [a.tc !== a.zh ? "  · " + a.tc : "", "700 30px " + SC, G3]], tx, Y + 364);
   c.font = "800 26px " + NS; var pillTxt1 = r.el[0] + " " + a.en + " · ", pillW = c.measureText(pillTxt1).width; c.font = "700 26px " + SC; pillW += c.measureText(r.pillar).width; c.font = "800 26px " + NS; pillW += c.measureText(" " + r.pillarPy).width;
   c.fillStyle = G; rr(c, tx, Y + 388, pillW + 40, 52, 26); c.fill();
   runs(c, [[pillTxt1, "800 26px " + NS, "#fffaf6"], [r.pillar, "700 26px " + SC, "#fffaf6"], [" " + r.pillarPy, "800 26px " + NS, "#fffaf6"]], tx + 20, Y + 424);
@@ -691,7 +691,7 @@ function blackLogo(im) { // the white outline logo turned black
 }
 function drawInk(c, r, I) {
   var a = r.a, W = 1080, H = 1350, K = "#1a1a1a";
-  var CG = '"EB Garamond", serif', YS = '"Yuji Syuku", serif';
+  var CG = '"EB Garamond", serif', YS = '"Yuji Syuku", "LXGW WenKai TC", serif';
   c.fillStyle = "#e9e5dc"; c.fillRect(0, 0, W, H);
   var X = 44, Y = 44, CW = W - 88, CH = H - 88;
   c.fillStyle = "#f6f2e9"; c.fillRect(X, Y, CW, CH);

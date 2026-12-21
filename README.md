@@ -411,8 +411,7 @@ Widgets post `{mz:"track", ga:{event, params}}` to the Odoo page; the listener i
 - `zodiac-checker.html`: the Chinese zodiac page (mandarinzest.com/your-zodiac-sign). Birthday → animal using the exact
   Chinese New Year date (table CNY, 1900–2099) → birth chart card (year pillar 干支, yin/yang, year element and the animal's
   own element, hours, lucky numbers and colours, best matches, clash, traits, next 本命年). Two card looks, chosen by the
-  visitor: Mandarin Zest and Ink & brush (traditional characters in the Yuji Syuku brush font; 雞 is written 鷄 because the
-  font has no 雞). "Read about the X ↗" (blog post) and Download PNG (1080×1350, drawn on a canvas with the logo). The "this year / next up" band, race-order grid tags and FAQ
+  visitor: Mandarin Zest and Ink & brush (traditional characters in the Yuji Syuku brush font; the font has no 雞, so that one character falls back to LXGW WenKai TC; Taiwan standard 雞, never 鷄). "Read about the X ↗" (blog post) and Download PNG (1080×1350, drawn on a canvas with the logo). The "this year / next up" band, race-order grid tags and FAQ
   answers follow today's date, so they change by themselves at every Chinese New Year. 12 animals in race order link to the
   blog posts (BLOG + post in the A list). Free PDF `downloads/zodiac/` for an email (Start Here sheet, source
   `free-pdf | zodiac | <animal>`), Club trial, FAQ. Pictures: `zodiac/` (grid, 200px), `zodiac/lg/` (card,
