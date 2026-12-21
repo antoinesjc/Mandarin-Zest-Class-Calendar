@@ -944,30 +944,6 @@
    "trial": true
   },
   {
-   "date": "2027-01-03",
-   "title": "Natural Chinese Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "2pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "8am ET"
-    }
-   ],
-   "start": "2027-01-03T13:00:00Z",
-   "end": "2027-01-03T14:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
-   "trial": true
-  },
-  {
    "date": "2027-01-04",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
@@ -1016,6 +992,32 @@
    "topic": "Level: Beginner, Intermediate",
    "host": "Gabrielle",
    "trial": true
+  },
+  {
+   "date": "2027-01-09",
+   "title": "Taiwanese Mandarin Conversation",
+   "level": "Beginner",
+   "cats": [
+    "conversation",
+    "listening",
+    "vocabulary"
+   ],
+   "times": [
+    {
+     "flag": "eu",
+     "time": "4pm CET"
+    },
+    {
+     "flag": "us",
+     "time": "10am ET"
+    }
+   ],
+   "start": "2027-01-09T15:00:00Z",
+   "end": "2027-01-09T16:00:00Z",
+   "cat": "conversation",
+   "host": "Vanessa",
+   "trial": true,
+   "topic": ""
   },
   {
    "date": "2027-01-11",
@@ -1068,28 +1070,30 @@
    "trial": true
   },
   {
-   "date": "2027-01-17",
-   "title": "Natural Chinese Practice",
+   "date": "2027-01-16",
+   "title": "Taiwanese Mandarin Conversation",
    "level": "Beginner",
    "cats": [
-    "conversation"
+    "conversation",
+    "listening",
+    "vocabulary"
    ],
    "times": [
     {
      "flag": "eu",
-     "time": "2pm CET"
+     "time": "4pm CET"
     },
     {
      "flag": "us",
-     "time": "8am ET"
+     "time": "10am ET"
     }
    ],
-   "start": "2027-01-17T13:00:00Z",
-   "end": "2027-01-17T14:00:00Z",
+   "start": "2027-01-16T15:00:00Z",
+   "end": "2027-01-16T16:00:00Z",
    "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
-   "trial": true
+   "host": "Vanessa",
+   "trial": true,
+   "topic": ""
   },
   {
    "date": "2027-01-18",
@@ -1142,6 +1146,32 @@
    "trial": true
   },
   {
+   "date": "2027-01-23",
+   "title": "Taiwanese Mandarin Conversation",
+   "level": "Beginner",
+   "cats": [
+    "conversation",
+    "listening",
+    "vocabulary"
+   ],
+   "times": [
+    {
+     "flag": "eu",
+     "time": "4pm CET"
+    },
+    {
+     "flag": "us",
+     "time": "10am ET"
+    }
+   ],
+   "start": "2027-01-23T15:00:00Z",
+   "end": "2027-01-23T16:00:00Z",
+   "cat": "conversation",
+   "host": "Vanessa",
+   "trial": true,
+   "topic": ""
+  },
+  {
    "date": "2027-01-25",
    "title": "HSK Review + Listening Practice",
    "level": "Beginner",
@@ -1189,30 +1219,6 @@
    "cat": "vocabulary",
    "topic": "Level: Beginner, Intermediate",
    "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-01-31",
-   "title": "Natural Chinese Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "2pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "8am ET"
-    }
-   ],
-   "start": "2027-01-31T13:00:00Z",
-   "end": "2027-01-31T14:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
    "trial": true
   },
   {
@@ -1316,30 +1322,6 @@
    "trial": true
   },
   {
-   "date": "2027-02-14",
-   "title": "Natural Chinese Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "2pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "8am ET"
-    }
-   ],
-   "start": "2027-02-14T13:00:00Z",
-   "end": "2027-02-14T14:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
-   "trial": true
-  },
-  {
    "date": "2027-02-15",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
@@ -1437,30 +1419,6 @@
    "cat": "vocabulary",
    "topic": "Level: Beginner, Intermediate",
    "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-02-28",
-   "title": "Natural Chinese Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "2pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "8am ET"
-    }
-   ],
-   "start": "2027-02-28T13:00:00Z",
-   "end": "2027-02-28T14:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
    "trial": true
   },
   {
@@ -1564,30 +1522,6 @@
    "trial": true
   },
   {
-   "date": "2027-03-14",
-   "title": "Natural Chinese Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "2pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "9am ET"
-    }
-   ],
-   "start": "2027-03-14T13:00:00Z",
-   "end": "2027-03-14T14:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
-   "trial": true
-  },
-  {
    "date": "2027-03-15",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
@@ -1688,30 +1622,6 @@
    "trial": true
   },
   {
-   "date": "2027-03-28",
-   "title": "Natural Chinese Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "3pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "9am ET"
-    }
-   ],
-   "start": "2027-03-28T13:00:00Z",
-   "end": "2027-03-28T14:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
-   "trial": true
-  },
-  {
    "date": "2027-03-29",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
@@ -1809,30 +1719,6 @@
    "cat": "vocabulary",
    "topic": "Level: Beginner, Intermediate",
    "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-04-11",
-   "title": "Natural Chinese Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "3pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "9am ET"
-    }
-   ],
-   "start": "2027-04-11T13:00:00Z",
-   "end": "2027-04-11T14:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
    "trial": true
   },
   {
@@ -1960,30 +1846,6 @@
    "trial": true
   },
   {
-   "date": "2027-04-25",
-   "title": "Natural Chinese Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "3pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "9am ET"
-    }
-   ],
-   "start": "2027-04-25T13:00:00Z",
-   "end": "2027-04-25T14:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
-   "trial": true
-  },
-  {
    "date": "2027-04-26",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
@@ -2105,30 +1967,6 @@
    "cat": "vocabulary",
    "topic": "Level: Beginner, Intermediate",
    "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-05-09",
-   "title": "Natural Chinese Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "3pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "9am ET"
-    }
-   ],
-   "start": "2027-05-09T13:00:00Z",
-   "end": "2027-05-09T14:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
    "trial": true
   },
   {
@@ -2256,30 +2094,6 @@
    "trial": true
   },
   {
-   "date": "2027-05-23",
-   "title": "Natural Chinese Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "3pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "9am ET"
-    }
-   ],
-   "start": "2027-05-23T13:00:00Z",
-   "end": "2027-05-23T14:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
-   "trial": true
-  },
-  {
    "date": "2027-05-24",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
@@ -2404,30 +2218,6 @@
    "trial": true
   },
   {
-   "date": "2027-06-06",
-   "title": "Natural Chinese Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "3pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "9am ET"
-    }
-   ],
-   "start": "2027-06-06T13:00:00Z",
-   "end": "2027-06-06T14:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
-   "trial": true
-  },
-  {
    "date": "2027-06-07",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
@@ -2549,30 +2339,6 @@
    "cat": "vocabulary",
    "topic": "Level: Beginner, Intermediate",
    "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-06-20",
-   "title": "Natural Chinese Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "3pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "9am ET"
-    }
-   ],
-   "start": "2027-06-20T13:00:00Z",
-   "end": "2027-06-20T14:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
    "trial": true
   },
   {
