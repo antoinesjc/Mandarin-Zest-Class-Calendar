@@ -144,12 +144,12 @@
         '<div class="c"><span style="font-size:10.5px;font-weight:800;color:#b4512a">CONVERSATION · BEGINNER</span><b>Conversation Practice</b><span style="font-size:11px;color:#5c4f47">with Xiaojing</span><span class="pill" style="background:#1b6f1b;color:#fff;margin-top:3px">I\'m in ✓</span></div>' +
         '<div class="c"><span style="font-size:10.5px;font-weight:800;color:#3f63a3">LISTENING · BEGINNER</span><b>HSK Review + Listening</b><span style="font-size:11px;color:#5c4f47">with Gabrielle</span><span class="pill" style="background:#efe8e2;margin-top:3px">I\'m in</span></div>' +
         '<div style="text-align:center;font-size:11px;color:#5c4f47">Times shown in your time zone · reminder 1 h before</div>'; } },
-    { label:"Speak", sub:"45 min live", bar:"LIVE SESSION", title:"Show up and speak",
+    { label:"Speak", sub:"50 min live", bar:"LIVE SESSION", title:"Show up and speak",
       points:["45 minutes on Google Meet, in a small group, at your level.", "A host guides the topic, but it's not a class: members do most of the talking.", "Mistakes welcome. Nobody is graded."],
       screen: function () { return '<div class="c say" style="background:#fffdf4" id="say"></div>' +
         '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:1">' +
         FRUITS.map(function (f) { return '<div class="fr">' + fruit(f.key) + '<span>' + f.who + '</span></div>'; }).join("") + '</div>' +
-        '<div style="background:#e0492b;color:#fff;border-radius:999px;padding:8px;text-align:center;font-weight:800">Live on Google Meet · 45 min</div>'; },
+        '<div style="background:#e0492b;color:#fff;border-radius:999px;padding:8px;text-align:center;font-weight:800">Live on Google Meet · 50 min</div>'; },
       start: function () {
         var k = 0, tiles = document.querySelectorAll(".fr"), say = document.getElementById("say");
         function line() {
