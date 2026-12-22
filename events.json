@@ -141,31 +141,6 @@
   },
   {
    "date": "2026-11-09",
-   "title": "Advanced Book Club",
-   "level": "Advanced",
-   "cats": [
-    "bookclub",
-    "reading"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "7pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "1pm ET"
-    }
-   ],
-   "start": "2026-11-09T18:00:00Z",
-   "end": "2026-11-09T19:00:00Z",
-   "cat": "bookclub",
-   "topic": "Practice speaking based on advanced reading content. The book club follows the weekly publication of our substack: ",
-   "host": "Dorota",
-   "trial": true
-  },
-  {
-   "date": "2026-11-09",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -871,31 +846,6 @@
   },
   {
    "date": "2026-12-28",
-   "title": "Advanced Book Club",
-   "level": "Advanced",
-   "cats": [
-    "bookclub",
-    "reading"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "7pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "1pm ET"
-    }
-   ],
-   "start": "2026-12-28T18:00:00Z",
-   "end": "2026-12-28T19:00:00Z",
-   "cat": "bookclub",
-   "topic": "Practice speaking based on advanced reading content. The book club follows the weekly publication of our substack: ",
-   "host": "Dorota",
-   "trial": true
-  },
-  {
-   "date": "2026-12-28",
    "title": "HSK Review + Listening Practice",
    "level": "Beginner",
    "cats": [
@@ -941,6 +891,31 @@
    "cat": "conversation",
    "topic": "Let's talk about Chinese food names you may or may not know!",
    "host": "Gabrielle",
+   "trial": true
+  },
+  {
+   "date": "2027-01-04",
+   "title": "Advanced Book Club",
+   "level": "Advanced",
+   "cats": [
+    "bookclub",
+    "reading"
+   ],
+   "times": [
+    {
+     "flag": "eu",
+     "time": "7pm CET"
+    },
+    {
+     "flag": "us",
+     "time": "1pm ET"
+    }
+   ],
+   "start": "2027-01-04T18:00:00Z",
+   "end": "2027-01-04T19:00:00Z",
+   "cat": "bookclub",
+   "topic": "Practice speaking based on advanced reading content. The book club follows the weekly publication of our substack: ",
+   "host": "Dorota",
    "trial": true
   },
   {
