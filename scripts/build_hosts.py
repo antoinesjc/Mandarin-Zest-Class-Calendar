@@ -20,6 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "hosts.json"
+# hosts added by hand (e.g. not yet on the Odoo Club page); the sync always keeps them
+EXTRA = ROOT / "hosts-extra.json"
 PAGE = "https://www.mandarinzest.com/mandarin-zest-club"
 SITE = "https://www.mandarinzest.com"
 
@@ -69,6 +71,9 @@ def main():
     hosts = build(page)
     if not hosts:
         sys.exit("No host cards found: hosts.json left unchanged.")
+    if EXTRA.exists():
+        for k, v in json.loads(EXTRA.read_text(encoding="utf-8")).items():
+            hosts.setdefault(k, v)
     Path(args.output).write_text(json.dumps(hosts, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Wrote {len(hosts)} hosts: {', '.join(h['name'] for h in hosts.values())}")
 
