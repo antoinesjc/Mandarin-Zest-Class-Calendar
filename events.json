@@ -1143,6 +1143,33 @@
   },
   {
    "date": "2027-01-18",
+   "title": "Advanced Book Club",
+   "level": "Advanced",
+   "cats": [
+    "conversation",
+    "culture",
+    "bookclub",
+    "reading"
+   ],
+   "times": [
+    {
+     "flag": "eu",
+     "time": "7pm CET"
+    },
+    {
+     "flag": "us",
+     "time": "1pm ET"
+    }
+   ],
+   "start": "2027-01-18T18:00:00Z",
+   "end": "2027-01-18T19:00:00Z",
+   "cat": "conversation",
+   "host": "Dorota",
+   "trial": true,
+   "topic": ""
+  },
+  {
+   "date": "2027-01-18",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -1316,6 +1343,33 @@
   },
   {
    "date": "2027-02-01",
+   "title": "Advanced Book Club",
+   "level": "Advanced",
+   "cats": [
+    "conversation",
+    "culture",
+    "bookclub",
+    "reading"
+   ],
+   "times": [
+    {
+     "flag": "eu",
+     "time": "7pm CET"
+    },
+    {
+     "flag": "us",
+     "time": "1pm ET"
+    }
+   ],
+   "start": "2027-02-01T18:00:00Z",
+   "end": "2027-02-01T19:00:00Z",
+   "cat": "conversation",
+   "host": "Dorota",
+   "trial": true,
+   "topic": ""
+  },
+  {
+   "date": "2027-02-01",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -1460,6 +1514,33 @@
    "end": "2027-02-14T14:00:00Z",
    "cat": "conversation",
    "host": "Xiaojing"
+  },
+  {
+   "date": "2027-02-15",
+   "title": "Advanced Book Club",
+   "level": "Advanced",
+   "cats": [
+    "conversation",
+    "culture",
+    "bookclub",
+    "reading"
+   ],
+   "times": [
+    {
+     "flag": "eu",
+     "time": "7pm CET"
+    },
+    {
+     "flag": "us",
+     "time": "1pm ET"
+    }
+   ],
+   "start": "2027-02-15T18:00:00Z",
+   "end": "2027-02-15T19:00:00Z",
+   "cat": "conversation",
+   "host": "Dorota",
+   "trial": true,
+   "topic": ""
   },
   {
    "date": "2027-02-15",
