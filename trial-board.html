@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
 <style>
-  /* Shows the upcoming Club sessions (every session is open for a trial unless marked #notrial
-     in Google Calendar). Each card says "one trial session per person" (checked by email).
+  /* Shows the upcoming Club sessions. Every session is open for a trial unless an admin marked it #notrial
+     (only admins can, from the app, 29 Dec 2026): those still show as "Club members only", without booking. One trial per person (checked by email).
      Shows every upcoming trial session (up to 8). Two fit side by side; when there
      are more, visitors swipe or use the arrows. Optional: ?count=2 to limit. Use a 340px frame. */
   :root {
@@ -75,6 +75,9 @@
   .btn.out { background: #e9e2dc; color: #8a7d74; pointer-events: none; }
   .seats.few { color: #c4521f; }
   .seats.full { color: #8a7d74; }
+  .seats.mem { color: #2b6a33; }
+  .card.members .price { font-size: 15px; color: #5f6b64; }
+  .card.members .oncetag { color: #8a7d74; }
   /* email step: label, then the email box, then Continue, always stacked full width */
   .ask { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; }
   .asklbl { font-size: 14px; font-weight: 700; color: var(--ink); }
@@ -248,9 +251,12 @@ function card(ev) {
 
   const top = el("div", "top");
   top.appendChild(whoEl(ev));
-  const left = MZ_SEATS.left(refOf(ev), TAKEN[refOf(ev)]);
-  const seats = el("span", "seats" + (left === 0 ? " full" : left <= 2 ? " few" : ""),
-    left === 0 ? "Sold out" : left === 1 ? "Last seat!" : `${left} seats left`);
+  // a session an admin closed to trial guests (#notrial) still shows, without the booking (29 Dec 2026)
+  const members = !ev.trial;
+  if (members) c.classList.add("members");
+  const left = members ? -1 : MZ_SEATS.left(refOf(ev), TAKEN[refOf(ev)]);
+  const seats = el("span", "seats" + (members ? " mem" : left === 0 ? " full" : left <= 2 ? " few" : ""),
+    members ? "Club members" : left === 0 ? "Sold out" : left === 1 ? "Last seat!" : `${left} seats left`);
   top.appendChild(seats);
   c.appendChild(top);
   c.appendChild(el("h3", null, ev.title));
@@ -273,12 +279,16 @@ function card(ev) {
 
   const bottom = el("div", "bottom");
   const pr = el("div", "pricebox");
-  pr.appendChild(el("span", "price", PRICE));
-  pr.appendChild(el("span", "oncetag", "☝ One trial per person"));
+  pr.appendChild(el("span", "price", members ? "Club only" : PRICE));
+  pr.appendChild(el("span", "oncetag", members ? "Not open for trial bookings" : "☝ One trial per person"));
   bottom.appendChild(pr);
   // client_reference_id tells you in Stripe which session was booked,
   // e.g. "trial-2026-11-08-1300-utc".
-  if (left === 0) {
+  if (members) {
+    const out = el("span", "btn out", "Members only");
+    out.setAttribute("aria-disabled", "true");
+    bottom.appendChild(out);
+  } else if (left === 0) {
     const out = el("span", "btn out", "Sold out");
     out.setAttribute("aria-disabled", "true");
     bottom.appendChild(out);
@@ -376,7 +386,7 @@ function askEmail(c, bottom, ev) {
 const MAX_MONTHS = 2;
 function upcoming(events) {
   const now = new Date(), until = new Date(now); until.setMonth(until.getMonth() + MAX_MONTHS);
-  return events.filter(ev => { const t = new Date(ev.start || ev.date + "T23:59:00"); return ev.trial && t > now && t <= until; })
+  return events.filter(ev => { const t = new Date(ev.start || ev.date + "T23:59:00"); return t > now && t <= until; })
     .sort((a, b) => new Date(a.start || a.date) - new Date(b.start || b.date));
 }
 function levelOk(ev) {
