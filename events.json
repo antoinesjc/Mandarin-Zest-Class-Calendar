@@ -71,31 +71,6 @@
    "trial": true
   },
   {
-   "date": "2026-11-05",
-   "title": "Supermarket",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
-   "start": "2026-11-05T22:00:00Z",
-   "end": "2026-11-05T23:00:00Z",
-   "cat": "conversation",
-   "topic": "What Can Be Found in a Supermarket?",
-   "about": "Learn about common items in a supermarket and what items our members like to buy",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
    "date": "2026-11-07",
    "title": "Taiwanese Mandarin Conversation",
    "level": "Intermediate",
@@ -161,32 +136,6 @@
    "end": "2026-11-09T23:00:00Z",
    "cat": "reading",
    "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2026-11-12",
-   "title": "School Subjects",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation",
-    "listening"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
-   "start": "2026-11-12T22:00:00Z",
-   "end": "2026-11-12T23:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Learn vocab about general school subjects and some common university majors",
    "host": "Gabrielle",
    "trial": true
   },
@@ -281,32 +230,6 @@
    "end": "2026-11-16T23:00:00Z",
    "cat": "listening",
    "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2026-11-19",
-   "title": "Chinese Video Comprehension Practice",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation",
-    "listening"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
-   "start": "2026-11-19T22:00:00Z",
-   "end": "2026-11-19T23:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Watch a few short videos (first with only Chinese subtitles) and then discuss the topic of the video (then watch again with English subtitles)",
    "host": "Gabrielle",
    "trial": true
   },
@@ -471,31 +394,6 @@
    "end": "2026-11-30T23:00:00Z",
    "cat": "listening",
    "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2026-12-03",
-   "title": "Winter Activities",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
-   "start": "2026-12-03T22:00:00Z",
-   "end": "2026-12-03T23:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Learn vocab related to fun things to do in the winter",
    "host": "Gabrielle",
    "trial": true
   },
@@ -702,31 +600,6 @@
    "end": "2026-12-14T23:00:00Z",
    "cat": "listening",
    "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2026-12-17",
-   "title": "Make a Story",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
-   "start": "2026-12-17T22:00:00Z",
-   "end": "2026-12-17T23:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Learn how to describe how a food looks, tastes, and smells",
    "host": "Gabrielle",
    "trial": true
   },
@@ -945,7 +818,32 @@
    "trial": true
   },
   {
-   "date": "2027-01-04",
+   "date": "2027-01-06",
+   "title": "first class to know each other",
+   "level": "Beginner",
+   "cats": [
+    "conversation",
+    "characters"
+   ],
+   "times": [
+    {
+     "flag": "eu",
+     "time": "8pm CET"
+    },
+    {
+     "flag": "us",
+     "time": "2pm ET"
+    }
+   ],
+   "start": "2027-01-06T19:00:00Z",
+   "end": "2027-01-06T20:00:00Z",
+   "cat": "conversation",
+   "host": "Xiaolin",
+   "trial": true,
+   "topic": ""
+  },
+  {
+   "date": "2027-01-07",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -962,35 +860,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-01-04T22:00:00Z",
-   "end": "2027-01-04T23:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-01-07",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-01-07T22:00:00Z",
    "end": "2027-01-07T23:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
    "host": "Gabrielle",
    "trial": true
   },
@@ -1046,7 +919,7 @@
    "topic": ""
   },
   {
-   "date": "2027-01-11",
+   "date": "2027-01-14",
    "title": "HSK Review + Listening Practice",
    "level": "Beginner",
    "cats": [
@@ -1063,35 +936,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-01-11T22:00:00Z",
-   "end": "2027-01-11T23:00:00Z",
-   "cat": "listening",
-   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-01-14",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-01-14T22:00:00Z",
    "end": "2027-01-14T23:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "listening",
+   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
    "host": "Gabrielle",
    "trial": true
   },
@@ -1175,7 +1023,7 @@
    "topic": ""
   },
   {
-   "date": "2027-01-18",
+   "date": "2027-01-21",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -1192,35 +1040,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-01-18T22:00:00Z",
-   "end": "2027-01-18T23:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-01-21",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-01-21T22:00:00Z",
    "end": "2027-01-21T23:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
    "host": "Gabrielle",
    "trial": true
   },
@@ -1276,7 +1099,7 @@
    "topic": ""
   },
   {
-   "date": "2027-01-25",
+   "date": "2027-01-28",
    "title": "HSK Review + Listening Practice",
    "level": "Beginner",
    "cats": [
@@ -1293,35 +1116,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-01-25T22:00:00Z",
-   "end": "2027-01-25T23:00:00Z",
-   "cat": "listening",
-   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-01-28",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-01-28T22:00:00Z",
    "end": "2027-01-28T23:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "listening",
+   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
    "host": "Gabrielle",
    "trial": true
   },
@@ -1379,7 +1177,7 @@
    "topic": ""
   },
   {
-   "date": "2027-02-01",
+   "date": "2027-02-04",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -1396,35 +1194,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-02-01T22:00:00Z",
-   "end": "2027-02-01T23:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-02-04",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-02-04T22:00:00Z",
    "end": "2027-02-04T23:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
    "host": "Gabrielle",
    "trial": true
   },
@@ -1454,7 +1227,7 @@
    "topic": ""
   },
   {
-   "date": "2027-02-08",
+   "date": "2027-02-11",
    "title": "HSK Review + Listening Practice",
    "level": "Beginner",
    "cats": [
@@ -1471,35 +1244,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-02-08T22:00:00Z",
-   "end": "2027-02-08T23:00:00Z",
-   "cat": "listening",
-   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-02-11",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-02-11T22:00:00Z",
    "end": "2027-02-11T23:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "listening",
+   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
    "host": "Gabrielle",
    "trial": true
   },
@@ -1557,7 +1305,7 @@
    "topic": ""
   },
   {
-   "date": "2027-02-15",
+   "date": "2027-02-18",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -1574,35 +1322,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-02-15T22:00:00Z",
-   "end": "2027-02-15T23:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-02-18",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-02-18T22:00:00Z",
    "end": "2027-02-18T23:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
    "host": "Gabrielle",
    "trial": true
   },
@@ -1632,7 +1355,7 @@
    "topic": ""
   },
   {
-   "date": "2027-02-22",
+   "date": "2027-02-25",
    "title": "HSK Review + Listening Practice",
    "level": "Beginner",
    "cats": [
@@ -1649,35 +1372,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-02-22T22:00:00Z",
-   "end": "2027-02-22T23:00:00Z",
-   "cat": "listening",
-   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-02-25",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-02-25T22:00:00Z",
    "end": "2027-02-25T23:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "listening",
+   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
    "host": "Gabrielle",
    "trial": true
   },
@@ -1708,7 +1406,7 @@
    "topic": ""
   },
   {
-   "date": "2027-03-01",
+   "date": "2027-03-04",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -1725,35 +1423,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-03-01T22:00:00Z",
-   "end": "2027-03-01T23:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-03-04",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-03-04T22:00:00Z",
    "end": "2027-03-04T23:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
    "host": "Gabrielle",
    "trial": true
   },
@@ -1783,7 +1456,7 @@
    "topic": ""
   },
   {
-   "date": "2027-03-08",
+   "date": "2027-03-11",
    "title": "HSK Review + Listening Practice",
    "level": "Beginner",
    "cats": [
@@ -1800,35 +1473,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-03-08T22:00:00Z",
-   "end": "2027-03-08T23:00:00Z",
-   "cat": "listening",
-   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-03-11",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-03-11T22:00:00Z",
    "end": "2027-03-11T23:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "listening",
+   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
    "host": "Gabrielle",
    "trial": true
   },
@@ -1859,7 +1507,7 @@
    "topic": ""
   },
   {
-   "date": "2027-03-15",
+   "date": "2027-03-18",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -1876,35 +1524,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-03-15T21:00:00Z",
-   "end": "2027-03-15T22:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-03-18",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "10pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-03-18T21:00:00Z",
    "end": "2027-03-18T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
    "host": "Gabrielle",
    "trial": true
   },
@@ -1934,7 +1557,7 @@
    "topic": ""
   },
   {
-   "date": "2027-03-22",
+   "date": "2027-03-25",
    "title": "HSK Review + Listening Practice",
    "level": "Beginner",
    "cats": [
@@ -1951,35 +1574,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-03-22T21:00:00Z",
-   "end": "2027-03-22T22:00:00Z",
-   "cat": "listening",
-   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-03-25",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "10pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-03-25T21:00:00Z",
    "end": "2027-03-25T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "listening",
+   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
    "host": "Gabrielle",
    "trial": true
   },
@@ -2010,7 +1608,7 @@
    "topic": ""
   },
   {
-   "date": "2027-03-29",
+   "date": "2027-04-01",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -2027,35 +1625,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-03-29T21:00:00Z",
-   "end": "2027-03-29T22:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-04-01",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-04-01T21:00:00Z",
    "end": "2027-04-01T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
    "host": "Gabrielle",
    "trial": true
   },
@@ -2085,7 +1658,7 @@
    "topic": ""
   },
   {
-   "date": "2027-04-05",
+   "date": "2027-04-08",
    "title": "HSK Review + Listening Practice",
    "level": "Beginner",
    "cats": [
@@ -2102,35 +1675,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-04-05T21:00:00Z",
-   "end": "2027-04-05T22:00:00Z",
-   "cat": "listening",
-   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-04-08",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-04-08T21:00:00Z",
    "end": "2027-04-08T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "listening",
+   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
    "host": "Gabrielle",
    "trial": true
   },
@@ -2161,7 +1709,7 @@
    "topic": ""
   },
   {
-   "date": "2027-04-12",
+   "date": "2027-04-15",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -2178,35 +1726,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-04-12T21:00:00Z",
-   "end": "2027-04-12T22:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-04-15",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-04-15T21:00:00Z",
    "end": "2027-04-15T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
    "host": "Gabrielle",
    "trial": true
   },
@@ -2260,7 +1783,7 @@
    "trial": true
   },
   {
-   "date": "2027-04-19",
+   "date": "2027-04-22",
    "title": "HSK Review + Listening Practice",
    "level": "Beginner",
    "cats": [
@@ -2277,35 +1800,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-04-19T21:00:00Z",
-   "end": "2027-04-19T22:00:00Z",
-   "cat": "listening",
-   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-04-22",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-04-22T21:00:00Z",
    "end": "2027-04-22T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "listening",
+   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
    "host": "Gabrielle",
    "trial": true
   },
@@ -2336,7 +1834,7 @@
    "topic": ""
   },
   {
-   "date": "2027-04-26",
+   "date": "2027-04-29",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -2353,35 +1851,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-04-26T21:00:00Z",
-   "end": "2027-04-26T22:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-04-29",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-04-29T21:00:00Z",
    "end": "2027-04-29T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
    "host": "Gabrielle",
    "trial": true
   },
@@ -2435,7 +1908,7 @@
    "trial": true
   },
   {
-   "date": "2027-05-03",
+   "date": "2027-05-06",
    "title": "HSK Review + Listening Practice",
    "level": "Beginner",
    "cats": [
@@ -2452,35 +1925,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-05-03T21:00:00Z",
-   "end": "2027-05-03T22:00:00Z",
-   "cat": "listening",
-   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-05-06",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-05-06T21:00:00Z",
    "end": "2027-05-06T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "listening",
+   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
    "host": "Gabrielle",
    "trial": true
   },
@@ -2511,7 +1959,7 @@
    "topic": ""
   },
   {
-   "date": "2027-05-10",
+   "date": "2027-05-13",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -2528,35 +1976,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-05-10T21:00:00Z",
-   "end": "2027-05-10T22:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-05-13",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-05-13T21:00:00Z",
    "end": "2027-05-13T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
    "host": "Gabrielle",
    "trial": true
   },
@@ -2610,7 +2033,7 @@
    "trial": true
   },
   {
-   "date": "2027-05-17",
+   "date": "2027-05-20",
    "title": "HSK Review + Listening Practice",
    "level": "Beginner",
    "cats": [
@@ -2627,40 +2050,15 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-05-17T21:00:00Z",
-   "end": "2027-05-17T22:00:00Z",
+   "start": "2027-05-20T21:00:00Z",
+   "end": "2027-05-20T22:00:00Z",
    "cat": "listening",
    "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
    "host": "Gabrielle",
    "trial": true
   },
   {
-   "date": "2027-05-20",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
-   "start": "2027-05-20T21:00:00Z",
-   "end": "2027-05-20T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-05-24",
+   "date": "2027-05-27",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -2677,35 +2075,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-05-24T21:00:00Z",
-   "end": "2027-05-24T22:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-05-27",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-05-27T21:00:00Z",
    "end": "2027-05-27T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
    "host": "Gabrielle",
    "trial": true
   },
@@ -2734,7 +2107,7 @@
    "trial": true
   },
   {
-   "date": "2027-05-31",
+   "date": "2027-06-03",
    "title": "HSK Review + Listening Practice",
    "level": "Beginner",
    "cats": [
@@ -2751,40 +2124,15 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-05-31T21:00:00Z",
-   "end": "2027-05-31T22:00:00Z",
+   "start": "2027-06-03T21:00:00Z",
+   "end": "2027-06-03T22:00:00Z",
    "cat": "listening",
    "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
    "host": "Gabrielle",
    "trial": true
   },
   {
-   "date": "2027-06-03",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
-   "start": "2027-06-03T21:00:00Z",
-   "end": "2027-06-03T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-06-07",
+   "date": "2027-06-10",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -2801,35 +2149,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-06-07T21:00:00Z",
-   "end": "2027-06-07T22:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-06-10",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-06-10T21:00:00Z",
    "end": "2027-06-10T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
    "host": "Gabrielle",
    "trial": true
   },
@@ -2858,7 +2181,7 @@
    "trial": true
   },
   {
-   "date": "2027-06-14",
+   "date": "2027-06-17",
    "title": "HSK Review + Listening Practice",
    "level": "Beginner",
    "cats": [
@@ -2875,40 +2198,15 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-06-14T21:00:00Z",
-   "end": "2027-06-14T22:00:00Z",
+   "start": "2027-06-17T21:00:00Z",
+   "end": "2027-06-17T22:00:00Z",
    "cat": "listening",
    "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
    "host": "Gabrielle",
    "trial": true
   },
   {
-   "date": "2027-06-17",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
-   "start": "2027-06-17T21:00:00Z",
-   "end": "2027-06-17T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-06-21",
+   "date": "2027-06-24",
    "title": "Vocab + Reading Practice",
    "level": "Beginner",
    "cats": [
@@ -2925,35 +2223,10 @@
      "time": "5pm ET"
     }
    ],
-   "start": "2027-06-21T21:00:00Z",
-   "end": "2027-06-21T22:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2027-06-24",
-   "title": "TopicTBD",
-   "level": "Beginner",
-   "cats": [
-    "vocabulary",
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
    "start": "2027-06-24T21:00:00Z",
    "end": "2027-06-24T22:00:00Z",
-   "cat": "vocabulary",
-   "topic": "Level: Beginner, Intermediate",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
    "host": "Gabrielle",
    "trial": true
   },
@@ -2979,31 +2252,6 @@
    "cat": "conversation",
    "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
    "host": "Xiaojing",
-   "trial": true
-  },
-  {
-   "date": "2027-06-28",
-   "title": "HSK Review + Listening Practice",
-   "level": "Beginner",
-   "cats": [
-    "listening",
-    "vocabulary"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CEST"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
-   "start": "2027-06-28T21:00:00Z",
-   "end": "2027-06-28T22:00:00Z",
-   "cat": "listening",
-   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
    "trial": true
   }
  ]
