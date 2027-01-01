@@ -1,403 +1,6 @@
 {
  "events": [
   {
-   "date": "2026-11-01",
-   "title": "Conversation Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "us",
-     "time": "8pm ET"
-    }
-   ],
-   "start": "2026-11-02T01:00:00Z",
-   "end": "2026-11-02T02:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
-   "trial": true
-  },
-  {
-   "date": "2026-11-02",
-   "title": "Advanced Book Club",
-   "level": "Advanced",
-   "cats": [
-    "bookclub",
-    "reading"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "7pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "1pm ET"
-    }
-   ],
-   "start": "2026-11-02T18:00:00Z",
-   "end": "2026-11-02T19:00:00Z",
-   "cat": "bookclub",
-   "topic": "Practice speaking based on advanced reading content. The book club follows the weekly publication of our substack: ",
-   "host": "Dorota",
-   "trial": true
-  },
-  {
-   "date": "2026-11-02",
-   "title": "HSK Review + Listening Practice",
-   "level": "Beginner",
-   "cats": [
-    "listening",
-    "vocabulary"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
-   "start": "2026-11-02T22:00:00Z",
-   "end": "2026-11-02T23:00:00Z",
-   "cat": "listening",
-   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2026-11-07",
-   "title": "Taiwanese Mandarin Conversation",
-   "level": "Intermediate",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "3pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "9am ET"
-    }
-   ],
-   "start": "2026-11-07T14:00:00Z",
-   "end": "2026-11-07T15:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice real life conversation with a native teacher from Taiwan",
-   "host": "Vanessa",
-   "trial": true
-  },
-  {
-   "date": "2026-11-08",
-   "title": "Conversation Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "us",
-     "time": "8pm ET"
-    }
-   ],
-   "start": "2026-11-09T01:00:00Z",
-   "end": "2026-11-09T02:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
-   "trial": true
-  },
-  {
-   "date": "2026-11-09",
-   "title": "Vocab + Reading Practice",
-   "level": "Beginner",
-   "cats": [
-    "reading",
-    "vocabulary"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
-   "start": "2026-11-09T22:00:00Z",
-   "end": "2026-11-09T23:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2026-11-14",
-   "title": "Taiwanese Mandarin Conversation",
-   "level": "Intermediate",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "3pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "9am ET"
-    }
-   ],
-   "start": "2026-11-14T14:00:00Z",
-   "end": "2026-11-14T15:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice real life conversation with a native teacher from Taiwan",
-   "host": "Vanessa",
-   "trial": true
-  },
-  {
-   "date": "2026-11-15",
-   "title": "Conversation Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "us",
-     "time": "8pm ET"
-    }
-   ],
-   "start": "2026-11-16T01:00:00Z",
-   "end": "2026-11-16T02:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
-   "trial": true
-  },
-  {
-   "date": "2026-11-16",
-   "title": "Advanced Book Club",
-   "level": "Advanced",
-   "cats": [
-    "bookclub",
-    "reading"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "7pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "1pm ET"
-    }
-   ],
-   "start": "2026-11-16T18:00:00Z",
-   "end": "2026-11-16T19:00:00Z",
-   "cat": "bookclub",
-   "topic": "Practice speaking based on advanced reading content. The book club follows the weekly publication of our substack: ",
-   "host": "Dorota",
-   "trial": true
-  },
-  {
-   "date": "2026-11-16",
-   "title": "HSK Review + Listening Practice",
-   "level": "Beginner",
-   "cats": [
-    "listening",
-    "vocabulary"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
-   "start": "2026-11-16T22:00:00Z",
-   "end": "2026-11-16T23:00:00Z",
-   "cat": "listening",
-   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2026-11-22",
-   "title": "Chinese Character Game",
-   "level": "All levels",
-   "cats": [
-    "characters"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "3pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "9am ET"
-    }
-   ],
-   "start": "2026-11-22T14:00:00Z",
-   "end": "2026-11-22T15:00:00Z",
-   "cat": "characters",
-   "topic": "Learn new Chinese character through games designed by Mandarin Zest",
-   "host": "Antoine",
-   "trial": true
-  },
-  {
-   "date": "2026-11-22",
-   "title": "Conversation Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "us",
-     "time": "8pm ET"
-    }
-   ],
-   "start": "2026-11-23T01:00:00Z",
-   "end": "2026-11-23T02:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
-   "trial": true
-  },
-  {
-   "date": "2026-11-23",
-   "title": "Advanced Book Club",
-   "level": "Advanced",
-   "cats": [
-    "bookclub",
-    "reading"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "7pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "1pm ET"
-    }
-   ],
-   "start": "2026-11-23T18:00:00Z",
-   "end": "2026-11-23T19:00:00Z",
-   "cat": "bookclub",
-   "topic": "Practice speaking based on advanced reading content. The book club follows the weekly publication of our substack: ",
-   "host": "Dorota",
-   "trial": true
-  },
-  {
-   "date": "2026-11-23",
-   "title": "Vocab + Reading Practice",
-   "level": "Beginner",
-   "cats": [
-    "reading",
-    "vocabulary"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
-   "start": "2026-11-23T22:00:00Z",
-   "end": "2026-11-23T23:00:00Z",
-   "cat": "reading",
-   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
-   "date": "2026-11-29",
-   "title": "Conversation Practice",
-   "level": "Beginner",
-   "cats": [
-    "conversation"
-   ],
-   "times": [
-    {
-     "flag": "us",
-     "time": "8pm ET"
-    }
-   ],
-   "start": "2026-11-30T01:00:00Z",
-   "end": "2026-11-30T02:00:00Z",
-   "cat": "conversation",
-   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
-   "host": "Xiaojing",
-   "trial": true
-  },
-  {
-   "date": "2026-11-30",
-   "title": "Advanced Book Club",
-   "level": "Advanced",
-   "cats": [
-    "bookclub",
-    "reading"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "7pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "1pm ET"
-    }
-   ],
-   "start": "2026-11-30T18:00:00Z",
-   "end": "2026-11-30T19:00:00Z",
-   "cat": "bookclub",
-   "topic": "Practice speaking based on advanced reading content. The book club follows the weekly publication of our substack: ",
-   "host": "Dorota",
-   "trial": true
-  },
-  {
-   "date": "2026-11-30",
-   "title": "HSK Review + Listening Practice",
-   "level": "Beginner",
-   "cats": [
-    "listening",
-    "vocabulary"
-   ],
-   "times": [
-    {
-     "flag": "eu",
-     "time": "11pm CET"
-    },
-    {
-     "flag": "us",
-     "time": "5pm ET"
-    }
-   ],
-   "start": "2026-11-30T22:00:00Z",
-   "end": "2026-11-30T23:00:00Z",
-   "cat": "listening",
-   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
-   "host": "Gabrielle",
-   "trial": true
-  },
-  {
    "date": "2026-12-05",
    "title": "Taiwanese Mandarin Conversation",
    "level": "Intermediate",
@@ -2252,6 +1855,179 @@
    "cat": "conversation",
    "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
    "host": "Xiaojing",
+   "trial": true
+  },
+  {
+   "date": "2027-07-01",
+   "title": "HSK Review + Listening Practice",
+   "level": "Beginner",
+   "cats": [
+    "listening",
+    "vocabulary"
+   ],
+   "times": [
+    {
+     "flag": "eu",
+     "time": "11pm CEST"
+    },
+    {
+     "flag": "us",
+     "time": "5pm ET"
+    }
+   ],
+   "start": "2027-07-01T21:00:00Z",
+   "end": "2027-07-01T22:00:00Z",
+   "cat": "listening",
+   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
+   "host": "Gabrielle",
+   "trial": true
+  },
+  {
+   "date": "2027-07-08",
+   "title": "Vocab + Reading Practice",
+   "level": "Beginner",
+   "cats": [
+    "reading",
+    "vocabulary"
+   ],
+   "times": [
+    {
+     "flag": "eu",
+     "time": "11pm CEST"
+    },
+    {
+     "flag": "us",
+     "time": "5pm ET"
+    }
+   ],
+   "start": "2027-07-08T21:00:00Z",
+   "end": "2027-07-08T22:00:00Z",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
+   "host": "Gabrielle",
+   "trial": true
+  },
+  {
+   "date": "2027-07-11",
+   "title": "Natural Chinese Practice",
+   "level": "Beginner",
+   "cats": [
+    "conversation"
+   ],
+   "times": [
+    {
+     "flag": "eu",
+     "time": "3pm CEST"
+    },
+    {
+     "flag": "us",
+     "time": "9am ET"
+    }
+   ],
+   "start": "2027-07-11T13:00:00Z",
+   "end": "2027-07-11T14:00:00Z",
+   "cat": "conversation",
+   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
+   "host": "Xiaojing",
+   "trial": true
+  },
+  {
+   "date": "2027-07-15",
+   "title": "HSK Review + Listening Practice",
+   "level": "Beginner",
+   "cats": [
+    "listening",
+    "vocabulary"
+   ],
+   "times": [
+    {
+     "flag": "eu",
+     "time": "11pm CEST"
+    },
+    {
+     "flag": "us",
+     "time": "5pm ET"
+    }
+   ],
+   "start": "2027-07-15T21:00:00Z",
+   "end": "2027-07-15T22:00:00Z",
+   "cat": "listening",
+   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
+   "host": "Gabrielle",
+   "trial": true
+  },
+  {
+   "date": "2027-07-22",
+   "title": "Vocab + Reading Practice",
+   "level": "Beginner",
+   "cats": [
+    "reading",
+    "vocabulary"
+   ],
+   "times": [
+    {
+     "flag": "eu",
+     "time": "11pm CEST"
+    },
+    {
+     "flag": "us",
+     "time": "5pm ET"
+    }
+   ],
+   "start": "2027-07-22T21:00:00Z",
+   "end": "2027-07-22T22:00:00Z",
+   "cat": "reading",
+   "topic": "Using prepared texts, learn new vocab and practice reading characters without relying on pinyin",
+   "host": "Gabrielle",
+   "trial": true
+  },
+  {
+   "date": "2027-07-25",
+   "title": "Natural Chinese Practice",
+   "level": "Beginner",
+   "cats": [
+    "conversation"
+   ],
+   "times": [
+    {
+     "flag": "eu",
+     "time": "3pm CEST"
+    },
+    {
+     "flag": "us",
+     "time": "9am ET"
+    }
+   ],
+   "start": "2027-07-25T13:00:00Z",
+   "end": "2027-07-25T14:00:00Z",
+   "cat": "conversation",
+   "topic": "Practice natural conversation on a wide range of topics, from HSK books to recent trends from China",
+   "host": "Xiaojing",
+   "trial": true
+  },
+  {
+   "date": "2027-07-29",
+   "title": "HSK Review + Listening Practice",
+   "level": "Beginner",
+   "cats": [
+    "listening",
+    "vocabulary"
+   ],
+   "times": [
+    {
+     "flag": "eu",
+     "time": "11pm CEST"
+    },
+    {
+     "flag": "us",
+     "time": "5pm ET"
+    }
+   ],
+   "start": "2027-07-29T21:00:00Z",
+   "end": "2027-07-29T22:00:00Z",
+   "cat": "listening",
+   "topic": "Learn vocab from HSK 1-4 (level will depend on the members who join), then practice listening to simple sentences from a video",
+   "host": "Gabrielle",
    "trial": true
   }
  ]
