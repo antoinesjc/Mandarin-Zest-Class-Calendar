@@ -1,27 +1,6 @@
 {
  "bootcamps": [
   {
-   "url": "https://www.mandarinzest.com/complete-beginner-bootcamp",
-   "page": "https://www.mandarinzest.com/bootcamps/complete-beginner-bootcamp",
-   "title": "Complete Beginner Bootcamp",
-   "summary": "Start learning Mandarin from zero. Build the foundations the right way.",
-   "image": "https://www.mandarinzest.com/img/bootcamps/beginner.webp",
-   "dates": "Sat 9 Jan – Sat 16 Jan 2027",
-   "time": "4 PM CET · 10 AM ET · 11 PM China",
-   "format": "4 live online sessions, Sat & Sun",
-   "level": "Complete beginners, no prior knowledge required",
-   "group": "Small cohorts",
-   "status": "Waitlist",
-   "month": "",
-   "start": "2027-01-09",
-   "datesTbd": false,
-   "early": "US$39",
-   "earlyEnds": "2026-12-09",
-   "price": "US$59",
-   "club": "US$9",
-   "signupBy": "2027-01-05"
-  },
-  {
    "url": "https://www.mandarinzest.com/taiwanese-mini-bootcamp",
    "page": "https://www.mandarinzest.com/bootcamps/taiwanese-mini-bootcamp",
    "title": "Taiwanese Mini Bootcamp",
@@ -41,27 +20,6 @@
    "price": "US$139",
    "club": "US$92",
    "signupBy": "2027-01-09"
-  },
-  {
-   "url": "https://www.mandarinzest.com/hsk-1-intensive-bootcamp",
-   "page": "https://www.mandarinzest.com/bootcamps/hsk-1-intensive-bootcamp",
-   "title": "HSK 1 Intensive Bootcamp",
-   "summary": "Take your Chinese to the next level. Go from beginner foundations to HSK 1.",
-   "image": "https://www.mandarinzest.com/img/bootcamps/hsk1.webp",
-   "dates": "February – April 2027",
-   "time": "",
-   "format": "16 live online sessions",
-   "level": "Beginner",
-   "group": "Max 6 students",
-   "status": "Waitlist",
-   "month": "February – April 2027",
-   "start": "",
-   "datesTbd": false,
-   "early": "",
-   "earlyEnds": "",
-   "price": "",
-   "club": "",
-   "signupBy": ""
   }
  ]
 }
