@@ -30,9 +30,7 @@ jobs:
           CALENDAR_ICS_URL: ${{ secrets.CALENDAR_ICS_URL }}
         run: python scripts/build_events.py
 
-      - name: Build hosts.json from the "Meet your hosts" cards on the Club page
-        continue-on-error: true      # if the Club page can't be read, keep the previous hosts.json
-        run: python scripts/build_hosts.py
+      # hosts.json is edited by hand now (the old Odoo Club page it was read from is gone); photos live in hosts/
 
       - name: Commit if the sessions changed
         run: |
